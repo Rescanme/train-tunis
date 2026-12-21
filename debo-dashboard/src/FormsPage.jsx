@@ -232,6 +232,18 @@ export default function FormsPage() {
       </header>
 
       <main className="forms-list">
+        <section className="forms-ext-banner">
+          <div>
+            <strong>Extension Brave / Chrome (1-clic) — Fin du copier-coller</strong>
+            <p>
+              1) Téléchargez &amp; dézippez · 2) Ouvrez <code>brave://extensions</code> → Mode développeur · 3) <em>Charger l&apos;extension non empaquetée</em>.
+            </p>
+          </div>
+          <a href="/debo-autofill-ext.zip" download className="forms-open-btn">
+            Télécharger .zip
+          </a>
+        </section>
+
         {visibleOpps.length === 0 && (
           <div className="forms-empty">
             <CheckCircle2 size={28} />

@@ -1,0 +1,269 @@
+const LIVE_DATA_URL = "https://debo-dashboard.vercel.app/forms-data.json";
+const STORAGE_STATUS = "debo_ext_status_v1";
+const STORAGE_DATA = "debo_ext_data_v1";
+
+let appData = null;
+let statusMap = {};
+let activeTab = null;
+let detectedOpp = null;
+let lastArtistKey = null;
+
+const el = (id) => document.getElementById(id);
+
+async function getStorage(keys) {
+  return new Promise((resolve) => chrome.storage.local.get(keys, resolve));
+}
+
+async function setStorage(obj) {
+  return new Promise((resolve) => chrome.storage.local.set(obj, resolve));
+}
+
+async function loadFallbackData() {
+  const res = await fetch(chrome.runtime.getURL("data/fallback.json"));
+  return res.json();
+}
+
+async function syncLiveData(silent = true) {
+  try {
+    const res = await fetch(`${LIVE_DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const fresh = await res.json();
+    if (!fresh?.artists || !fresh?.opportunities) throw new Error("Invalid payload");
+    appData = fresh;
+    await setStorage({ [STORAGE_DATA]: fresh });
+    el("syncMeta").textContent = `Sync OK · ${fresh.updated_at || "live"}`;
+    renderAll();
+    if (!silent) showResult("ok", "Liste mise à jour depuis Vercel", `${fresh.opportunities.length} opportunités chargées.`);
+  } catch (err) {
+    if (!silent) showResult("warn", "Sync impossible (mode hors-ligne)", String(err.message || err));
+  }
+}
+
+function taskKey(oppId, artistKey) {
+  return `${oppId}::${artistKey}`;
+}
+
+function detectOpportunity(url) {
+  if (!url || !appData?.opportunities) return null;
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, "").toLowerCase();
+    return (
+      appData.opportunities.find((opp) => {
+        try {
+          const oppHost = new URL(opp.url).hostname.replace(/^www\./, "").toLowerCase();
+          return host === oppHost || host.endsWith("." + oppHost) || oppHost.endsWith("." + host);
+        } catch {
+          return false;
+        }
+      }) || null
+    );
+  } catch {
+    return null;
+  }
+}
+
+function showResult(kind, title, detail = "") {
+  const box = el("resultBox");
+  box.className = `result ${kind}`;
+  box.innerHTML = "";
+  const strong = document.createElement("strong");
+  strong.textContent = title;
+  box.appendChild(strong);
+  if (detail) {
+    const sm = document.createElement("small");
+    sm.textContent = detail;
+    box.appendChild(sm);
+  }
+}
+
+function renderEpkHelper(artistKey) {
+  const artist = appData?.artists?.[artistKey];
+  const helper = el("epkHelper");
+  if (!artist?.epk_url) {
+    helper.classList.add("hidden");
+    return;
+  }
+  helper.classList.remove("hidden");
+  el("epkArtistName").textContent = artist.name;
+  el("epkOpenLink").href = artist.epk_url;
+  el("epkCopyBtn").onclick = async () => {
+    await navigator.clipboard.writeText(artist.epk_url);
+    el("epkCopyBtn").textContent = "Copié ✓";
+    setTimeout(() => (el("epkCopyBtn").textContent = "Copier lien"), 1200);
+  };
+}
+
+async function fillWithArtist(artistKey) {
+  const artist = appData?.artists?.[artistKey];
+  if (!artist || !activeTab?.id) return;
+  lastArtistKey = artistKey;
+  renderEpkHelper(artistKey);
+
+  const url = activeTab.url || "";
+  if (url.startsWith("chrome://") || url.startsWith("brave://") || url.startsWith("chrome-extension://")) {
+    showResult("err", "Page système protégée", "Ouvrez d'abord un formulaire festival dans cet onglet.");
+    return;
+  }
+
+  showResult("warn", `Remplissage en cours (${artist.shortLabel})…`, "Analyse de la page et des iframes.");
+  const overwrite = el("overwriteToggle").checked;
+
+  try {
+    // 1. Inject filler.js in all frames
+    await chrome.scripting.executeScript({
+      target: { tabId: activeTab.id, allFrames: true },
+      files: ["filler.js"],
+    });
+    // 2. Run autofill in all frames
+    const results = await chrome.scripting.executeScript({
+      target: { tabId: activeTab.id, allFrames: true },
+      func: (payload) => {
+        if (typeof window.__deboRunAutofill !== "function") {
+          return { filled: [], fileUploads: [], skipped: [] };
+        }
+        return window.__deboRunAutofill(payload);
+      },
+      args: [{ artist, contact: appData.contact, options: { overwrite } }],
+    });
+
+    const allFilled = [];
+    const allFiles = [];
+    const allSkipped = [];
+    results.forEach((r) => {
+      const res = r?.result;
+      if (!res) return;
+      if (Array.isArray(res.filled)) allFilled.push(...res.filled);
+      if (Array.isArray(res.fileUploads)) allFiles.push(...res.fileUploads);
+      if (Array.isArray(res.skipped)) allSkipped.push(...res.skipped);
+    });
+
+    if (allFilled.length > 0) {
+      const keys = [...new Set(allFilled.map((x) => x.field))].join(", ");
+      const fileMsg = allFiles.length > 0 ? ` · 📎 ${allFiles.length} upload fichier manuel` : "";
+      showResult(
+        "ok",
+        `✓ ${allFilled.length} champ(s) rempli(s) — ${artist.shortLabel}`,
+        `${keys}${fileMsg}. Vérifiez puis cliquez Envoyer.`
+      );
+    } else if (allSkipped.length > 0) {
+      showResult(
+        "warn",
+        `Champs déjà remplis (${allSkipped.length})`,
+        "Cochez « Écraser les champs déjà remplis » si vous voulez remplacer."
+      );
+    } else {
+      showResult(
+        "warn",
+        "Aucun champ compatible trouvé",
+        "Vérifiez que le formulaire est ouvert (ou passez à l'étape suivante du formulaire multi-pages)."
+      );
+    }
+  } catch (err) {
+    showResult("err", "Impossible d'injecter sur cette page", String(err.message || err));
+  }
+}
+
+function renderAll() {
+  if (!appData) return;
+
+  // Detected opportunity banner
+  detectedOpp = detectOpportunity(activeTab?.url);
+  if (detectedOpp) {
+    el("detectedBox").classList.remove("hidden");
+    el("detectedName").textContent = detectedOpp.name;
+    el("detectedMeta").textContent = `DL ${detectedOpp.deadlineLabel} · Projets: ${detectedOpp.artists.join(", ")}`;
+  } else {
+    el("detectedBox").classList.add("hidden");
+  }
+
+  // Artist 1-click buttons
+  const grid = el("artistGrid");
+  grid.innerHTML = "";
+  Object.values(appData.artists).forEach((artist) => {
+    const btn = document.createElement("button");
+    const isSuggested = detectedOpp?.artists?.includes(artist.key);
+    const isDone = detectedOpp && statusMap[taskKey(detectedOpp.id, artist.key)] === "done";
+    btn.className = `artist-btn${isSuggested ? " suggested" : ""}${isDone ? " done" : ""}`;
+    btn.innerHTML = `<span>${artist.shortLabel}</span><small>${isDone ? "envoyé ✓" : isSuggested ? "à envoyer" : "remplir"}</small>`;
+    btn.onclick = () => fillWithArtist(artist.key);
+    grid.appendChild(btn);
+  });
+
+  // Queue stats + list
+  const allTasks = [];
+  appData.opportunities.forEach((opp) => {
+    opp.artists.forEach((ak) => {
+      allTasks.push({ opp, artistKey: ak, key: taskKey(opp.id, ak) });
+    });
+  });
+  const doneCount = allTasks.filter((t) => statusMap[t.key] === "done").length;
+  el("progressText").textContent = `${doneCount} / ${allTasks.length}`;
+  el("progressFill").style.width = `${allTasks.length ? Math.round((doneCount / allTasks.length) * 100) : 0}%`;
+
+  const qList = el("queueList");
+  qList.innerHTML = "";
+  appData.opportunities.forEach((opp) => {
+    const pending = opp.artists.filter((ak) => statusMap[taskKey(opp.id, ak)] !== "done");
+    opp.artists.forEach((ak) => {
+      const k = taskKey(opp.id, ak);
+      const isDone = statusMap[k] === "done";
+      const item = document.createElement("div");
+      item.className = `q-item${opp.urgent && !isDone ? " urgent" : ""}`;
+
+      const main = document.createElement("div");
+      main.className = "q-main";
+      const title = document.createElement("div");
+      title.className = "q-title";
+      title.textContent = `${ak} → ${opp.name}`;
+      const meta = document.createElement("div");
+      meta.className = "q-meta";
+      meta.textContent = `DL ${opp.deadlineLabel}${opp.feeStatus === "verify" ? " · vérif 0€" : " · 0€"}`;
+      main.appendChild(title);
+      main.appendChild(meta);
+
+      const actions = document.createElement("div");
+      actions.className = "q-actions";
+      const openA = document.createElement("a");
+      openA.className = "q-open";
+      openA.href = opp.url;
+      openA.target = "_blank";
+      openA.rel = "noreferrer";
+      openA.textContent = "Ouvrir";
+
+      const checkBtn = document.createElement("button");
+      checkBtn.className = `q-check${isDone ? " done" : ""}`;
+      checkBtn.title = isDone ? "Marquer à faire" : "Marquer envoyé";
+      checkBtn.textContent = isDone ? "✓" : "○";
+      checkBtn.onclick = async () => {
+        if (statusMap[k] === "done") delete statusMap[k];
+        else statusMap[k] = "done";
+        await setStorage({ [STORAGE_STATUS]: statusMap });
+        renderAll();
+      };
+
+      actions.appendChild(openA);
+      actions.appendChild(checkBtn);
+      item.appendChild(main);
+      item.appendChild(actions);
+      qList.appendChild(item);
+    });
+    void pending;
+  });
+}
+
+async function init() {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  activeTab = tab || null;
+
+  const stored = await getStorage([STORAGE_STATUS, STORAGE_DATA]);
+  statusMap = stored[STORAGE_STATUS] || {};
+  appData = stored[STORAGE_DATA] || (await loadFallbackData());
+
+  el("syncBtn").onclick = () => syncLiveData(false);
+
+  renderAll();
+  // Silently refresh from Vercel so new artists/opps appear automatically
+  syncLiveData(true);
+}
+
+init();
