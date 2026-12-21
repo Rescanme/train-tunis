@@ -813,7 +813,7 @@ export const FORMS_OPPORTUNITIES = [
       { label: "2. Short description of the piece", field: "project_description_300", required: true },
       { label: "3. Length of the piece (8–20 min excerpt required)", value: "15–18 min standalone excerpt (from 35 min full solo)", required: true, note: "À confirmer avec Marwen + montage vidéo ≤ 20 min" },
       { label: "4. Number of performers", value: "2 on stage (1 dancer + 1 live electronic musician)", required: true },
-      { label: "5. Crew free to tour 10–13 June 2027?", value: "", required: true, note: "À confirmer avec Marwen & Seddik" },
+      { label: "5. Crew free to tour 10–13 June 2027?", value: "13 June confirmed available — 10–12 June pending confirmation", required: true, note: "13 juin confirmé par le propriétaire (21/12/2026) · 10–12 juin à confirmer pour l'équipe" },
       { label: "6. Country travelling from/to Kuopio", value: "Tunisia (Tunis) & France (Paris)", required: true },
       { label: "7. Links: intro + CV + full excerpt recording (≤20 min) + rider", field: "epk_url", required: true, note: "Rider: https://drive.google.com/file/d/1FeWb27rS4PWIphBC1YmWoUc7NnqHYbZ9/view · MANQUE lien vidéo ≤ 20 min" },
       { label: "8. Financial proposal (all 3 shows incl. authors rights)", value: "1,800 EUR net HT for 3 Gala performances (incl. authors rights; excl. travel/hotel/per diems covered by festival)", required: true, note: "Validé par Marwen (confirmé le 21/12/2026 ; email suivi Gmail 1a2999ad248267de)" },
