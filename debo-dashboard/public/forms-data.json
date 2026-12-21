@@ -336,7 +336,7 @@
       "cmw_departure_before": "No",
       "has_representation": "Yes",
       "accessibility": "No",
-      "signed_to_label": "",
+      "signed_to_label": "Yes (TUNZIK Production)",
       "bio_short": "Led by bassist and composer Slim Abida, Contrast delivers electric Mediterranean jazz-fusion shaped by odd-meter grooves, biting guitar, and layered keyboards. Following Fréquences Basses (2020) and Asymétrie (2022), Contrast tours primarily as a quartet (5 total).",
       "bio_long": "Contrast is the instrumental jazz-fusion project of bassist and composer Slim Abida. Drawing on Mediterranean rhythmic asymmetry, punchy electric bass lines, expressive keys, and modern guitar textures, the music balances tight composition with high-energy live improvisation. Following Fréquences Basses (2020) and Asymétrie (2022, TUNZIK Production), Contrast tours primarily in a compact Quartet lineup (4 on stage, 5 touring total), with Quintet and Sextet options available.",
       "bio_100": "Contrast is the instrumental jazz-fusion project of Tunisian bassist and composer Slim Abida. Drawing on Mediterranean rhythmic asymmetry, electric bass grooves, layered keyboards, and expressive guitar, the ensemble balances tight composition with live improvisation. Following Fréquences Basses (2020) and Asymétrie (2022, TUNZIK Production), they released the live single CONTRAST (Live From RootRoof, 2025). Contrast tours primarily in a compact Quartet lineup (4 on stage, 5 touring total), with Quintet and Sextet options available.",
@@ -373,8 +373,7 @@
       ],
       "missing_assets": [
         "3e MP3 (en attente de Slim)",
-        "Date de sortie exacte album Contrast",
-        "Statut label/éditeur"
+        "Date de sortie exacte album Contrast"
       ]
     },
     "DENYA": {
@@ -1121,7 +1120,7 @@
           "label": "Signed to record label or publisher?",
           "field": "signed_to_label",
           "required": true,
-          "note": "À confirmer avec l'artiste (ne pas deviner)"
+          "note": "CONTRAST = Yes (TUNZIK Production) confirmé le 21/12 · Autres : à confirmer"
         },
         {
           "label": "Professional representation?",

@@ -295,7 +295,7 @@ export const FORMS_ARTISTS = {
     cmw_departure_before: "No",
     has_representation: "Yes",
     accessibility: "No",
-    signed_to_label: "",
+    signed_to_label: "Yes (TUNZIK Production)",
     bio_short:
       "Led by bassist and composer Slim Abida, Contrast delivers electric Mediterranean jazz-fusion shaped by odd-meter grooves, biting guitar, and layered keyboards. Following Fréquences Basses (2020) and Asymétrie (2022), Contrast tours primarily as a quartet (5 total).",
     bio_long:
@@ -330,7 +330,7 @@ export const FORMS_ARTISTS = {
       { name: "The Beginnings.mp3", label: "Contrast · 12.4 MB (Gmail 1a299a6170be3db4)", url: "https://mail.google.com/mail/?authuser=seddik.kekli%40gmail.com#all/1a299a6170be3db4" },
       { name: "Contrast (Softer).mp3", label: "Contrast · 12.3 MB (Gmail 1a299a6170be3db4)", url: "https://mail.google.com/mail/?authuser=seddik.kekli%40gmail.com#all/1a299a6170be3db4" },
     ],
-    missing_assets: ["3e MP3 (en attente de Slim)", "Date de sortie exacte album Contrast", "Statut label/éditeur"],
+    missing_assets: ["3e MP3 (en attente de Slim)", "Date de sortie exacte album Contrast"],
   },
   DENYA: {
     key: "DENYA",
@@ -712,7 +712,7 @@ export const FORMS_OPPORTUNITIES = [
       { label: "Released music in last 12 months?", field: "released_last_12_months", required: true, note: "GULTRAH & AMINE = Yes · ERKEZ/CONTRAST : à confirmer" },
       { label: "Most recent release(s) (Max 100 words)", field: "latest_release" },
       { label: "Recent media coverage or reviews", field: "press_coverage" },
-      { label: "Signed to record label or publisher?", field: "signed_to_label", required: true, note: "À confirmer avec l'artiste (ne pas deviner)" },
+      { label: "Signed to record label or publisher?", field: "signed_to_label", required: true, note: "CONTRAST = Yes (TUNZIK Production) confirmé le 21/12 · Autres : à confirmer" },
       { label: "Professional representation?", field: "has_representation", required: true },
       { label: "Instagram / Spotify / Bandcamp / YouTube / Website", field: "instagram_url" },
       { label: "Contact Name / Role / Email / Phone / Company", value: `${FORMS_CONTACT.full_name} · ${FORMS_CONTACT.email} · ${FORMS_CONTACT.phone} · ${FORMS_CONTACT.organization}`, required: true },
