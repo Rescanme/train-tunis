@@ -273,8 +273,8 @@ export default function FormsPage() {
                     <span className={`f-badge ${opp.urgent ? "danger" : "neutral"}`}>
                       DL {opp.deadlineLabel}
                     </span>
-                    <span className={`f-badge ${opp.feeStatus === "free" ? "ok" : "warn"}`}>
-                      {opp.feeStatus === "free" ? "0 € OK" : "VÉRIFIER 0 €"}
+                    <span className={`f-badge ${opp.feeStatus === "free" ? "ok" : opp.feeStatus === "paid" ? "danger" : "warn"}`}>
+                      {opp.feeStatus === "free" ? "0 € OK" : opp.feeStatus === "paid" ? "PAYANT · R-060" : "VÉRIFIER 0 €"}
                     </span>
                   </div>
                   <h2>{opp.name}</h2>
