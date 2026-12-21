@@ -378,8 +378,8 @@ export const FORMS_OPPORTUNITIES = [
     feeStatus: "free",
     feeNote: "0 € vérifié · AUDIT 21/12 : 2 titres en lien OU upload (non bloquant MP3) · ligne éditoriale country/Americana/roots (distinct de Liverpool Sound City)",
     url: "https://songcityfestival.com/apply-to-play/",
-    artists: ["ERKEZ", "GULTRAH", "CONTRAST"],
-    alreadySubmitted: [],
+    artists: [],
+    alreadySubmitted: ["ERKEZ (21/12)", "GULTRAH (21/12)", "CONTRAST (21/12)"],
   },
   {
     id: "departure-2027",
