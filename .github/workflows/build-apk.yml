@@ -17,22 +17,37 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Detect Android project
+        id: check_android
+        run: |
+          if [ -f gradlew ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "No Android project (gradlew) found in repository root; skipping APK/AAB build."
+          fi
+
       - name: Set up JDK 17
+        if: steps.check_android.outputs.exists == 'true'
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
       - name: Setup Gradle
+        if: steps.check_android.outputs.exists == 'true'
         uses: gradle/actions/setup-gradle@v3
 
       - name: Make Gradlew Executable
+        if: steps.check_android.outputs.exists == 'true'
         run: chmod +x gradlew
 
       - name: Build Release APK & AAB
+        if: steps.check_android.outputs.exists == 'true'
         run: ./gradlew assembleRelease bundleRelease --stacktrace
 
       - name: Upload Release APK Artifact
+        if: steps.check_android.outputs.exists == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: Train-Tunis-Release-APK
@@ -40,6 +55,7 @@ jobs:
           retention-days: 14
 
       - name: Upload Release AAB Artifact
+        if: steps.check_android.outputs.exists == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: Train-Tunis-Release-AAB

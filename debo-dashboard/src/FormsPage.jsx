@@ -200,7 +200,12 @@ export default function FormsPage() {
       if (filter === "urgent") return opp.urgent && opp.artists.length > 0;
       const statuses = opp.artists.map((a) => statusMap[`${opp.id}__${a}`]?.status || "todo");
       if (filter === "todo") return opp.artists.length > 0 && statuses.some((s) => s === "todo");
-      if (filter === "done") return statuses.some((s) => s === "done") || (opp.artists.length === 0 && opp.alreadySubmitted.length > 0);
+      if (filter === "done")
+        return (
+          opp.status === "done" ||
+          statuses.some((s) => s === "done") ||
+          (opp.artists.length === 0 && opp.alreadySubmitted.length > 0)
+        );
       return true;
     });
   }, [filter, artistFilter, statusMap]);
@@ -238,7 +243,7 @@ export default function FormsPage() {
 
         <div className="forms-filters">
           {[
-            { id: "urgent", label: "Urgent ≤ 31 déc" },
+            { id: "urgent", label: "Urgent ≤ 15 janv" },
             { id: "todo", label: "À faire" },
             { id: "done", label: "Faits" },
             { id: "all", label: "Tous" },
@@ -255,7 +260,7 @@ export default function FormsPage() {
         </div>
 
         <div className="forms-filters artists">
-          {["ALL", "ERKEZ", "GULTRAH", "AMINE", "CONTRAST"].map((ak) => (
+          {["ALL", "ERKEZ", "GULTRAH", "AMINE", "CONTRAST", "ITINERIS"].map((ak) => (
             <button
               key={ak}
               type="button"
@@ -310,8 +315,22 @@ export default function FormsPage() {
                     <span className={`f-badge ${opp.urgent ? "danger" : "neutral"}`}>
                       DL {opp.deadlineLabel}
                     </span>
-                    <span className={`f-badge ${opp.feeStatus === "free" ? "ok" : opp.feeStatus === "paid" ? "danger" : "warn"}`}>
-                      {opp.feeStatus === "free" ? "0 € OK" : opp.feeStatus === "paid" ? "PAYANT · R-060" : "VÉRIFIER 0 €"}
+                    <span
+                      className={`f-badge ${
+                        opp.feeStatus === "free"
+                          ? "ok"
+                          : opp.feeStatus === "paid" || opp.feeStatus === "closed"
+                            ? "danger"
+                            : "warn"
+                      }`}
+                    >
+                      {opp.feeStatus === "free"
+                        ? "0 € OK"
+                        : opp.feeStatus === "paid"
+                          ? "PAYANT · R-060"
+                          : opp.feeStatus === "closed"
+                            ? "FERMÉ"
+                            : "VÉRIFIER 0 €"}
                     </span>
                     {opp.formatOverride && (
                       <span className="f-badge warn">{opp.formatOverride} UNIQUEMENT</span>

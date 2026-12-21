@@ -3,7 +3,9 @@ import { createClient } from "@supabase/supabase-js";
 export const SUPABASE_URL =
   import.meta.env.VITE_SUPABASE_URL || "https://mkgchdikgoqsignweogp.supabase.co";
 
-// Safe public anon key only (NEVER service_role). Edge Functions stay protected by verify_jwt: true.
+// Safe public anon key only (NEVER service_role).
+// Note: Edge Functions use verify_jwt: false at gateway for ES256 JWT compatibility
+// and enforce authenticated user sessions inside requireAuth() via GET /auth/v1/user.
 export const SUPABASE_ANON_KEY =
   import.meta.env.VITE_SUPABASE_ANON_KEY ||
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1rZ2NoZGlrZ29xc2lnbndlb2dwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMDMzNDUsImV4cCI6MjExMjY3OTM0NX0.6ZbYApakqJCRNTTNyW9zaLxOthUqBfdevWVVZQX9pYw";

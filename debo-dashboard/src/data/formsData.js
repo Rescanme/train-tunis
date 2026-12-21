@@ -492,6 +492,7 @@ export const FORMS_ARTISTS = {
 export const FORMS_OPPORTUNITIES = [
   {
     id: "tu-jazz-2027",
+    status: "todo",
     name: "T.U. Jazz Fest 2027",
     location: "Toronto, Canada",
     dates: "3–6 sept. 2027",
@@ -518,6 +519,7 @@ export const FORMS_OPPORTUNITIES = [
   },
   {
     id: "winnipeg-jazz-2027",
+    status: "todo",
     name: "Winnipeg International Jazz Festival 2027",
     location: "Winnipeg, Canada",
     dates: "15–20 juin 2027",
@@ -551,6 +553,7 @@ export const FORMS_OPPORTUNITIES = [
   },
   {
     id: "song-city-2027",
+    status: "done",
     name: "Song City Festival 2027",
     location: "Manchester, UK",
     dates: "27–29 août 2027",
@@ -567,6 +570,7 @@ export const FORMS_OPPORTUNITIES = [
   },
   {
     id: "departure-2027",
+    status: "todo",
     name: "Departure Festival 2027",
     location: "Toronto, Canada",
     dates: "3–9 mai 2027",
@@ -615,6 +619,7 @@ export const FORMS_OPPORTUNITIES = [
   },
   {
     id: "musikfest-2027",
+    status: "todo",
     name: "Musikfest 2027 (ArtsQuest)",
     location: "Bethlehem, PA, USA",
     dates: "6–15 août 2027",
@@ -653,6 +658,7 @@ export const FORMS_OPPORTUNITIES = [
   },
   {
     id: "nelsonville-2027",
+    status: "excluded",
     name: "Nelsonville Music Festival 2027",
     location: "Nelsonville, OH, USA",
     dates: "17–19 juin 2027",
@@ -670,6 +676,7 @@ export const FORMS_OPPORTUNITIES = [
   },
   {
     id: "the-great-escape-2027",
+    status: "todo",
     name: "The Great Escape 2027",
     location: "Brighton, UK",
     dates: "Mai 2027 (TBC)",
@@ -704,6 +711,7 @@ export const FORMS_OPPORTUNITIES = [
   },
   {
     id: "music-imbizo-2027",
+    status: "todo",
     name: "The Music Imbizo 2027",
     location: "Johannesburg, Afrique du Sud",
     dates: "24–28 août 2027",
@@ -742,6 +750,7 @@ export const FORMS_OPPORTUNITIES = [
   },
   {
     id: "arab-arts-focus-2027",
+    status: "todo",
     name: "Arab Arts Focus 2027 (10e édition — D-CAF)",
     location: "Le Caire, Égypte",
     dates: "8–11 avril 2027",
@@ -780,6 +789,7 @@ export const FORMS_OPPORTUNITIES = [
   },
   {
     id: "kuopio-gala-2027",
+    status: "todo",
     name: "Kuopio Dance Festival Gala 2027",
     location: "Kuopio, Finlande",
     dates: "11–12 juin 2027 (crew 10–13 juin)",
@@ -807,6 +817,7 @@ export const FORMS_OPPORTUNITIES = [
   },
   {
     id: "dancing-routes-komotini-2027",
+    status: "done",
     name: "5th Dancing Routes Komotini Festival",
     location: "Komotini, Grèce",
     dates: "16–18 avril 2027",
@@ -817,12 +828,13 @@ export const FORMS_OPPORTUNITIES = [
     feeNote:
       "DÉPOSÉ PAR EMAIL le 21/12/2026 (Gmail 1a29956af4714dc4) · 0 € · Cachet négocié + transport jusqu'à 150 € + hôtel + 2 repas/jour",
     url: "https://www.dancingrouteskomotini.gr/open-call/",
-    artists: ["ITINERIS"],
-    alreadySubmitted: ["ITINERIS"],
+    artists: [],
+    alreadySubmitted: ["ITINERIS (21/12)"],
     formFields: [],
   },
   {
     id: "festival-d5-2027",
+    status: "done",
     name: "Festival d5 — Édition 2027",
     location: "St-Julien-Molin-Molette, France",
     dates: "6–9 mai 2027",
@@ -833,12 +845,13 @@ export const FORMS_OPPORTUNITIES = [
     feeNote:
       "DÉPOSÉ PAR EMAIL le 21/12/2026 (Gmail 1a29956c8ee25c6a) · 0 € · Contrat de cession + hébergement & repas ; transport au cas par cas",
     url: "https://www.cnd.fr/fr/appels-a-projets/festival-d5-edition-2027",
-    artists: ["ITINERIS"],
-    alreadySubmitted: ["ITINERIS"],
+    artists: [],
+    alreadySubmitted: ["ITINERIS (21/12)"],
     formFields: [],
   },
   {
     id: "prisma-2027",
+    status: "closed",
     name: "PRISMA 16.2027 (Panama)",
     location: "Panama City, Panama",
     dates: "17–26 sept. 2027",
