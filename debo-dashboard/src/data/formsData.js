@@ -334,7 +334,7 @@ export const FORMS_ARTISTS = {
       },
     ],
     missing_assets: ["EPK PDF public sur Vercel (PDF reçu par email dans Gmail 1a2985a021744010)", "Lien Spotify artiste / Bandcamp", "Liste concerts 2025–2026 & statut label"],
-    warning: "Confirmer le mandat externe avant soumission. PDF reçu de Mohamed Khachnaoui le 21/12/2026.",
+    warning: "Mandat confirmé par le propriétaire. PDF reçu de Mohamed Khachnaoui le 21/12/2026.",
   },
 };
 
