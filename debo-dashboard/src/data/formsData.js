@@ -235,7 +235,12 @@ export const FORMS_ARTISTS = {
     missing_assets: [
       "3 MP3 reçus par email le 21/12 (Gravity_Void, The_Resurrection, Zuravan — fil 1a298f5a4dd7c039) : uploader sur Drive ou joindre manuellement",
       "Fiches techniques Trio + Solo PDF reçues le 21/12 (1a2992f978f9de89)",
-      "Photos corrigées : utiliser le dossier Drive 1t4XvEahmdiTEMpQrQAJxMp2L8vSiCnqU (4 photos de 1a2993a29e0250e6, vérifier >1 MB dans Drive)",
+      "Photos HD vérifiées (>1 MB) dans le dossier Drive 1t4XvEahmdiTEMpQrQAJxMp2L8vSiCnqU : Dhouibi_Amine_portrait.jpg (2.63 MB), Amine_Dhouibi 01.jpg (2.00 MB), retouch_2024112110521188.jpg (1.68 MB) — plus 4 photos corrigées jointes dans 1a2993a29e0250e6",
+    ],
+    hd_photos_verified: [
+      { name: "Dhouibi_Amine_portrait.jpg", size: "2.63 MB", url: "https://drive.google.com/file/d/1bbTWehlzVFWX7ICWH6DGkA9hVg5zp2E1/view?usp=drivesdk" },
+      { name: "Amine_Dhouibi 01.jpg", size: "2.00 MB", url: "https://drive.google.com/file/d/1dnGqqwX8YsSpBxAwy6iEJ1xJPHcYAwvv/view?usp=drivesdk" },
+      { name: "retouch_2024112110521188.jpg", size: "1.68 MB", url: "https://drive.google.com/file/d/1IsG4t6UrjHz-mfZm9NwCD7jLIWxyu2P1/view?usp=drivesdk" },
     ],
     solo_override: {
       name: "Amine Dhouibi (Solo)",
