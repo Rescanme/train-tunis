@@ -38,14 +38,17 @@
     <section id="resultBox" class="result hidden"></section>
 
     <section id="epkHelper" class="epk-helper hidden">
-      <div class="epk-info">
-        <strong>EPK PDF (si upload requis)</strong>
-        <span id="epkArtistName"></span>
+      <div class="epk-top">
+        <div class="epk-info">
+          <strong>Fichiers (EPK / MP3)</strong>
+          <span id="epkArtistName"></span>
+        </div>
+        <div class="epk-btns">
+          <a id="epkOpenLink" target="_blank" rel="noreferrer" class="mini-btn primary">EPK PDF</a>
+          <button id="epkCopyBtn" class="mini-btn">Copier lien</button>
+        </div>
       </div>
-      <div class="epk-btns">
-        <a id="epkOpenLink" target="_blank" rel="noreferrer" class="mini-btn primary">Télécharger</a>
-        <button id="epkCopyBtn" class="mini-btn">Copier lien</button>
-      </div>
+      <div id="mp3Section" class="mp3-section hidden"></div>
     </section>
 
     <section class="panel queue-panel">

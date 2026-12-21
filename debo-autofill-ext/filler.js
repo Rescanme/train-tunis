@@ -126,7 +126,13 @@ window.__deboRunAutofill = function (payload) {
   const secondVideo = artist.video_2 || artist.video_1 || "";
   const mainWebsite = artist.website_url || artist.epk_url || contact.website || "";
   const mainMusic =
-    artist.spotify_url || artist.bandcamp_url || artist.video_1 || artist.epk_url || "";
+    artist.spotify_url ||
+    artist.bandcamp_url ||
+    artist.deezer_url ||
+    artist.mp3_folder_url ||
+    artist.video_1 ||
+    artist.epk_url ||
+    "";
   const epkLink = artist.epk_url || artist.website_url || "";
   const countryPrimary = (artist.country || "Tunisia").split("/")[0].trim();
   const cityPrimary = (artist.city || "Tunis").split("/")[0].trim();
@@ -164,10 +170,17 @@ window.__deboRunAutofill = function (payload) {
     if (/\b(bandcamp)\b/.test(lbl)) {
       return artist.bandcamp_url ? { key: "bandcamp", value: artist.bandcamp_url } : null;
     }
-    if (/\b(spotify|streaming|apple music|deezer)\b/.test(lbl)) {
+    if (/\b(deezer)\b/.test(lbl)) {
+      return artist.deezer_url ? { key: "deezer", value: artist.deezer_url } : { key: "spotify", value: mainMusic };
+    }
+    if (/\b(spotify|streaming|apple music)\b/.test(lbl)) {
       return { key: "spotify", value: mainMusic };
     }
-    if (/\b(soundcloud|audio|music link|listen|track|song|sample|mp3)\b/.test(lbl)) {
+    if (/\b(mp3|audio download|audio folder)\b/.test(lbl)) {
+      const mp3Val = artist.mp3_folder_url || mainMusic;
+      return mp3Val ? { key: "audio", value: mp3Val } : null;
+    }
+    if (/\b(soundcloud|audio|music link|listen|track|song|sample)\b/.test(lbl)) {
       return { key: "audio", value: mainMusic };
     }
     if (/\b(video 2|second video|live video 2|link 2)\b/.test(lbl)) {

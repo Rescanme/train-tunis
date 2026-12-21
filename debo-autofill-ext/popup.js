@@ -79,18 +79,94 @@ function showResult(kind, title, detail = "") {
 function renderEpkHelper(artistKey) {
   const artist = appData?.artists?.[artistKey];
   const helper = el("epkHelper");
-  if (!artist?.epk_url) {
+  const mp3Sec = el("mp3Section");
+  if (!artist) {
     helper.classList.add("hidden");
     return;
   }
   helper.classList.remove("hidden");
   el("epkArtistName").textContent = artist.name;
-  el("epkOpenLink").href = artist.epk_url;
-  el("epkCopyBtn").onclick = async () => {
-    await navigator.clipboard.writeText(artist.epk_url);
-    el("epkCopyBtn").textContent = "Copié ✓";
-    setTimeout(() => (el("epkCopyBtn").textContent = "Copier lien"), 1200);
-  };
+
+  const epkLinkEl = el("epkOpenLink");
+  const epkCopyEl = el("epkCopyBtn");
+  if (artist.epk_url) {
+    epkLinkEl.classList.remove("hidden");
+    epkCopyEl.classList.remove("hidden");
+    epkLinkEl.href = artist.epk_url;
+    epkCopyEl.onclick = async () => {
+      await navigator.clipboard.writeText(artist.epk_url);
+      epkCopyEl.textContent = "Copié ✓";
+      setTimeout(() => (epkCopyEl.textContent = "Copier lien"), 1200);
+    };
+  } else {
+    epkLinkEl.classList.add("hidden");
+    epkCopyEl.classList.add("hidden");
+  }
+
+  mp3Sec.innerHTML = "";
+  const mp3s = Array.isArray(artist.mp3_files) ? artist.mp3_files : [];
+  if (mp3s.length > 0) {
+    mp3Sec.classList.remove("hidden");
+    const head = document.createElement("div");
+    head.className = "mp3-head";
+    head.innerHTML = `<span>🎵 ${mp3s.length} MP3 disponibles</span>`;
+    if (artist.mp3_folder_url) {
+      const fLink = document.createElement("a");
+      fLink.href = artist.mp3_folder_url;
+      fLink.target = "_blank";
+      fLink.rel = "noreferrer";
+      fLink.textContent = "Dossier Drive ↗";
+      head.appendChild(fLink);
+    }
+    mp3Sec.appendChild(head);
+
+    const list = document.createElement("div");
+    list.className = "mp3-list";
+    mp3s.forEach((t) => {
+      const row = document.createElement("div");
+      row.className = "mp3-row";
+      const nm = document.createElement("span");
+      nm.className = "mp3-name";
+      nm.textContent = t.name;
+      if (t.label) {
+        const sm = document.createElement("small");
+        sm.textContent = t.label;
+        nm.appendChild(sm);
+      }
+      const btns = document.createElement("div");
+      btns.className = "mp3-btns";
+      const dl = document.createElement("a");
+      dl.className = "mp3-btn";
+      dl.href = t.download_url || t.url;
+      dl.target = "_blank";
+      dl.rel = "noreferrer";
+      dl.title = "Télécharger MP3";
+      dl.textContent = "⬇";
+      const cp = document.createElement("button");
+      cp.className = "mp3-btn";
+      cp.title = "Copier lien Drive";
+      cp.textContent = "⧉";
+      cp.onclick = async () => {
+        await navigator.clipboard.writeText(t.url);
+        cp.textContent = "✓";
+        setTimeout(() => (cp.textContent = "⧉"), 1000);
+      };
+      btns.appendChild(dl);
+      btns.appendChild(cp);
+      row.appendChild(nm);
+      row.appendChild(btns);
+      list.appendChild(row);
+    });
+    mp3Sec.appendChild(list);
+  } else {
+    mp3Sec.classList.remove("hidden");
+    const miss = document.createElement("div");
+    miss.className = "mp3-missing";
+    miss.textContent =
+      (artist.missing_assets && artist.missing_assets[0]) ||
+      "⚠ Aucun MP3 trouvé dans Drive/Dropbox — à fournir.";
+    mp3Sec.appendChild(miss);
+  }
 }
 
 async function fillWithArtist(artistKey) {

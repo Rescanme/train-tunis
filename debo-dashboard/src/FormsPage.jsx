@@ -61,8 +61,11 @@ function buildRows(artist) {
     { key: "video_1", label: "Vidéo live 1", value: artist.video_1 },
     { key: "video_2", label: "Vidéo live 2", value: artist.video_2 },
     { key: "spotify", label: "Spotify", value: artist.spotify_url },
+    { key: "deezer", label: "Deezer", value: artist.deezer_url },
     { key: "bandcamp", label: "Bandcamp", value: artist.bandcamp_url },
+    { key: "mp3_folder", label: "Dossier MP3 (Drive)", value: artist.mp3_folder_url },
     { key: "instagram", label: "Instagram", value: artist.instagram_url },
+    { key: "facebook", label: "Facebook", value: artist.facebook_url },
     { key: "photo", label: "Photo presse HD", value: artist.photo_url },
     { key: "website", label: "Site web", value: artist.website_url },
     { key: "contact_name", label: "Contact (nom complet)", value: FORMS_CONTACT.full_name },
@@ -375,6 +378,57 @@ export default function FormsPage() {
                   />
                 ))}
               </div>
+
+              {Array.isArray(artist.mp3_files) && artist.mp3_files.length > 0 ? (
+                <div className="forms-mp3-box">
+                  <div className="forms-mp3-head">
+                    <strong>MP3 audio ({artist.mp3_files.length} pistes)</strong>
+                    {artist.mp3_folder_url && (
+                      <a href={artist.mp3_folder_url} target="_blank" rel="noreferrer">
+                        Ouvrir dossier Drive ↗
+                      </a>
+                    )}
+                  </div>
+                  <div className="forms-mp3-grid">
+                    {artist.mp3_files.map((t) => {
+                      const tid = `${pairKey}_mp3_${t.name}`;
+                      const copied = copiedId === tid;
+                      return (
+                        <div key={t.name} className="forms-mp3-item">
+                          <div className="forms-mp3-name">
+                            <span>{t.name}</span>
+                            {t.label && <small>{t.label}</small>}
+                          </div>
+                          <div className="forms-mp3-actions">
+                            <a
+                              href={t.download_url || t.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="f-mp3-btn primary"
+                            >
+                              Télécharger
+                            </a>
+                            <button
+                              type="button"
+                              className="f-mp3-btn"
+                              onClick={() => handleCopy(tid, t.url)}
+                            >
+                              {copied ? "Copié ✓" : "Lien"}
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : (
+                <div className="forms-mp3-missing">
+                  <AlertTriangle size={14} />{" "}
+                  <span>
+                    {(artist.missing_assets || ["MP3 audio manquants"]).join(" · ")}
+                  </span>
+                </div>
+              )}
             </section>
           );
         })}
