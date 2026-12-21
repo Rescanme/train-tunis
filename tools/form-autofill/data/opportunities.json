@@ -17,7 +17,8 @@
       "priority": "urgent",
       "fee_status": "verify_zero_fee",
       "fee_note": "AUDIT 2026-12-21: .mp3 upload REQUIRED (max 3 tracks <= 3 yrs, no .wav/.m4a). Generally no international airfare (verify R-022). Hi-res photo > 1 MB.",
-      "form_url": "https://www.tujazz.com/qna",
+      "form_url": "https://forms.gle/9LV4mXQphNSPfoKy6",
+      "faq_url": "https://www.tujazz.com/qna",
       "artists": ["AMINE", "CONTRAST"],
       "already_submitted": [],
       "notes": "Verify 0 fee on page (R-060) before submitting."
@@ -32,7 +33,8 @@
       "priority": "urgent",
       "fee_status": "verify_zero_fee",
       "fee_note": "Verify 0 fee before submitting (R-060). Links only (live video encouraged).",
-      "form_url": "https://www.jazzwinnipeg.com/artist-application",
+      "form_url": "https://forms.fillout.com/t/jD47B9fbNAus",
+      "faq_url": "https://www.jazzwinnipeg.com/artist-application",
       "artists": ["GULTRAH", "CONTRAST"],
       "already_submitted": ["ERKEZ (2026-12-06)", "AMINE (2026-12-06)"],
       "notes": "Gmail audit 2026-12-21: ERKEZ & AMINE ALREADY confirmed (email 1a25c79b956a91ff). Do NOT re-submit them!"
@@ -123,8 +125,9 @@
       "deadline_note": "2027-02-28",
       "priority": "normal",
       "fee_status": "verified_free",
-      "fee_note": "0 fee for musicians/speakers (max 5 musicians!). Film category has fee — skip film (R-060). Music links + live video.",
-      "form_url": "https://www.themusicimbizo.co.za/the-music-imbizo-2027-opens-calls-for-musicians-speakers-and-films/",
+      "fee_note": "0 fee. Accommodation + ground transport + R12,000 stipend (~EUR 600), NO FLIGHTS (check R-022). Max 5 on stage.",
+      "form_url": "https://www.themusicimbizo.co.za/perform-at-the-music-imbizo-2027/",
+      "faq_url": "https://www.themusicimbizo.co.za/the-music-imbizo-2027-opens-calls-for-musicians-speakers-and-films/",
       "artists": ["AMINE", "CONTRAST"],
       "already_submitted": [],
       "notes": "Gmail audit 2026-12-21: Only old 2025 email inquiry (2024-09-11). Only projects <=5 musicians fit!"

@@ -52,6 +52,21 @@ function resolveArtistForOpp(artist, opp) {
   return artist;
 }
 
+function buildScannedRows(opp, artist) {
+  if (!opp?.formFields?.length || !artist) return [];
+  return opp.formFields.map((ff, idx) => {
+    const val = ff.value !== undefined ? ff.value : ff.field ? artist[ff.field] || "" : "";
+    return {
+      key: `ff_${idx}`,
+      label: `${ff.label}${ff.required ? " *" : ""}`,
+      value: val,
+      note: ff.note || "",
+      missing: !val,
+      multiline: String(val).length > 90,
+    };
+  });
+}
+
 function buildRows(artist) {
   if (!artist) return [];
   return [
@@ -88,13 +103,17 @@ function buildRows(artist) {
 }
 
 function buildFullBrief(opp, artist) {
+  const scanned = buildScannedRows(opp, artist);
   const lines = [
     `${opp.name} — ${artist.name}`,
     `Formulaire : ${opp.url}`,
+    ...(opp.faqUrl ? [`Infos / FAQ : ${opp.faqUrl}`] : []),
     `Deadline : ${opp.deadlineLabel}`,
     `Frais : ${opp.feeNote}`,
     "",
-    ...buildRows(artist).map((r) => `${r.label} : ${r.value}`),
+    ...(scanned.length
+      ? scanned.map((r) => `${r.label} : ${r.value || `[À CONFIRMER]${r.note ? " — " + r.note : ""}`}`)
+      : buildRows(artist).map((r) => `${r.label} : ${r.value}`)),
   ];
   return lines.join("\n");
 }
@@ -252,13 +271,13 @@ export default function FormsPage() {
       <main className="forms-list">
         <section className="forms-ext-banner">
           <div>
-            <strong>Extension Brave / Chrome v1.1.0 (1-clic) — Fin du copier-coller</strong>
+            <strong>Extension Brave / Chrome v1.2.0 — Tous les champs scannés (21/12)</strong>
             <p>
-              Auto-mode <strong>SOLO</strong> (petits cachets), synchro live Vercel, 0 auto-submit. 1) Téléchargez &amp; dézippez · 2) <code>brave://extensions</code> → Mode développeur · 3) Rechargez le dossier dézippé.
+              Remplit Musikfest, Departure (<strong>SOLO</strong>), Great Escape, Music Imbizo, Winnipeg &amp; T.U. Jazz (radios factuels, bios 100 mots, Confirm Email, relations). 0 auto-submit (R-001).
             </p>
           </div>
           <a href="/debo-autofill-ext.zip" download className="forms-open-btn">
-            Télécharger v1.1.0
+            Télécharger v1.2.0
           </a>
         </section>
 
@@ -280,6 +299,7 @@ export default function FormsPage() {
           const artist = activeArtistKey ? resolveArtistForOpp(FORMS_ARTISTS[activeArtistKey], opp) : null;
           const pairKey = activeArtistKey ? `${opp.id}__${activeArtistKey}` : opp.id;
           const pairStatus = activeArtistKey ? statusMap[pairKey]?.status || "todo" : "done";
+          const scannedRows = buildScannedRows(opp, artist);
           const rows = buildRows(artist);
 
           return (
@@ -312,14 +332,26 @@ export default function FormsPage() {
                   )}
                 </div>
 
-                <a
-                  href={opp.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="forms-open-btn"
-                >
-                  Ouvrir <ExternalLink size={15} />
-                </a>
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px", flexShrink: 0 }}>
+                  <a
+                    href={opp.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="forms-open-btn"
+                  >
+                    Ouvrir form <ExternalLink size={15} />
+                  </a>
+                  {opp.faqUrl && (
+                    <a
+                      href={opp.faqUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ fontSize: "11px", color: "#93c5fd", textAlign: "center", textDecoration: "none" }}
+                    >
+                      FAQ / règles ↗
+                    </a>
+                  )}
+                </div>
               </div>
 
               {!hasArtists ? (
@@ -404,17 +436,57 @@ export default function FormsPage() {
                 </div>
               )}
 
-              <div className="forms-rows">
-                {rows.map((row) => (
-                  <CopyRow
-                    key={row.key}
-                    row={row}
-                    idPrefix={pairKey}
-                    copiedId={copiedId}
-                    onCopy={handleCopy}
-                  />
-                ))}
-              </div>
+              {scannedRows.length > 0 && (
+                <div className="forms-rows" style={{ marginBottom: "10px" }}>
+                  <div style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".4px", color: "#93c5fd", padding: "2px 0 4px" }}>
+                    Réponses exactes dans l&apos;ordre du formulaire ({scannedRows.filter((r) => !r.missing).length}/{scannedRows.length} prêtes)
+                  </div>
+                  {scannedRows.map((row) =>
+                    row.missing ? (
+                      <div
+                        key={row.key}
+                        className="f-copy-row"
+                        style={{ opacity: 0.9, borderColor: "rgba(245,158,11,0.4)", background: "rgba(245,158,11,0.08)", cursor: "default" }}
+                      >
+                        <div className="f-copy-meta">
+                          <span className="f-copy-label">{row.label}</span>
+                          <span className="f-copy-val" style={{ color: "#fde68a", fontSize: "12px" }}>
+                            {row.note || "À confirmer avec l'artiste (ne pas inventer)"}
+                          </span>
+                        </div>
+                        <span className="f-copy-badge" style={{ color: "#fbbf24" }}>
+                          À fournir
+                        </span>
+                      </div>
+                    ) : (
+                      <CopyRow
+                        key={row.key}
+                        row={row}
+                        idPrefix={`${pairKey}_s`}
+                        copiedId={copiedId}
+                        onCopy={handleCopy}
+                      />
+                    )
+                  )}
+                </div>
+              )}
+
+              <details style={{ marginBottom: "10px" }}>
+                <summary style={{ cursor: "pointer", fontSize: "12px", color: "#9ca3af", marginBottom: "6px" }}>
+                  Tous les champs bruts du profil ({rows.length})
+                </summary>
+                <div className="forms-rows">
+                  {rows.map((row) => (
+                    <CopyRow
+                      key={row.key}
+                      row={row}
+                      idPrefix={pairKey}
+                      copiedId={copiedId}
+                      onCopy={handleCopy}
+                    />
+                  ))}
+                </div>
+              </details>
 
               {Array.isArray(artist.mp3_files) && artist.mp3_files.length > 0 ? (
                 <div className="forms-mp3-box">

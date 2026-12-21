@@ -1,6 +1,6 @@
 const LIVE_DATA_URL = "https://debo-dashboard.vercel.app/forms-data.json";
 const STORAGE_STATUS = "debo_ext_status_v1";
-const STORAGE_DATA = "debo_ext_data_v2";
+const STORAGE_DATA = "debo_ext_data_v3";
 
 function resolveArtistForOpp(artist, opp) {
   if (!artist) return null;
@@ -55,15 +55,17 @@ function detectOpportunity(url) {
   if (!url || !appData?.opportunities) return null;
   try {
     const host = new URL(url).hostname.replace(/^www\./, "").toLowerCase();
+    const matchesUrl = (candidate) => {
+      if (!candidate) return false;
+      try {
+        const oppHost = new URL(candidate).hostname.replace(/^www\./, "").toLowerCase();
+        return host === oppHost || host.endsWith("." + oppHost) || oppHost.endsWith("." + host);
+      } catch {
+        return false;
+      }
+    };
     return (
-      appData.opportunities.find((opp) => {
-        try {
-          const oppHost = new URL(opp.url).hostname.replace(/^www\./, "").toLowerCase();
-          return host === oppHost || host.endsWith("." + oppHost) || oppHost.endsWith("." + host);
-        } catch {
-          return false;
-        }
-      }) || null
+      appData.opportunities.find((opp) => matchesUrl(opp.url) || matchesUrl(opp.faqUrl)) || null
     );
   } catch {
     return null;

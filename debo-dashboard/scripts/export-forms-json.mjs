@@ -12,7 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 
 const payload = {
-  version: 2,
+  version: 3,
   updated_at: new Date().toISOString().slice(0, 10),
   contact: FORMS_CONTACT,
   artists: FORMS_ARTISTS,
