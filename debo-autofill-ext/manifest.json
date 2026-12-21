@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "DEBO 1-Click Form Autofill",
-  "version": "1.0.0",
-  "description": "Remplit les formulaires de festivals 2027 en 1 clic pour tout le roster DEBO. Ne clique jamais sur Envoyer (R-001).",
+  "version": "1.1.0",
+  "description": "Remplit les formulaires de festivals 2027 en 1 clic pour tout le roster DEBO (auto-mode SOLO petits cachets). Ne clique jamais sur Envoyer (R-001).",
   "permissions": ["activeTab", "scripting", "storage"],
   "host_permissions": ["https://debo-dashboard.vercel.app/*"],
   "action": {

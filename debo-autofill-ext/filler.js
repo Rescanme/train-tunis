@@ -173,8 +173,14 @@ window.__deboRunAutofill = function (payload) {
     if (/\b(deezer)\b/.test(lbl)) {
       return artist.deezer_url ? { key: "deezer", value: artist.deezer_url } : { key: "spotify", value: mainMusic };
     }
-    if (/\b(spotify|streaming|apple music)\b/.test(lbl)) {
+    if (/\b(apple music|itunes)\b/.test(lbl)) {
+      return artist.apple_music_url ? { key: "apple_music", value: artist.apple_music_url } : { key: "spotify", value: mainMusic };
+    }
+    if (/\b(spotify|streaming)\b/.test(lbl)) {
       return { key: "spotify", value: mainMusic };
+    }
+    if (/\b(press link|article|review|media coverage)\b/.test(lbl)) {
+      return artist.press_url ? { key: "press", value: artist.press_url } : null;
     }
     if (/\b(mp3|audio download|audio folder)\b/.test(lbl)) {
       const mp3Val = artist.mp3_folder_url || mainMusic;

@@ -1,5 +1,17 @@
 {
-  "updated_at": "2026-12-21T14:43:00Z",
+  "version": 2,
+  "updated_at": "2026-12-21",
+  "contact": {
+    "full_name": "Mohamed Seddik KEKLI",
+    "first_name": "Mohamed Seddik",
+    "last_name": "KEKLI",
+    "email": "seddik.kekli@gmail.com",
+    "phone": "+33 6 75 87 17 96",
+    "organization": "DEBO Booking",
+    "city": "Paris / Tunis",
+    "country": "France / Tunisia",
+    "website": "https://debo-dashboard.vercel.app"
+  },
   "artists": {
     "ERKEZ": {
       "key": "ERKEZ",
@@ -179,7 +191,18 @@
         "MP3 audio (T.U. Jazz uniquement)",
         "Rider technique / stage plot",
         "Photos HD >1 MB"
-      ]
+      ],
+      "solo_override": {
+        "name": "Amine Dhouibi (Solo)",
+        "shortLabel": "AMINE (Solo)",
+        "stage_count": "1",
+        "touring_count": "1",
+        "lineup": "Solo: guitar (1 musician on stage, 1 touring). Set: 40–60 min.",
+        "fee": "$100 CAD fixed showcase fee (solo)",
+        "tech": "Standard solo guitar amp / DI (confirm stage needs directly).",
+        "bio_short": "Tunisian guitarist and composer Amine Dhouibi blends contemporary jazz improvisation with North African phrasing in a solo set. Following The Resurrection (2022) and Eternity Vol. I (2023), he released Eternity Vol. II (2026) and completed US residencies at I-Park and Arts Letters & Numbers.",
+        "bio_long": "Tunisian guitarist and composer Amine Dhouibi performs solo, weaving contemporary jazz improvisation together with North African melodic phrasing. Active across Europe and the United States (including residencies at I-Park and Arts Letters & Numbers), he followed The Resurrection (2022) and Eternity Vol. I (2023) with Eternity Vol. II (2026). Compact solo format: 1 musician on stage, 1 touring total, 40–60 minute set."
+      }
     },
     "CONTRAST": {
       "key": "CONTRAST",
@@ -275,7 +298,8 @@
       "bio_long": "Led by Tunisian drummer Mohamed Khachnaoui, Dendri Stambeli Movement brings North African ritual stambeli rhythms and timbres straight into conversation with raw rock and contemporary jazz. Built around their album BORI, the 7-piece ensemble transforms traditional trance structures into expansive, high-energy live performances suited for outdoor festival crowds and adventurous jazz stages alike.",
       "video_1": "https://www.youtube.com/watch?v=Tw5bjEGoj4k",
       "video_2": "https://www.youtube.com/watch?v=Yny07LohJvQ",
-      "spotify_url": "https://open.spotify.com/track/6IKyONvK8V3rbBs2F1xHsZ",
+      "spotify_url": "https://open.spotify.com/artist/6Ohsya5cQUkp3tGYyAfp0W",
+      "spotify_track_url": "https://open.spotify.com/track/6IKyONvK8V3rbBs2F1xHsZ",
       "photo_url": "https://drive.google.com/drive/folders/1WhMxgM8GCS9mYRarI7Mdz1ucaV0O_d5D?usp=sharing",
       "instagram_url": "https://www.instagram.com/dendri_stambeli_movement/",
       "facebook_url": "https://www.facebook.com/dendristambeli",
@@ -431,16 +455,14 @@
       "location": "Nelsonville, OH, USA",
       "dates": "17–19 juin 2027",
       "deadline": "2026-12-21",
-      "deadlineLabel": "21 déc. 2026 (23h59 ET — AUJOURD'HUI)",
-      "urgent": true,
+      "deadlineLabel": "21 déc. 2026 (23h59 ET — EXCLU)",
+      "urgent": false,
       "feeStatus": "paid",
-      "feeNote": "EXCLUSION R-060 : frais de candidature $20 USD vérifiés sur Jotform le 21/12 (deadline réelle = 21/12, pas 31/01)",
+      "feeNote": "EXCLUSION R-060 : frais de candidature $20 USD vérifiés sur Jotform le 21/12 (deadline réelle = 21/12, pas 31/01) — ne pas soumettre",
       "url": "https://pci.jotform.com/form/262246507611150",
-      "artists": [
-        "GULTRAH",
-        "AMINE"
-      ],
-      "alreadySubmitted": []
+      "artists": [],
+      "alreadySubmitted": [],
+      "excludedReason": "Frais $20 USD (R-060)"
     },
     {
       "id": "the-great-escape-2027",
@@ -481,6 +503,10 @@
   ],
   "excluded": [
     "Règle petits cachets (21/12/2026) — quand le cachet est petit (ex. Departure $100/$150 CAD), soumettre uniquement Amine Dhouibi en SOLO (retirer les groupes)",
+    "Règle mandat externe (21/12/2026) — demander une soumission festival confirme le mandat DEBO pour tout groupe ayant déjà envoyé son dossier",
+    "Règle questions artistes (21/12/2026) — ne demander que les champs strictement obligatoires des formulaires 2027",
+    "Song City Festival 2027 — ERKEZ, GULTRAH & CONTRAST confirmés (reçus 21/12/2026)",
+    "Nelsonville Music Festival 2027 — frais de $20 USD vérifiés sur Jotform le 21/12 (exclu R-060)",
     "NXNE 2027 — retiré sur demande propriétaire (21/12/2026)",
     "Coastal Jazz / Vancouver 2027 — ERKEZ, AMINE, GULTRAH déjà confirmés (06–09/12)",
     "Liverpool Sound City 2027 — ERKEZ, AMINE déjà confirmés (09/12)",

@@ -44,7 +44,16 @@ async function copyText(text) {
   }
 }
 
+function resolveArtistForOpp(artist, opp) {
+  if (!artist) return null;
+  if (opp?.formatOverride === "SOLO" && artist.solo_override) {
+    return { ...artist, ...artist.solo_override, isSoloOverride: true };
+  }
+  return artist;
+}
+
 function buildRows(artist) {
+  if (!artist) return [];
   return [
     { key: "name", label: "Nom du projet / groupe", value: artist.name },
     { key: "bio_short", label: "Bio courte (~40 mots)", value: artist.bio_short, multiline: true },
@@ -61,12 +70,14 @@ function buildRows(artist) {
     { key: "video_1", label: "Vidéo live 1", value: artist.video_1 },
     { key: "video_2", label: "Vidéo live 2", value: artist.video_2 },
     { key: "spotify", label: "Spotify", value: artist.spotify_url },
+    { key: "apple_music", label: "Apple Music", value: artist.apple_music_url },
     { key: "deezer", label: "Deezer", value: artist.deezer_url },
     { key: "bandcamp", label: "Bandcamp", value: artist.bandcamp_url },
     { key: "mp3_folder", label: "Dossier MP3 (Drive)", value: artist.mp3_folder_url },
     { key: "instagram", label: "Instagram", value: artist.instagram_url },
     { key: "facebook", label: "Facebook", value: artist.facebook_url },
     { key: "photo", label: "Photo presse HD", value: artist.photo_url },
+    { key: "press", label: "Presse", value: artist.press_url },
     { key: "website", label: "Site web", value: artist.website_url },
     { key: "contact_name", label: "Contact (nom complet)", value: FORMS_CONTACT.full_name },
     { key: "role_title", label: "Titre / rôle (R-040)", value: artist.role_title },
@@ -162,11 +173,15 @@ export default function FormsPage() {
 
   const visibleOpps = useMemo(() => {
     return FORMS_OPPORTUNITIES.filter((opp) => {
-      if (artistFilter !== "ALL" && !opp.artists.includes(artistFilter)) return false;
-      if (filter === "urgent") return opp.urgent;
+      if (artistFilter !== "ALL") {
+        const inQueue = opp.artists.includes(artistFilter);
+        const inDone = opp.alreadySubmitted.some((s) => s.startsWith(artistFilter));
+        if (!inQueue && !inDone) return false;
+      }
+      if (filter === "urgent") return opp.urgent && opp.artists.length > 0;
       const statuses = opp.artists.map((a) => statusMap[`${opp.id}__${a}`]?.status || "todo");
-      if (filter === "todo") return statuses.some((s) => s === "todo");
-      if (filter === "done") return statuses.some((s) => s === "done");
+      if (filter === "todo") return opp.artists.length > 0 && statuses.some((s) => s === "todo");
+      if (filter === "done") return statuses.some((s) => s === "done") || (opp.artists.length === 0 && opp.alreadySubmitted.length > 0);
       return true;
     });
   }, [filter, artistFilter, statusMap]);
@@ -237,13 +252,13 @@ export default function FormsPage() {
       <main className="forms-list">
         <section className="forms-ext-banner">
           <div>
-            <strong>Extension Brave / Chrome (1-clic) — Fin du copier-coller</strong>
+            <strong>Extension Brave / Chrome v1.1.0 (1-clic) — Fin du copier-coller</strong>
             <p>
-              1) Téléchargez &amp; dézippez · 2) Ouvrez <code>brave://extensions</code> → Mode développeur · 3) <em>Charger l&apos;extension non empaquetée</em>.
+              Auto-mode <strong>SOLO</strong> (petits cachets), synchro live Vercel, 0 auto-submit. 1) Téléchargez &amp; dézippez · 2) <code>brave://extensions</code> → Mode développeur · 3) Rechargez le dossier dézippé.
             </p>
           </div>
           <a href="/debo-autofill-ext.zip" download className="forms-open-btn">
-            Télécharger .zip
+            Télécharger v1.1.0
           </a>
         </section>
 
@@ -255,14 +270,16 @@ export default function FormsPage() {
         )}
 
         {visibleOpps.map((opp) => {
-          const fallbackArtist =
-            artistFilter !== "ALL" && opp.artists.includes(artistFilter)
+          const hasArtists = opp.artists.length > 0;
+          const fallbackArtist = hasArtists
+            ? artistFilter !== "ALL" && opp.artists.includes(artistFilter)
               ? artistFilter
-              : opp.artists.find((a) => !statusMap[`${opp.id}__${a}`]) || opp.artists[0];
-          const activeArtistKey = selectedArtistByOpp[opp.id] || fallbackArtist;
-          const artist = FORMS_ARTISTS[activeArtistKey];
-          const pairKey = `${opp.id}__${activeArtistKey}`;
-          const pairStatus = statusMap[pairKey]?.status || "todo";
+              : opp.artists.find((a) => !statusMap[`${opp.id}__${a}`]) || opp.artists[0]
+            : null;
+          const activeArtistKey = hasArtists ? selectedArtistByOpp[opp.id] || fallbackArtist : null;
+          const artist = activeArtistKey ? resolveArtistForOpp(FORMS_ARTISTS[activeArtistKey], opp) : null;
+          const pairKey = activeArtistKey ? `${opp.id}__${activeArtistKey}` : opp.id;
+          const pairStatus = activeArtistKey ? statusMap[pairKey]?.status || "todo" : "done";
           const rows = buildRows(artist);
 
           return (
@@ -276,6 +293,12 @@ export default function FormsPage() {
                     <span className={`f-badge ${opp.feeStatus === "free" ? "ok" : opp.feeStatus === "paid" ? "danger" : "warn"}`}>
                       {opp.feeStatus === "free" ? "0 € OK" : opp.feeStatus === "paid" ? "PAYANT · R-060" : "VÉRIFIER 0 €"}
                     </span>
+                    {opp.formatOverride && (
+                      <span className="f-badge warn">{opp.formatOverride} UNIQUEMENT</span>
+                    )}
+                    {!hasArtists && opp.alreadySubmitted.length > 0 && (
+                      <span className="f-badge ok">TERMINÉ ✓</span>
+                    )}
                   </div>
                   <h2>{opp.name}</h2>
                   <p className="forms-meta">
@@ -299,6 +322,20 @@ export default function FormsPage() {
                 </a>
               </div>
 
+              {!hasArtists ? (
+                <div className="forms-mp3-missing">
+                  {opp.excludedReason ? (
+                    <>
+                      <XCircle size={14} /> <span>Exclu : {opp.excludedReason}</span>
+                    </>
+                  ) : (
+                    <>
+                      <CheckCircle2 size={14} /> <span>Toutes les candidatures prévues sont déjà soumises ({opp.alreadySubmitted.join(", ")}).</span>
+                    </>
+                  )}
+                </div>
+              ) : (
+                <>
               <div className="forms-artist-tabs">
                 {opp.artists.map((ak) => {
                   const st = statusMap[`${opp.id}__${ak}`]?.status;
@@ -313,7 +350,7 @@ export default function FormsPage() {
                     >
                       {st === "done" && <Check size={13} />}
                       {st === "excluded" && <XCircle size={13} />}
-                      {ak}
+                      {opp.formatOverride === "SOLO" && FORMS_ARTISTS[ak]?.solo_override ? `${ak} (Solo)` : ak}
                     </button>
                   );
                 })}
@@ -428,6 +465,8 @@ export default function FormsPage() {
                     {(artist.missing_assets || ["MP3 audio manquants"]).join(" · ")}
                   </span>
                 </div>
+              )}
+                </>
               )}
             </section>
           );

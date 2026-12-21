@@ -101,6 +101,23 @@ body {
   flex-shrink: 0;
 }
 
+.detected.danger {
+  border-color: rgba(248, 113, 113, 0.55);
+  background: var(--red-soft);
+}
+
+.detected.danger .dot {
+  background: var(--red);
+}
+
+.detected.danger strong {
+  color: #fecaca;
+}
+
+.detected.danger span {
+  color: #fca5a5;
+}
+
 .detected-text {
   display: flex;
   flex-direction: column;

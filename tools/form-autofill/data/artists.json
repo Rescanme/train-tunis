@@ -35,9 +35,12 @@
       "video_secondary": "https://www.youtube.com/watch?v=7J90CL-vRt8",
       "spotify_url": "https://open.spotify.com/artist/3mAyiiMsTekg4AH3OdVaVx",
       "instagram_url": "https://www.instagram.com/erkez.hiphop/",
+      "facebook_url": "https://www.facebook.com/erkezhiphop/",
+      "press_url": "https://www.tekiano.com/2024/03/28/erkez-hiphop-sapprete-a-faire-une-tournee-mondiale-de-montreal-a-paris-retenez-les-dates/",
       "website_url": "https://debo-dashboard.vercel.app/epk/erkez-hiphop-epk.pdf",
+      "mp3_folder_url": "https://drive.google.com/drive/folders/1yUBYytL1GTodgvxNVKtfX8XZQrjuLfQb",
       "press_photo_url": "",
-      "notes": "Verified facts only."
+      "notes": "Verified facts only. 12 MP3s in Drive."
     },
     "GULTRAH": {
       "id": "DEBO-0002",
@@ -62,7 +65,11 @@
       "video_primary": "https://www.youtube.com/watch?v=f4Z8HjyMWaQ",
       "video_secondary": "https://www.youtube.com/channel/UClnDsmzqa2nyyHfqwOs2Pzw",
       "spotify_url": "https://open.spotify.com/artist/3ifW3hBoqUFSwwwjGrQtba",
+      "deezer_url": "https://www.deezer.com/en/artist/94121152",
+      "bandcamp_url": "https://dubcaravan.bandcamp.com/album/dub-revival",
       "instagram_url": "https://www.instagram.com/gultrah/",
+      "facebook_url": "https://www.facebook.com/Gultrah-Sound-System-63890809179/",
+      "press_url": "https://www.lagrosseradio.com/webzine-reggae/p210473-dub-caravan-x-gultrah-sound-system-dub-revival/",
       "website_url": "https://debo-dashboard.vercel.app/epk/gultrah-press-kit-2026.pdf",
       "press_photo_url": "",
       "notes": "Verified facts only."
@@ -89,12 +96,21 @@
       "epk_url": "https://debo-dashboard.vercel.app/epk/amine-dhouibi-press-kit.pdf",
       "video_primary": "https://drive.google.com/file/d/1WzNsPDGmtiKJ7kTzYGucEypvoMNSofyd/view",
       "video_secondary": "https://www.youtube.com/watch?v=qfdbeKH6UBs",
-      "spotify_url": "https://open.spotify.com/artist/3Cves0cfEwpeorFIXtwczg",
+      "spotify_url": "https://open.spotify.com/artist/0lsrMaBkY0kFHdAifubSBV",
+      "apple_music_url": "https://music.apple.com/us/artist/amine-dhouibi/1630195859",
       "bandcamp_url": "https://amenmusic.bandcamp.com/",
       "instagram_url": "https://www.instagram.com/amen_music_/",
+      "facebook_url": "https://www.facebook.com/Amine-Dhouibi-287305621911850",
       "website_url": "https://aminedhouibi.vercel.app/",
       "press_photo_url": "",
-      "notes": "Verified facts only."
+      "solo_override": {
+        "name": "Amine Dhouibi (Solo)",
+        "stage_count": 1,
+        "touring_count": 1,
+        "lineup_summary": "Solo: guitar (1 musician on stage, 1 touring). Set: 40–60 min.",
+        "fee_reference": "$100 CAD fixed showcase fee (solo)"
+      },
+      "notes": "Verified facts only. Use solo_override for small-fee showcases (e.g., Departure 2027)."
     },
     "CONTRAST": {
       "id": "DEBO-0006",
@@ -116,10 +132,12 @@
       "bio_short": "Led by bassist and composer Slim Abida, Contrast delivers electric Mediterranean jazz-fusion shaped by odd-meter grooves, biting guitar, and layered keyboards. Featured on the album Fréquences basses, touring primarily as a quartet (5 total).",
       "bio_long": "Contrast is the instrumental jazz-fusion project of bassist and composer Slim Abida. Drawing on Mediterranean rhythmic asymmetry, punchy electric bass lines, expressive keys, and modern guitar textures, the music balances tight composition with high-energy live improvisation. Captured on the album Fréquences basses, Contrast tours primarily in a compact Quartet lineup (5 touring total), with Quintet and Sextet options available.",
       "epk_url": "https://debo-dashboard.vercel.app/epk/contrast-quartet-epk.pdf",
-      "video_primary": "https://drive.google.com/file/d/1oDsGuOLcapOnLZnagw_w-6Paw7jQGVJj/view?usp=drive_web",
-      "video_secondary": "",
-      "spotify_url": "",
-      "instagram_url": "",
+      "video_primary": "https://www.youtube.com/watch?v=75OjdPJTQ1M",
+      "video_secondary": "https://drive.google.com/file/d/1oDsGuOLcapOnLZnagw_w-6Paw7jQGVJj/view?usp=drive_web",
+      "spotify_url": "https://open.spotify.com/intl-fr/artist/5VGx7T3WkMIB5stG6jBi6h",
+      "apple_music_url": "https://music.apple.com/fr/artist/slim-abida/1498970701",
+      "instagram_url": "https://www.instagram.com/slimabidaproject/",
+      "facebook_url": "https://www.facebook.com/slimabidaproject/",
       "website_url": "https://www.slimabida.fr",
       "press_photo_url": "https://drive.google.com/file/d/1383cMvRvfVjcm94NZj9wI53nFpF8ujrr/view?usp=drive_web",
       "notes": "Verified facts only."
@@ -144,10 +162,13 @@
       "bio_short": "Born in 2021 at the Carthage Music Days, DENYA brings together vocalist Mohamed Ali 'Dali' Chebil and ney/kawala player Mohamed Ben Salha. Blending Sufi rhythms, Tunisian poetry, and contemporary arrangements, their 8-track debut DENYA (2023) premiered on stages including Hammamet.",
       "bio_long": "Born in 2021 during the Carthage Music Days, DENYA unites vocalist Mohamed Ali 'Dali' Chebil and ney/kawala player Mohamed Ben Salha around Tunisian musical heritage, Sufi traditions, and contemporary arrangements. Rather than freezing traditional repertoire in place, they craft intimate, resonant performances where poetic vocals and wind instruments breathe freely. Their 8-track album DENYA (2023) has been presented on stages including the Hammamet International Festival.",
       "epk_url": "https://debo-dashboard.vercel.app/epk/denya-epk.pdf",
-      "video_primary": "",
+      "video_primary": "https://www.youtube.com/watch?v=BR9M0wouxOk",
       "video_secondary": "",
-      "spotify_url": "",
+      "spotify_url": "https://open.spotify.com/track/4cC3glt9uAoqRy14O8C1qT",
+      "deezer_url": "https://www.deezer.com/us/album/410901917",
       "instagram_url": "",
+      "facebook_url": "https://www.facebook.com/people/Dali-Chebil-%D9%85%D8%AD%D9%85%D8%AF-%D8%B9%D9%84%D9%8A-%D8%B4%D8%A8%D9%8A%D9%84/100089125561063/",
+      "press_url": "https://www.cmam.tn/activite/en/184/DENYA.html",
       "website_url": "https://debo-dashboard.vercel.app/epk/denya-epk.pdf",
       "press_photo_url": "",
       "notes": "Confirm verified YT/Spotify links before submitting to video-required forms."
@@ -173,14 +194,16 @@
       "bio_long": "Led by Tunisian drummer Mohamed Khachnaoui, Dendri Stambeli Movement brings North African ritual stambeli rhythms and timbres straight into conversation with raw rock and contemporary jazz. Built around their album BORI, the 7-piece ensemble transforms traditional trance structures into expansive, high-energy live performances suited for outdoor festival crowds and adventurous jazz stages alike.",
       "epk_url": "",
       "video_primary": "https://www.youtube.com/watch?v=Tw5bjEGoj4k",
-      "video_secondary": "https://drive.google.com/drive/folders/1-9QzQXSRPZpsWMlgq6VjzTPpx9Cwp8P2?usp=sharing",
+      "video_secondary": "https://www.youtube.com/watch?v=Yny07LohJvQ",
       "audio_wav_url": "https://drive.google.com/drive/folders/1-Di1T3A29RXQ_VKo1taHlAV70NoIqCzP?usp=sharing",
-      "spotify_url": "",
+      "mp3_folder_url": "https://drive.google.com/drive/folders/1GqkwQeXnWD6vXNx9RWhmz1O8xkZQdPUr",
+      "spotify_url": "https://open.spotify.com/artist/6Ohsya5cQUkp3tGYyAfp0W",
+      "spotify_track_url": "https://open.spotify.com/track/6IKyONvK8V3rbBs2F1xHsZ",
       "instagram_url": "https://www.instagram.com/dendri_stambeli_movement/",
       "facebook_url": "https://www.facebook.com/dendristambeli",
       "website_url": "https://www.instagram.com/dendri_stambeli_movement/",
       "press_photo_url": "https://drive.google.com/drive/folders/1WhMxgM8GCS9mYRarI7Mdz1ucaV0O_d5D?usp=sharing",
-      "notes": "WARNING: confirm owner mandate/lineup & upload press kit PDF before submitting externally. Gmail reply 2026-12-21 attached press kit dendri 6.pdf + Full Band rider."
+      "notes": "Mandate confirmed by owner. Mostly Jazz pitch sent 2026-12-21 (1a29905133cb99c9). 7 BORI MP3s in Drive. PDF press kit + Full Band rider in Gmail 1a2985a021744010."
     }
   }
 }

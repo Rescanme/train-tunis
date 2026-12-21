@@ -1,6 +1,14 @@
 const LIVE_DATA_URL = "https://debo-dashboard.vercel.app/forms-data.json";
 const STORAGE_STATUS = "debo_ext_status_v1";
-const STORAGE_DATA = "debo_ext_data_v1";
+const STORAGE_DATA = "debo_ext_data_v2";
+
+function resolveArtistForOpp(artist, opp) {
+  if (!artist) return null;
+  if (opp?.formatOverride === "SOLO" && artist.solo_override) {
+    return { ...artist, ...artist.solo_override };
+  }
+  return artist;
+}
 
 let appData = null;
 let statusMap = {};
@@ -170,14 +178,24 @@ function renderEpkHelper(artistKey) {
 }
 
 async function fillWithArtist(artistKey) {
-  const artist = appData?.artists?.[artistKey];
-  if (!artist || !activeTab?.id) return;
+  const baseArtist = appData?.artists?.[artistKey];
+  if (!baseArtist || !activeTab?.id) return;
+  const artist = resolveArtistForOpp(baseArtist, detectedOpp);
   lastArtistKey = artistKey;
   renderEpkHelper(artistKey);
 
   const url = activeTab.url || "";
   if (url.startsWith("chrome://") || url.startsWith("brave://") || url.startsWith("chrome-extension://")) {
     showResult("err", "Page système protégée", "Ouvrez d'abord un formulaire festival dans cet onglet.");
+    return;
+  }
+
+  if (detectedOpp?.feeStatus === "paid") {
+    showResult(
+      "err",
+      "⚠ EXCLUSION R-060 — Formulaire payant",
+      detectedOpp.feeNote || "Ne pas soumettre de candidature payante."
+    );
     return;
   }
 
@@ -245,9 +263,18 @@ function renderAll() {
   // Detected opportunity banner
   detectedOpp = detectOpportunity(activeTab?.url);
   if (detectedOpp) {
-    el("detectedBox").classList.remove("hidden");
+    const detBox = el("detectedBox");
+    detBox.classList.remove("hidden");
+    detBox.classList.toggle("danger", detectedOpp.feeStatus === "paid");
     el("detectedName").textContent = detectedOpp.name;
-    el("detectedMeta").textContent = `DL ${detectedOpp.deadlineLabel} · Projets: ${detectedOpp.artists.join(", ")}`;
+    if (detectedOpp.feeStatus === "paid") {
+      el("detectedMeta").textContent = `EXCLUSION R-060 : ${detectedOpp.excludedReason || "payant — ne pas envoyer"}`;
+    } else if (!detectedOpp.artists.length && detectedOpp.alreadySubmitted?.length) {
+      el("detectedMeta").textContent = `✓ Déjà envoyés : ${detectedOpp.alreadySubmitted.join(", ")}`;
+    } else {
+      const modeTxt = detectedOpp.formatOverride ? ` · ${detectedOpp.formatOverride} uniquement` : "";
+      el("detectedMeta").textContent = `DL ${detectedOpp.deadlineLabel} · Projets: ${detectedOpp.artists.join(", ")}${modeTxt}`;
+    }
   } else {
     el("detectedBox").classList.add("hidden");
   }
@@ -256,11 +283,12 @@ function renderAll() {
   const grid = el("artistGrid");
   grid.innerHTML = "";
   Object.values(appData.artists).forEach((artist) => {
+    const effective = resolveArtistForOpp(artist, detectedOpp);
     const btn = document.createElement("button");
     const isSuggested = detectedOpp?.artists?.includes(artist.key);
     const isDone = detectedOpp && statusMap[taskKey(detectedOpp.id, artist.key)] === "done";
     btn.className = `artist-btn${isSuggested ? " suggested" : ""}${isDone ? " done" : ""}`;
-    btn.innerHTML = `<span>${artist.shortLabel}</span><small>${isDone ? "envoyé ✓" : isSuggested ? "à envoyer" : "remplir"}</small>`;
+    btn.innerHTML = `<span>${effective.shortLabel}</span><small>${isDone ? "envoyé ✓" : isSuggested ? "à envoyer" : "remplir"}</small>`;
     btn.onclick = () => fillWithArtist(artist.key);
     grid.appendChild(btn);
   });
@@ -279,7 +307,6 @@ function renderAll() {
   const qList = el("queueList");
   qList.innerHTML = "";
   appData.opportunities.forEach((opp) => {
-    const pending = opp.artists.filter((ak) => statusMap[taskKey(opp.id, ak)] !== "done");
     opp.artists.forEach((ak) => {
       const k = taskKey(opp.id, ak);
       const isDone = statusMap[k] === "done";
@@ -290,10 +317,11 @@ function renderAll() {
       main.className = "q-main";
       const title = document.createElement("div");
       title.className = "q-title";
-      title.textContent = `${ak} → ${opp.name}`;
+      const labelAk = opp.formatOverride === "SOLO" && appData.artists[ak]?.solo_override ? `${ak} (Solo)` : ak;
+      title.textContent = `${labelAk} → ${opp.name}`;
       const meta = document.createElement("div");
       meta.className = "q-meta";
-      meta.textContent = `DL ${opp.deadlineLabel}${opp.feeStatus === "verify" ? " · vérif 0€" : " · 0€"}`;
+      meta.textContent = `DL ${opp.deadlineLabel}${opp.feeStatus === "verify" ? " · vérif 0€" : " · 0€"}${opp.formatOverride ? ` · ${opp.formatOverride}` : ""}`;
       main.appendChild(title);
       main.appendChild(meta);
 
@@ -323,7 +351,6 @@ function renderAll() {
       item.appendChild(actions);
       qList.appendChild(item);
     });
-    void pending;
   });
 }
 
