@@ -383,7 +383,24 @@ async function main() {
     headless: false,
     viewport: { width: 1400, height: 900 }
   });
-  const page = context.pages()[0] || (await context.newPage());
+  const mainPage = context.pages()[0] || (await context.newPage());
+  let currentPack = [];
+  let currentMeta = null;
+  let activePage = mainPage;
+
+  // Automatically attach autofill + Copy HUD to any new tab opened via "APPLY HERE"
+  context.on("page", async (newPage) => {
+    activePage = newPage;
+    try {
+      await newPage.waitForLoadState("domcontentloaded", { timeout: 30000 });
+      await newPage.waitForTimeout(1500);
+      if (currentMeta && currentPack.length > 0) {
+        const res = await fillAndInjectHud(newPage, currentPack, currentMeta);
+        console.log(`\n[New tab] ${newPage.url()}\nAuto-filled ${res.filledCount} field(s) + Copy HUD injected!`);
+      }
+    } catch {}
+  });
+
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 
   try {
@@ -396,6 +413,9 @@ async function main() {
         deadline: task.opp.deadline,
         fee_status: task.opp.fee_status
       };
+      currentPack = pack;
+      currentMeta = meta;
+      activePage = mainPage;
 
       console.log("\n" + "=".repeat(72));
       console.log(`[${i + 1}/${pending.length}] ${task.opp.name} — ${task.artist.name}`);
@@ -408,41 +428,51 @@ async function main() {
       if (task.artist.notes) console.log(`Artist note: ${task.artist.notes}`);
       console.log("=".repeat(72));
 
-      await page.goto(task.opp.form_url, { waitUntil: "domcontentloaded", timeout: 45000 });
-      await page.waitForTimeout(1500);
+      await mainPage.goto(task.opp.form_url, { waitUntil: "domcontentloaded", timeout: 45000 });
+      await mainPage.waitForTimeout(1500);
 
-      let fillRes = await fillAndInjectHud(page, pack, meta);
+      let fillRes = await fillAndInjectHud(mainPage, pack, meta);
       console.log(`Auto-filled ${fillRes.filledCount} field(s) + injected Copy HUD (top-right).`);
 
       while (true) {
         const ans = (
           await ask(
             rl,
-            `\nAction? [f]=re-fill current page (after navigating/multi-step) | [s]=mark SUBMITTED | [x]=EXCLUDE (fee/ineligible) | [k]=skip for later | [q]=quit : `
+            `\nAction? [f]=re-fill active/latest tab | [s]=mark SUBMITTED | [x]=EXCLUDE (fee/ineligible) | [k]=skip for later | [q]=quit : `
           )
         )
           .trim()
           .toLowerCase();
 
         if (ans === "f") {
-          fillRes = await fillAndInjectHud(page, pack, meta);
-          console.log(`Re-ran autofill: ${fillRes.filledCount} new field(s) filled + HUD refreshed.`);
+          const allPages = context.pages().filter((p) => !p.isClosed());
+          const targetPage = allPages[allPages.length - 1] || activePage;
+          activePage = targetPage;
+          await targetPage.waitForLoadState("domcontentloaded", { timeout: 15000 }).catch(() => {});
+          fillRes = await fillAndInjectHud(targetPage, pack, meta);
+          console.log(`Re-ran autofill on ${targetPage.url()}: ${fillRes.filledCount} new field(s) filled + HUD refreshed.`);
         } else if (ans === "s" || ans === "x" || ans === "k") {
           const statusMap = { s: "submitted", x: "excluded", k: "skipped" };
+          const allPages = context.pages().filter((p) => !p.isClosed());
+          const targetPage = allPages[allPages.length - 1] || activePage;
           const shotPath = path.join(SHOTS_DIR, `${task.taskKey}_${statusMap[ans]}.png`);
           try {
-            await page.screenshot({ path: shotPath, fullPage: false });
+            await targetPage.screenshot({ path: shotPath, fullPage: false });
           } catch {}
           state.updated_at = new Date().toISOString();
           state.entries[task.taskKey] = {
             status: statusMap[ans],
             at: state.updated_at,
-            url: page.url(),
+            url: targetPage.url(),
             auto_filled: fillRes.filledCount,
             screenshot: fs.existsSync(shotPath) ? shotPath : null
           };
           saveState(state);
           console.log(`Saved status: ${statusMap[ans]} -> ${STATE_PATH}`);
+          // Close extra tabs before moving to next opportunity
+          for (const extra of allPages) {
+            if (extra !== mainPage) await extra.close().catch(() => {});
+          }
           break;
         } else if (ans === "q") {
           console.log("Stopping — progress saved.");
