@@ -803,7 +803,7 @@ export const FORMS_OPPORTUNITIES = [
     urgent: true,
     feeStatus: "free",
     feeNote:
-      "TRÈS BON FIT ITINERIS · 0 € · Voyages + hôtel + per diems couverts (3 shows) · EXIGE un extrait vidéo autonome 8–20 min (demander à Marwen)",
+      "TRÈS BON FIT ITINERIS · 0 € · Voyages + hôtel + per diems couverts (3 shows) · Email avec vidéo 33:11 (LGD1XX_goZg), teaser, dossier, rider & 1 800 € net HT envoyé le 21/12 (Gmail 1a299a3059db3391) — soumettre aussi le Microsoft Form officiel avant le 15 janv.",
     url: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=LyFT0qqBOEuOUt5Wuat073ySb5BQIAZEi_4QaRvTsOFUM0ZMN0VNUjRJU0dRSVZJRkpWMUwzMElGTi4u",
     faqUrl: "https://kuopiodancefestival.fi/en/open-call-international-performance-proposals-for-gala-2027-2/",
     artists: ["ITINERIS"],
@@ -815,7 +815,7 @@ export const FORMS_OPPORTUNITIES = [
       { label: "4. Number of performers", value: "2 on stage (1 dancer + 1 live electronic musician)", required: true },
       { label: "5. Crew free to tour 10–13 June 2027?", value: "13 June confirmed available — 10–12 June pending confirmation", required: true, note: "13 juin confirmé par le propriétaire (21/12/2026) · 10–12 juin à confirmer pour l'équipe" },
       { label: "6. Country travelling from/to Kuopio", value: "Tunisia (Tunis) & France (Paris)", required: true },
-      { label: "7. Links: intro + CV + full excerpt recording (≤20 min) + rider", field: "epk_url", required: true, note: "Rider: https://drive.google.com/file/d/1FeWb27rS4PWIphBC1YmWoUc7NnqHYbZ9/view · MANQUE lien vidéo ≤ 20 min" },
+      { label: "7. Links: intro + CV + full excerpt recording (≤20 min) + rider", value: "Full recording (33:11, unlisted): https://www.youtube.com/watch?v=LGD1XX_goZg | Teaser (0:34): https://www.youtube.com/watch?v=Ff-e-AXvwU0 | Dossier & CV: https://drive.google.com/file/d/126oqBF96iMNWewB9zOZrbBkI9RcAuLWo/view | Rider: https://drive.google.com/file/d/1FeWb27rS4PWIphBC1YmWoUc7NnqHYbZ9/view", required: true, note: "Vidéo intégrale 33:11 transmise par email à Kuopio le 21/12/2026 ; soumettre aussi le Microsoft Form officiel avant le 15 janv." },
       { label: "8. Financial proposal (all 3 shows incl. authors rights)", value: "1,800 EUR net HT for 3 Gala performances (incl. authors rights; excl. travel/hotel/per diems covered by festival)", required: true, note: "Validé par Marwen (confirmé le 21/12/2026 ; email suivi Gmail 1a2999ad248267de)" },
       { label: "9. Contact info and website", value: "Mohamed Seddik Kekli · seddik.kekli@gmail.com · +33 6 75 87 17 96 · Dossier: https://drive.google.com/file/d/126oqBF96iMNWewB9zOZrbBkI9RcAuLWo/view", required: true },
     ],

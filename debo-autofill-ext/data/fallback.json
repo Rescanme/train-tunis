@@ -1381,7 +1381,7 @@
       "deadlineLabel": "15 janv. 2027",
       "urgent": true,
       "feeStatus": "free",
-      "feeNote": "TRÈS BON FIT ITINERIS · 0 € · Voyages + hôtel + per diems couverts (3 shows) · EXIGE un extrait vidéo autonome 8–20 min (demander à Marwen)",
+      "feeNote": "TRÈS BON FIT ITINERIS · 0 € · Voyages + hôtel + per diems couverts (3 shows) · Email avec vidéo 33:11 (LGD1XX_goZg), teaser, dossier, rider & 1 800 € net HT envoyé le 21/12 (Gmail 1a299a3059db3391) — soumettre aussi le Microsoft Form officiel avant le 15 janv.",
       "url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=LyFT0qqBOEuOUt5Wuat073ySb5BQIAZEi_4QaRvTsOFUM0ZMN0VNUjRJU0dRSVZJRkpWMUwzMElGTi4u",
       "faqUrl": "https://kuopiodancefestival.fi/en/open-call-international-performance-proposals-for-gala-2027-2/",
       "artists": [
@@ -1423,9 +1423,9 @@
         },
         {
           "label": "7. Links: intro + CV + full excerpt recording (≤20 min) + rider",
-          "field": "epk_url",
+          "value": "Full recording (33:11, unlisted): https://www.youtube.com/watch?v=LGD1XX_goZg | Teaser (0:34): https://www.youtube.com/watch?v=Ff-e-AXvwU0 | Dossier & CV: https://drive.google.com/file/d/126oqBF96iMNWewB9zOZrbBkI9RcAuLWo/view | Rider: https://drive.google.com/file/d/1FeWb27rS4PWIphBC1YmWoUc7NnqHYbZ9/view",
           "required": true,
-          "note": "Rider: https://drive.google.com/file/d/1FeWb27rS4PWIphBC1YmWoUc7NnqHYbZ9/view · MANQUE lien vidéo ≤ 20 min"
+          "note": "Vidéo intégrale 33:11 transmise par email à Kuopio le 21/12/2026 ; soumettre aussi le Microsoft Form officiel avant le 15 janv."
         },
         {
           "label": "8. Financial proposal (all 3 shows incl. authors rights)",
