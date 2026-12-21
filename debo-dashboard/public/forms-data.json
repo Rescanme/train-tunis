@@ -243,8 +243,9 @@
       "bio_long": "Tunisian guitarist and composer Amine Dhouibi leads the trio project Crossings, weaving taut contemporary jazz improvisation together with North African melodic phrasing. Active across Europe and the United States (including residencies at I-Park and Arts Letters & Numbers), he followed The Resurrection (2021) and Eternity Vol. 1 (2023) with Eternity Vol. 2 (April 2026). A 3x Mzantsi Jazz nominee, the trio performs a compact 40–60 minute set (3 musicians on stage, 4 touring total).",
       "bio_100": "Tunisian guitarist and composer Amine Dhouibi leads Crossings, a contemporary jazz trio blending improvisation with North African melodic phrasing. Based between New York and Tunis, he is a 3x Mzantsi Jazz nominee active across Europe and the US, including residencies at I-Park Foundation (CT) and Arts Letters & Numbers (NY). Following The Resurrection (2021) and Eternity Vol. 1 (2023), he released Eternity Vol. 2 in April 2026. Compact touring lineup: guitar, double bass, drums (3 on stage, 4 touring total; 40–60 min set).",
       "epk_url": "https://debo-dashboard.vercel.app/epk/amine-dhouibi-press-kit.pdf",
-      "video_1": "https://drive.google.com/file/d/1WzNsPDGmtiKJ7kTzYGucEypvoMNSofyd/view",
+      "video_1": "https://www.youtube.com/watch?v=S21TSEnxR9Q",
       "video_2": "https://www.youtube.com/watch?v=qfdbeKH6UBs",
+      "photo_url": "https://drive.google.com/drive/folders/1t4XvEahmdiTEMpQrQAJxMp2L8vSiCnqU",
       "music_link_1": "https://open.spotify.com/artist/0lsrMaBkY0kFHdAifubSBV",
       "music_link_2": "https://amenmusic.bandcamp.com/",
       "spotify_url": "https://open.spotify.com/artist/0lsrMaBkY0kFHdAifubSBV",
@@ -264,9 +265,9 @@
       "additional_comments": "EPK PDF: https://debo-dashboard.vercel.app/epk/amine-dhouibi-press-kit.pdf | Website: https://aminedhouibi.vercel.app/ — Trio (3 on stage, 4 touring) or solo guitar option.",
       "mp3_files": [],
       "missing_assets": [
-        "MP3 audio (T.U. Jazz uniquement)",
-        "Rider technique / stage plot",
-        "Photos HD >1 MB"
+        "3 MP3 reçus par email le 21/12 (Gravity_Void, The_Resurrection, Zuravan — fil 1a298f5a4dd7c039) : uploader sur Drive ou joindre manuellement",
+        "Fiches techniques Trio + Solo PDF reçues le 21/12 (1a2992f978f9de89)",
+        "Photos corrigées : utiliser le dossier Drive 1t4XvEahmdiTEMpQrQAJxMp2L8vSiCnqU (4 photos de 1a2993a29e0250e6, vérifier >1 MB dans Drive)"
       ],
       "solo_override": {
         "name": "Amine Dhouibi (Solo)",
@@ -276,7 +277,7 @@
         "touring_count": "1",
         "lineup": "Solo: guitar (1 musician on stage, 1 touring). Set: 40–60 min.",
         "fee": "$100 CAD fixed showcase fee (solo)",
-        "tech": "Standard solo guitar amp / DI (confirm stage needs directly).",
+        "tech": "Solo guitar setup (PDF rider reçu le 21/12/2026 — Amine_Dhouibi_Fiche_Technique_Solo.pdf).",
         "bio_short": "Tunisian guitarist and composer Amine Dhouibi blends contemporary jazz improvisation with North African phrasing in a solo set. Following The Resurrection (2021) and Eternity Vol. 1 (2023), he released Eternity Vol. 2 (2026) and completed US residencies at I-Park and Arts Letters & Numbers.",
         "bio_long": "Tunisian guitarist and composer Amine Dhouibi performs solo, weaving contemporary jazz improvisation together with North African melodic phrasing. Active across Europe and the United States (including residencies at I-Park and Arts Letters & Numbers), he followed The Resurrection (2021) and Eternity Vol. 1 (2023) with Eternity Vol. 2 (2026). Compact solo format: 1 musician on stage, 1 touring total, 40–60 minute set.",
         "bio_100": "Tunisian guitarist and composer Amine Dhouibi performs solo, blending contemporary jazz improvisation with North African melodic phrasing. Based between New York and Tunis, he is a 3x Mzantsi Jazz nominee active across Europe and the US, with 2026 residencies at I-Park Foundation (CT) and Arts Letters & Numbers (NY). Following The Resurrection (2021) and Eternity Vol. 1 (2023), he released Eternity Vol. 2 in April 2026. Solo guitar format: 1 musician on stage, 1 touring total, 40–60 minute set.",
@@ -524,7 +525,7 @@
           "label": "Music recordings (up to 3 .mp3 files ≤ 3 yrs)",
           "field": "mp3_folder_url",
           "required": true,
-          "note": "Upload manuel .mp3 uniquement — AMINE & CONTRAST = 0 MP3 sur Drive"
+          "note": "AMINE : 3 MP3 reçus par email le 21/12 (Gravity_Void, The_Resurrection, Zuravan) · CONTRAST : 0 MP3"
         },
         {
           "label": "Original composition or Arrangement + recording date",
@@ -535,7 +536,7 @@
           "label": "High-res promotional photos (> 1 MB)",
           "field": "photo_url",
           "required": true,
-          "note": "CONTRAST photo dispo · AMINE photo HD manquante"
+          "note": "CONTRAST photo dispo · AMINE dossier Drive 1t4XvEahmdiTEMpQrQAJxMp2L8vSiCnqU (remplacement 21/12)"
         },
         {
           "label": "Website or social media link",
@@ -883,17 +884,17 @@
         {
           "label": "Average venue capacity at your shows",
           "field": "avg_venue_capacity",
-          "note": "À confirmer avec l'artiste (ne pas inventer)"
+          "note": "AMINE vérifié = 80 · Autres : à confirmer"
         },
         {
           "label": "Approx. number of shows performed in past year",
           "field": "shows_last_year",
-          "note": "AMINE vérifié = 5 · Autres : à confirmer"
+          "note": "AMINE vérifié = 9 · Autres : à confirmer"
         },
         {
           "label": "Shows played outside hometown in past year",
           "field": "shows_out_of_hometown",
-          "note": "AMINE vérifié = 5 · Autres : à confirmer"
+          "note": "AMINE vérifié = 5+ · Autres : à confirmer"
         },
         {
           "label": "Official Website",

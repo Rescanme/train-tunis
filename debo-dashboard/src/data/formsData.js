@@ -204,8 +204,9 @@ export const FORMS_ARTISTS = {
     bio_100:
       "Tunisian guitarist and composer Amine Dhouibi leads Crossings, a contemporary jazz trio blending improvisation with North African melodic phrasing. Based between New York and Tunis, he is a 3x Mzantsi Jazz nominee active across Europe and the US, including residencies at I-Park Foundation (CT) and Arts Letters & Numbers (NY). Following The Resurrection (2021) and Eternity Vol. 1 (2023), he released Eternity Vol. 2 in April 2026. Compact touring lineup: guitar, double bass, drums (3 on stage, 4 touring total; 40–60 min set).",
     epk_url: "https://debo-dashboard.vercel.app/epk/amine-dhouibi-press-kit.pdf",
-    video_1: "https://drive.google.com/file/d/1WzNsPDGmtiKJ7kTzYGucEypvoMNSofyd/view",
+    video_1: "https://www.youtube.com/watch?v=S21TSEnxR9Q",
     video_2: "https://www.youtube.com/watch?v=qfdbeKH6UBs",
+    photo_url: "https://drive.google.com/drive/folders/1t4XvEahmdiTEMpQrQAJxMp2L8vSiCnqU",
     music_link_1: "https://open.spotify.com/artist/0lsrMaBkY0kFHdAifubSBV",
     music_link_2: "https://amenmusic.bandcamp.com/",
     spotify_url: "https://open.spotify.com/artist/0lsrMaBkY0kFHdAifubSBV",
@@ -230,7 +231,11 @@ export const FORMS_ARTISTS = {
     additional_comments:
       "EPK PDF: https://debo-dashboard.vercel.app/epk/amine-dhouibi-press-kit.pdf | Website: https://aminedhouibi.vercel.app/ — Trio (3 on stage, 4 touring) or solo guitar option.",
     mp3_files: [],
-    missing_assets: ["MP3 audio (T.U. Jazz uniquement)", "Rider technique / stage plot", "Photos HD >1 MB"],
+    missing_assets: [
+      "3 MP3 reçus par email le 21/12 (Gravity_Void, The_Resurrection, Zuravan — fil 1a298f5a4dd7c039) : uploader sur Drive ou joindre manuellement",
+      "Fiches techniques Trio + Solo PDF reçues le 21/12 (1a2992f978f9de89)",
+      "Photos corrigées : utiliser le dossier Drive 1t4XvEahmdiTEMpQrQAJxMp2L8vSiCnqU (4 photos de 1a2993a29e0250e6, vérifier >1 MB dans Drive)",
+    ],
     solo_override: {
       name: "Amine Dhouibi (Solo)",
       shortLabel: "AMINE (Solo)",
@@ -239,7 +244,7 @@ export const FORMS_ARTISTS = {
       touring_count: "1",
       lineup: "Solo: guitar (1 musician on stage, 1 touring). Set: 40–60 min.",
       fee: "$100 CAD fixed showcase fee (solo)",
-      tech: "Standard solo guitar amp / DI (confirm stage needs directly).",
+      tech: "Solo guitar setup (PDF rider reçu le 21/12/2026 — Amine_Dhouibi_Fiche_Technique_Solo.pdf).",
       bio_short:
         "Tunisian guitarist and composer Amine Dhouibi blends contemporary jazz improvisation with North African phrasing in a solo set. Following The Resurrection (2021) and Eternity Vol. 1 (2023), he released Eternity Vol. 2 (2026) and completed US residencies at I-Park and Arts Letters & Numbers.",
       bio_long:
@@ -441,9 +446,9 @@ export const FORMS_OPPORTUNITIES = [
       { label: "Band / Project Name", field: "name", required: true },
       { label: "Eligibility Category (Cat. 1 ≤35 students/grads OR Cat. 2 ≤45 equity-deserving)", required: true, note: "À vérifier avec l'artiste (Cat. 2 principalement Canada/USA)" },
       { label: "Artist Biography", field: "bio_long", required: true },
-      { label: "Music recordings (up to 3 .mp3 files ≤ 3 yrs)", field: "mp3_folder_url", required: true, note: "Upload manuel .mp3 uniquement — AMINE & CONTRAST = 0 MP3 sur Drive" },
+      { label: "Music recordings (up to 3 .mp3 files ≤ 3 yrs)", field: "mp3_folder_url", required: true, note: "AMINE : 3 MP3 reçus par email le 21/12 (Gravity_Void, The_Resurrection, Zuravan) · CONTRAST : 0 MP3" },
       { label: "Original composition or Arrangement + recording date", required: true, note: "À confirmer par piste avec l'artiste" },
-      { label: "High-res promotional photos (> 1 MB)", field: "photo_url", required: true, note: "CONTRAST photo dispo · AMINE photo HD manquante" },
+      { label: "High-res promotional photos (> 1 MB)", field: "photo_url", required: true, note: "CONTRAST photo dispo · AMINE dossier Drive 1t4XvEahmdiTEMpQrQAJxMp2L8vSiCnqU (remplacement 21/12)" },
       { label: "Website or social media link", field: "website_url", required: true },
       { label: "Contact Name / Email / Phone", value: `${FORMS_CONTACT.full_name} · ${FORMS_CONTACT.email} · ${FORMS_CONTACT.phone}`, required: true },
     ],
@@ -570,9 +575,9 @@ export const FORMS_OPPORTUNITIES = [
       { label: "Brief bio (or attach press kit)", field: "bio_long", required: true },
       { label: "Attach a document (optional, ≤ 10 MB)", field: "epk_url", note: "Upload PDF EPK manuel si souhaité" },
       { label: "How long actively performing/releasing under this name?", field: "years_active" },
-      { label: "Average venue capacity at your shows", field: "avg_venue_capacity", note: "À confirmer avec l'artiste (ne pas inventer)" },
-      { label: "Approx. number of shows performed in past year", field: "shows_last_year", note: "AMINE vérifié = 5 · Autres : à confirmer" },
-      { label: "Shows played outside hometown in past year", field: "shows_out_of_hometown", note: "AMINE vérifié = 5 · Autres : à confirmer" },
+      { label: "Average venue capacity at your shows", field: "avg_venue_capacity", note: "AMINE vérifié = 80 · Autres : à confirmer" },
+      { label: "Approx. number of shows performed in past year", field: "shows_last_year", note: "AMINE vérifié = 9 · Autres : à confirmer" },
+      { label: "Shows played outside hometown in past year", field: "shows_out_of_hometown", note: "AMINE vérifié = 5+ · Autres : à confirmer" },
       { label: "Official Website", field: "website_url" },
       { label: "Facebook link", field: "facebook_url" },
       { label: "YouTube link (live performance!)", field: "video_1" },
