@@ -93,6 +93,7 @@
       "tech_summary": "Standard jazz trio backline (PDF rider reçu par email le 21/12/2026 — Amine_Dhouibi_Fiche_Technique_Trio.pdf).",
       "shows_last_year": "9",
       "avg_venue_capacity": "80",
+      "street_address": "1543 Burden Lake Rd, Averill Park, NY 12018, USA",
       "bio_short": "Tunisian guitarist and composer Amine Dhouibi blends contemporary jazz improvisation with North African phrasing. Following The Resurrection (2021) and Eternity Vol. 1 (2023), he released Eternity Vol. 2 (2026) and completed US residencies at I-Park and Arts Letters & Numbers.",
       "bio_long": "Tunisian guitarist and composer Amine Dhouibi leads the trio project Crossings, weaving taut contemporary jazz improvisation together with North African melodic phrasing. Active across Europe and the United States (including residencies at I-Park and Arts Letters & Numbers), he followed The Resurrection (2021) and Eternity Vol. 1 (2023) with Eternity Vol. 2 (April 2026). A 3x Mzantsi Jazz nominee, the trio performs a compact 40–60 minute set (3 musicians on stage, 4 touring total).",
       "epk_url": "https://debo-dashboard.vercel.app/epk/amine-dhouibi-press-kit.pdf",
@@ -240,7 +241,8 @@
       "website_url": "https://www.instagram.com/dendri_stambeli_movement/",
       "press_photo_url": "https://drive.google.com/drive/folders/1WhMxgM8GCS9mYRarI7Mdz1ucaV0O_d5D?usp=sharing",
       "missing_assets": [
-        "EPK PDF public sur Vercel (PDF reçu par email dans Gmail 1a2985a021744010)",
+        "EPK PDF public sur Vercel (PDF reçu par email Gmail 1a2985a021744010 : 'press kit dendri 6.pdf', 12,7 MB — trop volumineux pour base64 direct, à héberger depuis Drive/local)",
+        "Fiche technique Full Band PDF reçue le 21/12 (Gmail 1a2985a021744010 : 'Fiche Technique Dendri ( Full band ) 2025-2026.pdf', 8,2 MB)",
         "Concerts 2025–2026 & jauge moyenne (Musikfest / Great Escape)"
       ],
       "notes": ""

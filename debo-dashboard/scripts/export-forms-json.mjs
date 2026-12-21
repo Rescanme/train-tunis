@@ -64,6 +64,7 @@ if (fs.existsSync(cliDataDir)) {
             tech_summary: a.tech || "",
             ...(a.shows_last_year !== undefined ? { shows_last_year: a.shows_last_year } : {}),
             ...(a.avg_venue_capacity !== undefined ? { avg_venue_capacity: a.avg_venue_capacity } : {}),
+            ...(a.street_address ? { street_address: a.street_address } : {}),
             bio_short: a.bio_short || "",
             bio_long: a.bio_long || "",
             epk_url: a.epk_url || "",
