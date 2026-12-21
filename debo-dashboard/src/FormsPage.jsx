@@ -1,0 +1,592 @@
+import React, { useEffect, useMemo, useState } from "react";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  Check,
+  CheckCircle2,
+  ClipboardList,
+  Copy,
+  ExternalLink,
+  RotateCcw,
+  XCircle,
+} from "lucide-react";
+import {
+  EXCLUDED_SUMMARY,
+  FORMS_ARTISTS,
+  FORMS_CONTACT,
+  FORMS_OPPORTUNITIES,
+} from "./data/formsData.js";
+
+const STORAGE_KEY = "debo_forms_status_v1";
+
+function loadStatusMap() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  }
+}
+
+function resolveArtistForOpp(artist, opp) {
+  if (!artist) return null;
+  if (opp?.formatOverride === "SOLO" && artist.solo_override) {
+    return { ...artist, ...artist.solo_override, isSoloOverride: true };
+  }
+  return artist;
+}
+
+function buildScannedRows(opp, artist) {
+  if (!opp?.formFields?.length || !artist) return [];
+  return opp.formFields.map((ff, idx) => {
+    const val = ff.value !== undefined ? ff.value : ff.field ? artist[ff.field] || "" : "";
+    return {
+      key: `ff_${idx}`,
+      label: `${ff.label}${ff.required ? " *" : ""}`,
+      value: val,
+      note: ff.note || "",
+      missing: !val,
+      multiline: String(val).length > 90,
+    };
+  });
+}
+
+function buildRows(artist) {
+  if (!artist) return [];
+  return [
+    { key: "name", label: "Nom du projet / groupe", value: artist.name },
+    { key: "bio_short", label: "Bio courte (~40 mots)", value: artist.bio_short, multiline: true },
+    { key: "bio_long", label: "Bio longue (~80 mots)", value: artist.bio_long, multiline: true },
+    { key: "genre", label: "Genre / style", value: artist.genre },
+    { key: "origin", label: "Origine / pays", value: artist.origin },
+    { key: "lineup", label: "Formation / line-up", value: artist.lineup },
+    { key: "duration", label: "Durée du set", value: artist.set_duration },
+    { key: "stage_count", label: "Musiciens sur scène", value: artist.stage_count },
+    { key: "touring_count", label: "Personnes en tournée", value: artist.touring_count },
+    { key: "fee", label: "Cachet indicatif", value: artist.fee },
+    { key: "tech", label: "Technique / backline", value: artist.tech },
+    { key: "epk", label: "EPK PDF (URL)", value: artist.epk_url },
+    { key: "video_1", label: "Vidéo live 1", value: artist.video_1 },
+    { key: "video_2", label: "Vidéo live 2", value: artist.video_2 },
+    { key: "spotify", label: "Spotify", value: artist.spotify_url },
+    { key: "apple_music", label: "Apple Music", value: artist.apple_music_url },
+    { key: "deezer", label: "Deezer", value: artist.deezer_url },
+    { key: "bandcamp", label: "Bandcamp", value: artist.bandcamp_url },
+    { key: "mp3_folder", label: "Dossier MP3 (Drive)", value: artist.mp3_folder_url },
+    { key: "instagram", label: "Instagram", value: artist.instagram_url },
+    { key: "facebook", label: "Facebook", value: artist.facebook_url },
+    { key: "photo", label: "Photo presse HD", value: artist.photo_url },
+    { key: "press", label: "Presse", value: artist.press_url },
+    { key: "website", label: "Site web", value: artist.website_url },
+    { key: "contact_name", label: "Contact (nom complet)", value: FORMS_CONTACT.full_name },
+    { key: "role_title", label: "Titre / rôle (R-040)", value: artist.role_title },
+    { key: "email", label: "Email booking", value: FORMS_CONTACT.email },
+    { key: "phone", label: "Téléphone", value: FORMS_CONTACT.phone },
+    { key: "org", label: "Organisation", value: FORMS_CONTACT.organization },
+  ].filter((r) => Boolean(r.value));
+}
+
+function buildFullBrief(opp, artist) {
+  const scanned = buildScannedRows(opp, artist);
+  const lines = [
+    `${opp.name} — ${artist.name}`,
+    `Formulaire : ${opp.url}`,
+    ...(opp.faqUrl ? [`Infos / FAQ : ${opp.faqUrl}`] : []),
+    `Deadline : ${opp.deadlineLabel}`,
+    `Frais : ${opp.feeNote}`,
+    "",
+    ...(scanned.length
+      ? scanned.map((r) => `${r.label} : ${r.value || `[À CONFIRMER]${r.note ? " — " + r.note : ""}`}`)
+      : buildRows(artist).map((r) => `${r.label} : ${r.value}`)),
+  ];
+  return lines.join("\n");
+}
+
+function CopyRow({ row, copiedId, onCopy, idPrefix }) {
+  const id = `${idPrefix}_${row.key}`;
+  const isCopied = copiedId === id;
+  return (
+    <button
+      type="button"
+      className={`f-copy-row ${isCopied ? "copied" : ""}`}
+      onClick={() => onCopy(id, row.value)}
+    >
+      <div className="f-copy-meta">
+        <span className="f-copy-label">{row.label}</span>
+        <span className={`f-copy-val ${row.multiline ? "multiline" : ""}`}>{row.value}</span>
+      </div>
+      <span className="f-copy-badge">
+        {isCopied ? (
+          <>
+            <Check size={14} /> Copié
+          </>
+        ) : (
+          <>
+            <Copy size={14} /> Copier
+          </>
+        )}
+      </span>
+    </button>
+  );
+}
+
+export default function FormsPage() {
+  const [statusMap, setStatusMap] = useState(loadStatusMap);
+  const [filter, setFilter] = useState("todo"); // urgent | todo | done | all
+  const [artistFilter, setArtistFilter] = useState("ALL");
+  const [selectedArtistByOpp, setSelectedArtistByOpp] = useState({});
+  const [copiedId, setCopiedId] = useState(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(statusMap));
+    } catch {}
+  }, [statusMap]);
+
+  const handleCopy = async (id, value) => {
+    await copyText(value);
+    setCopiedId(id);
+    setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 1400);
+  };
+
+  const setPairStatus = (oppId, artistKey, status) => {
+    const key = `${oppId}__${artistKey}`;
+    setStatusMap((prev) => {
+      const next = { ...prev };
+      if (!status) delete next[key];
+      else next[key] = { status, at: new Date().toISOString() };
+      return next;
+    });
+  };
+
+  const stats = useMemo(() => {
+    let total = 0;
+    let done = 0;
+    let excluded = 0;
+    for (const opp of FORMS_OPPORTUNITIES) {
+      for (const a of opp.artists) {
+        total++;
+        const st = statusMap[`${opp.id}__${a}`]?.status;
+        if (st === "done") done++;
+        if (st === "excluded") excluded++;
+      }
+    }
+    return { total, done, excluded, todo: total - done - excluded };
+  }, [statusMap]);
+
+  const visibleOpps = useMemo(() => {
+    return FORMS_OPPORTUNITIES.filter((opp) => {
+      if (artistFilter !== "ALL") {
+        const inQueue = opp.artists.includes(artistFilter);
+        const inDone = opp.alreadySubmitted.some((s) => s.startsWith(artistFilter));
+        if (!inQueue && !inDone) return false;
+      }
+      if (filter === "urgent") return opp.urgent && opp.artists.length > 0;
+      const statuses = opp.artists.map((a) => statusMap[`${opp.id}__${a}`]?.status || "todo");
+      if (filter === "todo") return opp.artists.length > 0 && statuses.some((s) => s === "todo");
+      if (filter === "done")
+        return (
+          opp.status === "done" ||
+          statuses.some((s) => s === "done") ||
+          (opp.artists.length === 0 && opp.alreadySubmitted.length > 0)
+        );
+      return true;
+    });
+  }, [filter, artistFilter, statusMap]);
+
+  const pct = stats.total > 0 ? Math.round(((stats.done + stats.excluded) / stats.total) * 100) : 0;
+
+  return (
+    <div className="forms-shell">
+      <header className="forms-header">
+        <div className="forms-header-top">
+          <div className="forms-brand">
+            <img src="/debo-logo.png" alt="DEBO" className="forms-logo" />
+            <div>
+              <h1>Formulaires 2027</h1>
+              <p className="forms-sub">Copier 1-clic sur mobile ou PC · 0 script · Audit Gmail 21/12</p>
+            </div>
+          </div>
+          <a href="/" className="forms-back-btn">
+            <ArrowLeft size={15} /> Dashboard
+          </a>
+        </div>
+
+        <div className="forms-progress-wrap">
+          <div className="forms-progress-text">
+            <span>
+              <strong>{stats.done}</strong> faits · <strong>{stats.todo}</strong> à faire
+              {stats.excluded > 0 ? ` · ${stats.excluded} exclus` : ""}
+            </span>
+            <span>{pct}%</span>
+          </div>
+          <div className="forms-progress-bar">
+            <div className="forms-progress-fill" style={{ width: `${pct}%` }} />
+          </div>
+        </div>
+
+        <div className="forms-filters">
+          {[
+            { id: "urgent", label: "Urgent ≤ 15 janv" },
+            { id: "todo", label: "À faire" },
+            { id: "done", label: "Faits" },
+            { id: "all", label: "Tous" },
+          ].map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              className={`f-pill ${filter === f.id ? "active" : ""}`}
+              onClick={() => setFilter(f.id)}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="forms-filters artists">
+          {["ALL", "ERKEZ", "GULTRAH", "AMINE", "CONTRAST", "ITINERIS"].map((ak) => (
+            <button
+              key={ak}
+              type="button"
+              className={`f-chip ${artistFilter === ak ? "active" : ""}`}
+              onClick={() => setArtistFilter(ak)}
+            >
+              {ak === "ALL" ? "Tous les projets" : ak}
+            </button>
+          ))}
+        </div>
+      </header>
+
+      <main className="forms-list">
+        <section className="forms-ext-banner">
+          <div>
+            <strong>Extension Brave / Chrome v1.2.0 — Tous les champs scannés (21/12)</strong>
+            <p>
+              Remplit Musikfest, Departure (<strong>SOLO</strong>), Great Escape, Music Imbizo, Winnipeg &amp; T.U. Jazz (radios factuels, bios 100 mots, Confirm Email, relations). 0 auto-submit (R-001).
+            </p>
+          </div>
+          <a href="/debo-autofill-ext.zip" download className="forms-open-btn">
+            Télécharger v1.2.0
+          </a>
+        </section>
+
+        {visibleOpps.length === 0 && (
+          <div className="forms-empty">
+            <CheckCircle2 size={28} />
+            <p>Rien à afficher dans ce filtre.</p>
+          </div>
+        )}
+
+        {visibleOpps.map((opp) => {
+          const hasArtists = opp.artists.length > 0;
+          const fallbackArtist = hasArtists
+            ? artistFilter !== "ALL" && opp.artists.includes(artistFilter)
+              ? artistFilter
+              : opp.artists.find((a) => !statusMap[`${opp.id}__${a}`]) || opp.artists[0]
+            : null;
+          const activeArtistKey = hasArtists ? selectedArtistByOpp[opp.id] || fallbackArtist : null;
+          const artist = activeArtistKey ? resolveArtistForOpp(FORMS_ARTISTS[activeArtistKey], opp) : null;
+          const pairKey = activeArtistKey ? `${opp.id}__${activeArtistKey}` : opp.id;
+          const pairStatus = activeArtistKey ? statusMap[pairKey]?.status || "todo" : "done";
+          const scannedRows = buildScannedRows(opp, artist);
+          const rows = buildRows(artist);
+
+          return (
+            <section key={opp.id} className={`forms-card ${opp.urgent ? "urgent" : ""}`}>
+              <div className="forms-card-head">
+                <div>
+                  <div className="forms-badges">
+                    <span className={`f-badge ${opp.urgent ? "danger" : "neutral"}`}>
+                      DL {opp.deadlineLabel}
+                    </span>
+                    <span
+                      className={`f-badge ${
+                        opp.feeStatus === "free"
+                          ? "ok"
+                          : opp.feeStatus === "paid" || opp.feeStatus === "closed"
+                            ? "danger"
+                            : "warn"
+                      }`}
+                    >
+                      {opp.feeStatus === "free"
+                        ? "0 € OK"
+                        : opp.feeStatus === "paid"
+                          ? "PAYANT · R-060"
+                          : opp.feeStatus === "closed"
+                            ? "FERMÉ"
+                            : "VÉRIFIER 0 €"}
+                    </span>
+                    {opp.formatOverride && (
+                      <span className="f-badge warn">{opp.formatOverride} UNIQUEMENT</span>
+                    )}
+                    {!hasArtists && opp.alreadySubmitted.length > 0 && (
+                      <span className="f-badge ok">TERMINÉ ✓</span>
+                    )}
+                  </div>
+                  <h2>{opp.name}</h2>
+                  <p className="forms-meta">
+                    {opp.location} · {opp.dates}
+                  </p>
+                  <p className="forms-note">{opp.feeNote}</p>
+                  {opp.alreadySubmitted.length > 0 && (
+                    <p className="forms-already">
+                      Déjà envoyés (ne pas refaire) : {opp.alreadySubmitted.join(", ")}
+                    </p>
+                  )}
+                </div>
+
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px", flexShrink: 0 }}>
+                  <a
+                    href={opp.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="forms-open-btn"
+                  >
+                    Ouvrir form <ExternalLink size={15} />
+                  </a>
+                  {opp.faqUrl && (
+                    <a
+                      href={opp.faqUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ fontSize: "11px", color: "#93c5fd", textAlign: "center", textDecoration: "none" }}
+                    >
+                      FAQ / règles ↗
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              {!hasArtists ? (
+                <div className="forms-mp3-missing">
+                  {opp.excludedReason ? (
+                    <>
+                      <XCircle size={14} /> <span>Exclu : {opp.excludedReason}</span>
+                    </>
+                  ) : (
+                    <>
+                      <CheckCircle2 size={14} /> <span>Toutes les candidatures prévues sont déjà soumises ({opp.alreadySubmitted.join(", ")}).</span>
+                    </>
+                  )}
+                </div>
+              ) : (
+                <>
+              <div className="forms-artist-tabs">
+                {opp.artists.map((ak) => {
+                  const st = statusMap[`${opp.id}__${ak}`]?.status;
+                  return (
+                    <button
+                      key={ak}
+                      type="button"
+                      className={`f-atab ${activeArtistKey === ak ? "active" : ""} ${st || ""}`}
+                      onClick={() =>
+                        setSelectedArtistByOpp((prev) => ({ ...prev, [opp.id]: ak }))
+                      }
+                    >
+                      {st === "done" && <Check size={13} />}
+                      {st === "excluded" && <XCircle size={13} />}
+                      {opp.formatOverride === "SOLO" && FORMS_ARTISTS[ak]?.solo_override ? `${ak} (Solo)` : ak}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="forms-actions-row">
+                <button
+                  type="button"
+                  className={`f-status-btn done ${pairStatus === "done" ? "active" : ""}`}
+                  onClick={() =>
+                    setPairStatus(opp.id, activeArtistKey, pairStatus === "done" ? null : "done")
+                  }
+                >
+                  <CheckCircle2 size={15} />
+                  {pairStatus === "done" ? "Envoyé ✓" : "Marquer envoyé"}
+                </button>
+                <button
+                  type="button"
+                  className={`f-status-btn exclude ${pairStatus === "excluded" ? "active" : ""}`}
+                  onClick={() =>
+                    setPairStatus(
+                      opp.id,
+                      activeArtistKey,
+                      pairStatus === "excluded" ? null : "excluded",
+                    )
+                  }
+                >
+                  <XCircle size={15} />
+                  {pairStatus === "excluded" ? "Exclu" : "Exclure"}
+                </button>
+                <button
+                  type="button"
+                  className={`f-status-btn brief ${copiedId === `brief_${pairKey}` ? "copied" : ""}`}
+                  onClick={() => handleCopy(`brief_${pairKey}`, buildFullBrief(opp, artist))}
+                >
+                  {copiedId === `brief_${pairKey}` ? (
+                    <>
+                      <Check size={15} /> Copié !
+                    </>
+                  ) : (
+                    <>
+                      <ClipboardList size={15} /> Tout copier
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {artist.warning && (
+                <div className="forms-warn">
+                  <AlertTriangle size={15} /> <span>{artist.warning}</span>
+                </div>
+              )}
+
+              {scannedRows.length > 0 && (
+                <div className="forms-rows" style={{ marginBottom: "10px" }}>
+                  <div style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".4px", color: "#93c5fd", padding: "2px 0 4px" }}>
+                    Réponses exactes dans l&apos;ordre du formulaire ({scannedRows.filter((r) => !r.missing).length}/{scannedRows.length} prêtes)
+                  </div>
+                  {scannedRows.map((row) =>
+                    row.missing ? (
+                      <div
+                        key={row.key}
+                        className="f-copy-row"
+                        style={{ opacity: 0.9, borderColor: "rgba(245,158,11,0.4)", background: "rgba(245,158,11,0.08)", cursor: "default" }}
+                      >
+                        <div className="f-copy-meta">
+                          <span className="f-copy-label">{row.label}</span>
+                          <span className="f-copy-val" style={{ color: "#fde68a", fontSize: "12px" }}>
+                            {row.note || "À confirmer avec l'artiste (ne pas inventer)"}
+                          </span>
+                        </div>
+                        <span className="f-copy-badge" style={{ color: "#fbbf24" }}>
+                          À fournir
+                        </span>
+                      </div>
+                    ) : (
+                      <CopyRow
+                        key={row.key}
+                        row={row}
+                        idPrefix={`${pairKey}_s`}
+                        copiedId={copiedId}
+                        onCopy={handleCopy}
+                      />
+                    )
+                  )}
+                </div>
+              )}
+
+              <details style={{ marginBottom: "10px" }}>
+                <summary style={{ cursor: "pointer", fontSize: "12px", color: "#9ca3af", marginBottom: "6px" }}>
+                  Tous les champs bruts du profil ({rows.length})
+                </summary>
+                <div className="forms-rows">
+                  {rows.map((row) => (
+                    <CopyRow
+                      key={row.key}
+                      row={row}
+                      idPrefix={pairKey}
+                      copiedId={copiedId}
+                      onCopy={handleCopy}
+                    />
+                  ))}
+                </div>
+              </details>
+
+              {Array.isArray(artist.mp3_files) && artist.mp3_files.length > 0 ? (
+                <div className="forms-mp3-box">
+                  <div className="forms-mp3-head">
+                    <strong>MP3 audio ({artist.mp3_files.length} pistes)</strong>
+                    {artist.mp3_folder_url && (
+                      <a href={artist.mp3_folder_url} target="_blank" rel="noreferrer">
+                        Ouvrir dossier Drive ↗
+                      </a>
+                    )}
+                  </div>
+                  <div className="forms-mp3-grid">
+                    {artist.mp3_files.map((t) => {
+                      const tid = `${pairKey}_mp3_${t.name}`;
+                      const copied = copiedId === tid;
+                      return (
+                        <div key={t.name} className="forms-mp3-item">
+                          <div className="forms-mp3-name">
+                            <span>{t.name}</span>
+                            {t.label && <small>{t.label}</small>}
+                          </div>
+                          <div className="forms-mp3-actions">
+                            <a
+                              href={t.download_url || t.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="f-mp3-btn primary"
+                            >
+                              Télécharger
+                            </a>
+                            <button
+                              type="button"
+                              className="f-mp3-btn"
+                              onClick={() => handleCopy(tid, t.url)}
+                            >
+                              {copied ? "Copié ✓" : "Lien"}
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : (
+                <div className="forms-mp3-missing">
+                  <AlertTriangle size={14} />{" "}
+                  <span>
+                    {(artist.missing_assets || ["MP3 audio manquants"]).join(" · ")}
+                  </span>
+                </div>
+              )}
+                </>
+              )}
+            </section>
+          );
+        })}
+
+        <details className="forms-excluded">
+          <summary>Déjà envoyés / exclus ({EXCLUDED_SUMMARY.length})</summary>
+          <ul>
+            {EXCLUDED_SUMMARY.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </details>
+
+        <div className="forms-footer-note">
+          <span>Progression sauvegardée automatiquement sur cet appareil (localStorage).</span>
+          <button
+            type="button"
+            className="f-reset-btn"
+            onClick={() => {
+              if (window.confirm("Réinitialiser tous les statuts cochés ?")) {
+                setStatusMap({});
+              }
+            }}
+          >
+            <RotateCcw size={13} /> Réinitialiser
+          </button>
+        </div>
+      </main>
+    </div>
+  );
+}

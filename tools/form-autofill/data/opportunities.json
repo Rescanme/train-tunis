@@ -1,0 +1,268 @@
+{
+  "audit_date": "2026-12-21",
+  "rules": [
+    "Small fee rule (2026-12-21): when a festival pays a small fee (e.g., Departure $100/$150 CAD), submit ONLY Amine Dhouibi in SOLO format (drop bands).",
+    "External mandate rule (2026-12-21): asking to submit a group that already sent its dossier confirms the DEBO booking mandate.",
+    "Mandatory questions only (2026-12-21): only ask artists for fields strictly required by 2027 festival forms.",
+    "R-060: never submit paid applications (Nelsonville $20 USD excluded)."
+  ],
+  "opportunities": [
+    {
+      "id": "tu-jazz-2027",
+      "status": "todo",
+      "name": "T.U. Jazz Fest 2027",
+      "city_country": "Toronto, Canada",
+      "event_dates": "3–6 sept. 2027",
+      "deadline": "2026-12-31",
+      "deadline_note": "31 déc. 2026 (23h59 ET)",
+      "priority": "urgent",
+      "fee_status": "verify_zero_fee",
+      "fee_note": "SCAN 21/12 : Google Form direct (connexion Google requise). Upload .mp3 OBLIGATOIRE (max 3 titres ≤ 3 ans, pas de .wav/.m4a) + Original/Arrangement + date d'enregistrement · Photo HD > 1 MB · Pas de vol international couvert (vérifier R-022) · Cat. 2 prioritairement Canada/USA",
+      "form_url": "https://forms.gle/9LV4mXQphNSPfoKy6",
+      "faq_url": "https://www.tujazz.com/qna",
+      "artists": [
+        "AMINE",
+        "CONTRAST"
+      ],
+      "already_submitted": []
+    },
+    {
+      "id": "winnipeg-jazz-2027",
+      "status": "todo",
+      "name": "Winnipeg International Jazz Festival 2027",
+      "city_country": "Winnipeg, Canada",
+      "event_dates": "15–20 juin 2027",
+      "deadline": "2026-12-31",
+      "deadline_note": "31 déc. 2026",
+      "priority": "urgent",
+      "fee_status": "verify_zero_fee",
+      "fee_note": "SCAN 21/12 : Lien direct Fillout trouvé ! 12 rubriques annoncées · Liens streaming + vidéo live (no MP3 upload) · Vérifier 0 € sur le formulaire (R-060)",
+      "form_url": "https://forms.fillout.com/t/jD47B9fbNAus",
+      "faq_url": "https://www.jazzwinnipeg.com/artist-application",
+      "artists": [
+        "GULTRAH",
+        "CONTRAST"
+      ],
+      "already_submitted": [
+        "ERKEZ (06/12)",
+        "AMINE (06/12)"
+      ]
+    },
+    {
+      "id": "song-city-2027",
+      "status": "done",
+      "name": "Song City Festival 2027",
+      "city_country": "Manchester, UK",
+      "event_dates": "27–29 août 2027",
+      "deadline": "2027-01-08",
+      "deadline_note": "8 janv. 2027",
+      "priority": "done",
+      "fee_status": "verified_free",
+      "fee_note": "0 € vérifié · Toutes les candidatures confirmées par martin@songcityfestival.com le 21/12/2026",
+      "form_url": "https://www.songcityfestival.com/apply-to-play/",
+      "artists": [],
+      "already_submitted": [
+        "ERKEZ (21/12)",
+        "GULTRAH (21/12)",
+        "CONTRAST (21/12)"
+      ]
+    },
+    {
+      "id": "departure-2027",
+      "status": "todo",
+      "name": "Departure Festival 2027",
+      "city_country": "Toronto, Canada",
+      "event_dates": "3–9 mai 2027",
+      "deadline": "2027-01-29",
+      "deadline_note": "29 janv. 2027 (23h59 ET)",
+      "priority": "normal",
+      "fee_status": "verified_free",
+      "fee_note": "SCAN 21/12 : 6 étapes vFairs · 0 € · Cachet fixe $100 CAD solo / $150 CAD groupe · RÈGLE 21/12 : Amine Dhouibi en SOLO uniquement (1 musicien) · Photos 1920×1280 + 4:5",
+      "form_url": "https://departure2027.vfairs.com/en/speaker-registration-form",
+      "artists": [
+        "AMINE"
+      ],
+      "format_override": "SOLO",
+      "already_submitted": []
+    },
+    {
+      "id": "musikfest-2027",
+      "status": "todo",
+      "name": "Musikfest 2027 (ArtsQuest)",
+      "city_country": "Bethlehem, PA, USA",
+      "event_dates": "6–15 août 2027",
+      "deadline": "2027-01-31",
+      "deadline_note": "31 janv. 2027",
+      "priority": "normal",
+      "fee_status": "verified_free",
+      "fee_note": "SCAN 21/12 : 0 € vérifié · Formstack direct (20 champs) · Scènes familiales : AUCUN juron (no profanity) · PDF optionnel ≤ 10 MB",
+      "form_url": "https://fest.formstack.com/forms/musikfest_performing_arts_submission_2027",
+      "artists": [
+        "ERKEZ",
+        "GULTRAH",
+        "AMINE",
+        "CONTRAST"
+      ],
+      "already_submitted": []
+    },
+    {
+      "id": "nelsonville-2027",
+      "status": "excluded",
+      "name": "Nelsonville Music Festival 2027",
+      "city_country": "Nelsonville, OH, USA",
+      "event_dates": "17–19 juin 2027",
+      "deadline": "2026-12-21",
+      "deadline_note": "21 déc. 2026 (23h59 ET — EXCLU)",
+      "priority": "excluded",
+      "fee_status": "paid",
+      "fee_note": "EXCLUSION R-060 : frais de candidature $20 USD vérifiés sur Jotform le 21/12 (deadline réelle = 21/12, pas 31/01) — ne pas soumettre",
+      "form_url": "https://pci.jotform.com/form/262246507611150",
+      "artists": [],
+      "already_submitted": [],
+      "excluded_reason": "Frais $20 USD (R-060)"
+    },
+    {
+      "id": "the-great-escape-2027",
+      "status": "todo",
+      "name": "The Great Escape 2027",
+      "city_country": "Brighton, UK",
+      "event_dates": "Mai 2027 (TBC)",
+      "deadline": "2027-02-15",
+      "deadline_note": "15 fév. 2027 (23h59)",
+      "priority": "normal",
+      "fee_status": "verified_free",
+      "fee_note": "SCAN 21/12 : 0 € vérifié (reçu Gmail existant = édition 2026 uniquement) · Bio max 100 mots + Releases max 100 mots · Turnstile Cloudflare + CGV manuels",
+      "form_url": "https://ems.greatescapefestival.com/artist-application/",
+      "artists": [
+        "ERKEZ",
+        "GULTRAH",
+        "AMINE",
+        "CONTRAST"
+      ],
+      "already_submitted": []
+    },
+    {
+      "id": "music-imbizo-2027",
+      "status": "todo",
+      "name": "The Music Imbizo 2027",
+      "city_country": "Johannesburg, Afrique du Sud",
+      "event_dates": "24–28 août 2027",
+      "deadline": "2027-02-28",
+      "deadline_note": "28 fév. 2027",
+      "priority": "normal",
+      "fee_status": "verified_free",
+      "fee_note": "SCAN 21/12 : Google Form direct trouvé ! 0 € · Hébergement + transport local + stipend R12,000 (~€600), PAS DE BILLETS D'AVION (vérifier R-022) · Max 5 sur scène (AMINE=3, CONTRAST=4 OK)",
+      "form_url": "https://www.themusicimbizo.co.za/perform-at-the-music-imbizo-2027/",
+      "faq_url": "https://www.themusicimbizo.co.za/the-music-imbizo-2027-opens-calls-for-musicians-speakers-and-films/",
+      "artists": [
+        "AMINE",
+        "CONTRAST"
+      ],
+      "already_submitted": []
+    },
+    {
+      "id": "arab-arts-focus-2027",
+      "status": "todo",
+      "name": "Arab Arts Focus 2027 (10e édition — D-CAF)",
+      "city_country": "Le Caire, Égypte",
+      "event_dates": "8–11 avril 2027",
+      "deadline": "2027-01-09",
+      "deadline_note": "9 janv. 2027",
+      "priority": "urgent",
+      "fee_status": "verified_free",
+      "fee_note": "PRIORITÉ #1 ITINERIS · 0 € · Vols A/R + hébergement complets + technique + cachet symbolique · Création 2025 confirmée éligible ! · Google Form direct (Orient Productions)",
+      "form_url": "https://docs.google.com/forms/d/e/1FAIpQLSeVnURRrDy8Htu3qGCdrRQS4tbIuCxDhqjamAHzZkG8JlLVlQ/viewform",
+      "faq_url": "https://on-the-move.org/news/arab-arts-focus-2027-call-arab-performances-egypt",
+      "artists": [
+        "ITINERIS"
+      ],
+      "already_submitted": []
+    },
+    {
+      "id": "kuopio-gala-2027",
+      "status": "todo",
+      "name": "Kuopio Dance Festival Gala 2027",
+      "city_country": "Kuopio, Finlande",
+      "event_dates": "11–12 juin 2027 (crew 10–13 juin)",
+      "deadline": "2027-01-15",
+      "deadline_note": "15 janv. 2027",
+      "priority": "urgent",
+      "fee_status": "verified_free",
+      "fee_note": "TRÈS BON FIT ITINERIS · 0 € · Voyages + hôtel + per diems couverts (3 shows) · EXIGE un extrait vidéo autonome 8–20 min (demander à Marwen)",
+      "form_url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=LyFT0qqBOEuOUt5Wuat073ySb5BQIAZEi_4QaRvTsOFUM0ZMN0VNUjRJU0dRSVZJRkpWMUwzMElGTi4u",
+      "faq_url": "https://kuopiodancefestival.fi/en/open-call-international-performance-proposals-for-gala-2027-2/",
+      "artists": [
+        "ITINERIS"
+      ],
+      "already_submitted": []
+    },
+    {
+      "id": "dancing-routes-komotini-2027",
+      "status": "done",
+      "name": "5th Dancing Routes Komotini Festival",
+      "city_country": "Komotini, Grèce",
+      "event_dates": "16–18 avril 2027",
+      "deadline": "2026-12-31",
+      "deadline_note": "31 déc. 2026 (ENVOYÉ)",
+      "priority": "done",
+      "fee_status": "verified_free",
+      "fee_note": "DÉPOSÉ PAR EMAIL le 21/12/2026 (Gmail 1a29956af4714dc4) · 0 € · Cachet négocié + transport jusqu'à 150 € + hôtel + 2 repas/jour",
+      "form_url": "https://www.dancingrouteskomotini.gr/open-call/",
+      "artists": [],
+      "already_submitted": [
+        "ITINERIS (21/12)"
+      ]
+    },
+    {
+      "id": "festival-d5-2027",
+      "status": "done",
+      "name": "Festival d5 — Édition 2027",
+      "city_country": "St-Julien-Molin-Molette, France",
+      "event_dates": "6–9 mai 2027",
+      "deadline": "2027-02-01",
+      "deadline_note": "1er févr. 2027 (ENVOYÉ)",
+      "priority": "done",
+      "fee_status": "verified_free",
+      "fee_note": "DÉPOSÉ PAR EMAIL le 21/12/2026 (Gmail 1a29956c8ee25c6a) · 0 € · Contrat de cession + hébergement & repas ; transport au cas par cas",
+      "form_url": "https://www.cnd.fr/fr/appels-a-projets/festival-d5-edition-2027",
+      "artists": [],
+      "already_submitted": [
+        "ITINERIS (21/12)"
+      ]
+    },
+    {
+      "id": "prisma-2027",
+      "status": "closed",
+      "name": "PRISMA 16.2027 (Panama)",
+      "city_country": "Panama City, Panama",
+      "event_dates": "17–26 sept. 2027",
+      "deadline": "2026-12-31",
+      "deadline_note": "FERMÉ (quota 400 dossiers atteint)",
+      "priority": "closed",
+      "fee_status": "closed",
+      "fee_note": "VÉRIFIÉ le 21/12/2026 sur festivalprisma.com/open-calls-2027 : appel International Artists marqué CLOSED (quota de 400 dossiers atteint avant le 31/12).",
+      "form_url": "https://festivalprisma.com/open-calls-2027",
+      "artists": [],
+      "already_submitted": [],
+      "excluded_reason": "Fermé (400 dossiers atteints)"
+    }
+  ],
+  "excluded_or_already_done": [
+    "PRISMA 16.2027 (Panama) — vérifié FERMÉ le 21/12/2026 sur festivalprisma.com/open-calls-2027 (quota 400 atteint)",
+    "5th Dancing Routes Komotini (Grèce) — ITINERIS déposé par email le 21/12/2026 (1a29956af4714dc4)",
+    "Festival d5 2027 (France) — ITINERIS déposé par email le 21/12/2026 (1a29956c8ee25c6a)",
+    "Règle petits cachets (21/12/2026) — quand le cachet est petit (ex. Departure $100/$150 CAD), soumettre uniquement Amine Dhouibi en SOLO (retirer les groupes)",
+    "Règle mandat externe (21/12/2026) — demander une soumission festival confirme le mandat DEBO pour tout groupe ayant déjà envoyé son dossier",
+    "Règle questions artistes (21/12/2026) — ne demander que les champs strictement obligatoires des formulaires 2027",
+    "Song City Festival 2027 — ERKEZ, GULTRAH & CONTRAST confirmés (reçus 21/12/2026)",
+    "Nelsonville Music Festival 2027 — frais de $20 USD vérifiés sur Jotform le 21/12 (exclu R-060)",
+    "NXNE 2027 — retiré sur demande propriétaire (21/12/2026)",
+    "Coastal Jazz / Vancouver 2027 — ERKEZ, AMINE, GULTRAH déjà confirmés (06–09/12)",
+    "Liverpool Sound City 2027 — ERKEZ, AMINE déjà confirmés (09/12)",
+    "On Bodies 2027 — ITINERIS déjà confirmé (04/12)",
+    "SHARPE 2027 — ERKEZ, GULTRAH déjà confirmés",
+    "SFIAF 2028 — aucun budget vol confirmé par Andrew Wood le 21/12 (R-022)",
+    "Nawat Fes (OPP-0152) — frais de 250 MAD (exclu R-060)",
+    "Festival International de Hammamet (OPP-0119) — Tunisie (exclu R-057)"
+  ]
+}

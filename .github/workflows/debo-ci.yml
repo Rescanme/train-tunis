@@ -1,0 +1,44 @@
+name: DEBO Dashboard & Extension CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: debo-dashboard/package-lock.json
+
+      - name: Install dependencies
+        run: npm --prefix debo-dashboard ci
+
+      - name: Verify exported JSON parity
+        run: |
+          node debo-dashboard/scripts/export-forms-json.mjs
+          cmp -s debo-dashboard/public/forms-data.json debo-autofill-ext/data/fallback.json
+          python3 -c '
+          import zipfile, sys
+          with zipfile.ZipFile("debo-dashboard/public/debo-autofill-ext.zip") as z:
+              zd = z.read("data/fallback.json")
+          dd = open("debo-autofill-ext/data/fallback.json", "rb").read()
+          if zd != dd:
+              sys.exit("debo-autofill-ext.zip data/fallback.json is out of sync with debo-autofill-ext/data/fallback.json")
+          print("Extension zip fallback.json matches disk (" + str(len(dd)) + " B)")
+          '
+
+      - name: Build dashboard
+        run: npm --prefix debo-dashboard run build

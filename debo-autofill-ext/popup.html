@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DEBO 1-Click Autofill</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="hdr">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="DEBO" class="logo" />
+        <div>
+          <h1>DEBO Autofill <small style="font-size:10px;opacity:.65;font-weight:600">v1.2.0</small></h1>
+          <p id="syncMeta" class="sub">Scan 21/12 · SOLO auto · 0 auto-submit</p>
+        </div>
+      </div>
+      <button id="syncBtn" class="icon-btn" title="Rafraîchir depuis Vercel">↻</button>
+    </header>
+
+    <section id="detectedBox" class="detected hidden">
+      <span class="dot"></span>
+      <div class="detected-text">
+        <strong id="detectedName">Festival détecté</strong>
+        <span id="detectedMeta"></span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-label">1. Cliquez un projet → remplit cette page</div>
+      <div id="artistGrid" class="artist-grid"></div>
+      <label class="toggle-row">
+        <input type="checkbox" id="overwriteToggle" />
+        <span>Écraser les champs déjà remplis</span>
+      </label>
+    </section>
+
+    <section id="resultBox" class="result hidden"></section>
+
+    <section id="epkHelper" class="epk-helper hidden">
+      <div class="epk-top">
+        <div class="epk-info">
+          <strong>Fichiers (EPK / MP3)</strong>
+          <span id="epkArtistName"></span>
+        </div>
+        <div class="epk-btns">
+          <a id="epkOpenLink" target="_blank" rel="noreferrer" class="mini-btn primary">EPK PDF</a>
+          <button id="epkCopyBtn" class="mini-btn">Copier lien</button>
+        </div>
+      </div>
+      <div id="mp3Section" class="mp3-section hidden"></div>
+    </section>
+
+    <section class="panel queue-panel">
+      <div class="queue-head">
+        <span class="section-label">2. File d'attente 2027</span>
+        <span id="progressText" class="progress-txt">0 / 0</span>
+      </div>
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      <div id="queueList" class="queue-list"></div>
+    </section>
+
+    <footer class="ftr">
+      <a href="https://debo-dashboard.vercel.app/forms" target="_blank" rel="noreferrer">Ouvrir /forms</a>
+      <span>R-001 · Aucun auto-submit</span>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
