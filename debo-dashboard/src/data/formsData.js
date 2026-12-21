@@ -326,9 +326,10 @@ export const FORMS_ARTISTS = {
     imbizo_goals: "Festival or venue bookings",
     additional_comments:
       "EPK PDF: https://debo-dashboard.vercel.app/epk/contrast-quartet-epk.pdf | Website: https://www.slimabida.fr — Quartet (4 on stage, 5 touring total); Quintet/Sextet available. | 6 press photos Drive (21/12, Gmail 1a299a6170be3db4): 19CLGHCpRQMzEC6fcsLLPPI4TKYC8xPO2, 1tM5lNpwZxYv14dYtY_wllDkg0K2TTlhW, 14YW2SGc_ftQVv9VXOTc0pHrreOh4emZ5, 19yohDNie67SQi6ijgPkbt4n-lfr0fhRg, 1yAuUGwh4R8SHwVFiZ_zTOjOGAAf-d3YK, 1FDlqCO7FahQ4TUlaX07Zv1GiyOSmOIE_ | 2 MP3 reçus (Gmail 1a299a6170be3db4): The Beginnings.mp3 (13.0 MB), Contrast (Softer).mp3 (12.9 MB) — 3e titre demandé.",
+    mp3_folder_url: "https://www.dropbox.com/scl/fo/jw4hugfd0xl1xmxe5eqrp/ANz-iWur7XCvyc0t14yDE5o?rlkey=e65iq5p5na2prqazf7pot8lf6&dl=0",
     mp3_files: [
-      { name: "The Beginnings.mp3", label: "Contrast · 12.4 MB (Gmail 1a299a6170be3db4)", url: "https://mail.google.com/mail/?authuser=seddik.kekli%40gmail.com#all/1a299a6170be3db4" },
-      { name: "Contrast (Softer).mp3", label: "Contrast · 12.3 MB (Gmail 1a299a6170be3db4)", url: "https://mail.google.com/mail/?authuser=seddik.kekli%40gmail.com#all/1a299a6170be3db4" },
+      { name: "The Beginnings.mp3", label: "Contrast · 12.4 MB (Dropbox)", url: "https://www.dropbox.com/scl/fi/58jt6au5nv2crygeing5x/The-Beginnings.mp3?rlkey=l2kry1bmr8snkenejvpxfrpbm&dl=0", download_url: "https://www.dropbox.com/scl/fi/58jt6au5nv2crygeing5x/The-Beginnings.mp3?rlkey=l2kry1bmr8snkenejvpxfrpbm&dl=1" },
+      { name: "Contrast (Softer).mp3", label: "Contrast · 12.3 MB (Dropbox)", url: "https://www.dropbox.com/scl/fi/ruyqelx9dx5bb1rmczlls/Contrast-Softer.mp3?rlkey=aeysd89dr9ukygxpz0g0gcv71&dl=0", download_url: "https://www.dropbox.com/scl/fi/ruyqelx9dx5bb1rmczlls/Contrast-Softer.mp3?rlkey=aeysd89dr9ukygxpz0g0gcv71&dl=1" },
     ],
     missing_assets: ["3e MP3 (en attente de Slim)", "Date de sortie exacte album Contrast"],
   },
@@ -520,7 +521,7 @@ export const FORMS_OPPORTUNITIES = [
       { label: "Band / Project Name", field: "name", required: true },
       { label: "Eligibility Category (Cat. 1 ≤35 students/grads OR Cat. 2 ≤45 equity-deserving)", required: true, note: "À vérifier avec l'artiste (Cat. 2 principalement Canada/USA)" },
       { label: "Artist Biography", field: "bio_long", required: true },
-      { label: "Music recordings (up to 3 .mp3 files ≤ 3 yrs)", field: "mp3_folder_url", required: true, note: "AMINE : 3 MP3 reçus le 21/12 (Gravity_Void, The_Resurrection, Zuravan) · CONTRAST : 2 MP3 reçus le 21/12 dans Gmail 1a299a6170be3db4 (The Beginnings, Contrast (Softer)) — 3e en attente" },
+      { label: "Music recordings (up to 3 .mp3 files ≤ 3 yrs)", field: "mp3_folder_url", required: true, note: "AMINE : 3 MP3 reçus le 21/12 (Gravity_Void, The_Resurrection, Zuravan) · CONTRAST : 2 MP3 sur Dropbox DEBO-0006/audio (The Beginnings, Contrast (Softer)) — 3e en attente" },
       { label: "Original composition or Arrangement + recording date", required: true, note: "À confirmer par piste avec l'artiste" },
       { label: "High-res promotional photos (> 1 MB)", field: "photo_url", required: true, note: "CONTRAST photo dispo · AMINE dossier Drive 1t4XvEahmdiTEMpQrQAJxMp2L8vSiCnqU (remplacement 21/12)" },
       { label: "Website or social media link", field: "website_url", required: true },
