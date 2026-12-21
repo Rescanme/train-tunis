@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T14:21:00Z",
+  "updated_at": "2026-12-21T14:26:00Z",
   "artists": {
     "ERKEZ": {
       "key": "ERKEZ",
@@ -328,8 +328,7 @@
       ],
       "missing_assets": [
         "EPK PDF public sur Vercel (PDF reçu par email dans Gmail 1a2985a021744010)",
-        "Lien Spotify artiste / Bandcamp",
-        "Liste concerts 2025–2026 & statut label"
+        "Concerts 2025–2026 & jauge moyenne (Musikfest / Great Escape)"
       ],
       "warning": "Mandat confirmé par le propriétaire. PDF reçu de Mohamed Khachnaoui le 21/12/2026."
     }

@@ -333,7 +333,7 @@ export const FORMS_ARTISTS = {
         download_url: "https://drive.google.com/uc?export=download&id=1r6LM7AYaXIW7ssVDDC5oKjolV4WmSC79",
       },
     ],
-    missing_assets: ["EPK PDF public sur Vercel (PDF reçu par email dans Gmail 1a2985a021744010)", "Lien Spotify artiste / Bandcamp", "Liste concerts 2025–2026 & statut label"],
+    missing_assets: ["EPK PDF public sur Vercel (PDF reçu par email dans Gmail 1a2985a021744010)", "Concerts 2025–2026 & jauge moyenne (Musikfest / Great Escape)"],
     warning: "Mandat confirmé par le propriétaire. PDF reçu de Mohamed Khachnaoui le 21/12/2026.",
   },
 };
