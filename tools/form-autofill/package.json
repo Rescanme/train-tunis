@@ -1,0 +1,16 @@
+{
+  "name": "debo-form-autofill",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local Playwright autofill + floating copy HUD for DEBO 2027 festival application forms (never auto-submits, R-001).",
+  "scripts": {
+    "list": "node autofill.mjs --list",
+    "dry-run": "node autofill.mjs --dry-run",
+    "run": "node autofill.mjs",
+    "urgent": "node autofill.mjs --urgent"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0"
+  }
+}
