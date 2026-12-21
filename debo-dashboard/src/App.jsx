@@ -541,6 +541,9 @@ export default function App() {
         >
           <ShieldCheck size={16} /> État & Quotas
         </button>
+        <a className="tab-btn" href="/forms" style={{ textDecoration: "none" }}>
+          <Copy size={16} /> Formulaires 2027
+        </a>
       </nav>
 
       {tab === "agents" && (

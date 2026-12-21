@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/forms", "destination": "/index.html" },
+    { "source": "/forms/", "destination": "/index.html" }
+  ]
+}

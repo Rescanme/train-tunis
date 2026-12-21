@@ -1,0 +1,396 @@
+import React, { useEffect, useMemo, useState } from "react";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  Check,
+  CheckCircle2,
+  ClipboardList,
+  Copy,
+  ExternalLink,
+  RotateCcw,
+  XCircle,
+} from "lucide-react";
+import {
+  EXCLUDED_SUMMARY,
+  FORMS_ARTISTS,
+  FORMS_CONTACT,
+  FORMS_OPPORTUNITIES,
+} from "./data/formsData.js";
+
+const STORAGE_KEY = "debo_forms_status_v1";
+
+function loadStatusMap() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  }
+}
+
+function buildRows(artist) {
+  return [
+    { key: "name", label: "Nom du projet / groupe", value: artist.name },
+    { key: "bio_short", label: "Bio courte (~40 mots)", value: artist.bio_short, multiline: true },
+    { key: "bio_long", label: "Bio longue (~80 mots)", value: artist.bio_long, multiline: true },
+    { key: "genre", label: "Genre / style", value: artist.genre },
+    { key: "origin", label: "Origine / pays", value: artist.origin },
+    { key: "lineup", label: "Formation / line-up", value: artist.lineup },
+    { key: "duration", label: "Durée du set", value: artist.set_duration },
+    { key: "stage_count", label: "Musiciens sur scène", value: artist.stage_count },
+    { key: "touring_count", label: "Personnes en tournée", value: artist.touring_count },
+    { key: "fee", label: "Cachet indicatif", value: artist.fee },
+    { key: "tech", label: "Technique / backline", value: artist.tech },
+    { key: "epk", label: "EPK PDF (URL)", value: artist.epk_url },
+    { key: "video_1", label: "Vidéo live 1", value: artist.video_1 },
+    { key: "video_2", label: "Vidéo live 2", value: artist.video_2 },
+    { key: "spotify", label: "Spotify", value: artist.spotify_url },
+    { key: "bandcamp", label: "Bandcamp", value: artist.bandcamp_url },
+    { key: "instagram", label: "Instagram", value: artist.instagram_url },
+    { key: "photo", label: "Photo presse HD", value: artist.photo_url },
+    { key: "website", label: "Site web", value: artist.website_url },
+    { key: "contact_name", label: "Contact (nom complet)", value: FORMS_CONTACT.full_name },
+    { key: "role_title", label: "Titre / rôle (R-040)", value: artist.role_title },
+    { key: "email", label: "Email booking", value: FORMS_CONTACT.email },
+    { key: "phone", label: "Téléphone", value: FORMS_CONTACT.phone },
+    { key: "org", label: "Organisation", value: FORMS_CONTACT.organization },
+  ].filter((r) => Boolean(r.value));
+}
+
+function buildFullBrief(opp, artist) {
+  const lines = [
+    `${opp.name} — ${artist.name}`,
+    `Formulaire : ${opp.url}`,
+    `Deadline : ${opp.deadlineLabel}`,
+    `Frais : ${opp.feeNote}`,
+    "",
+    ...buildRows(artist).map((r) => `${r.label} : ${r.value}`),
+  ];
+  return lines.join("\n");
+}
+
+function CopyRow({ row, copiedId, onCopy, idPrefix }) {
+  const id = `${idPrefix}_${row.key}`;
+  const isCopied = copiedId === id;
+  return (
+    <button
+      type="button"
+      className={`f-copy-row ${isCopied ? "copied" : ""}`}
+      onClick={() => onCopy(id, row.value)}
+    >
+      <div className="f-copy-meta">
+        <span className="f-copy-label">{row.label}</span>
+        <span className={`f-copy-val ${row.multiline ? "multiline" : ""}`}>{row.value}</span>
+      </div>
+      <span className="f-copy-badge">
+        {isCopied ? (
+          <>
+            <Check size={14} /> Copié
+          </>
+        ) : (
+          <>
+            <Copy size={14} /> Copier
+          </>
+        )}
+      </span>
+    </button>
+  );
+}
+
+export default function FormsPage() {
+  const [statusMap, setStatusMap] = useState(loadStatusMap);
+  const [filter, setFilter] = useState("todo"); // urgent | todo | done | all
+  const [artistFilter, setArtistFilter] = useState("ALL");
+  const [selectedArtistByOpp, setSelectedArtistByOpp] = useState({});
+  const [copiedId, setCopiedId] = useState(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(statusMap));
+    } catch {}
+  }, [statusMap]);
+
+  const handleCopy = async (id, value) => {
+    await copyText(value);
+    setCopiedId(id);
+    setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 1400);
+  };
+
+  const setPairStatus = (oppId, artistKey, status) => {
+    const key = `${oppId}__${artistKey}`;
+    setStatusMap((prev) => {
+      const next = { ...prev };
+      if (!status) delete next[key];
+      else next[key] = { status, at: new Date().toISOString() };
+      return next;
+    });
+  };
+
+  const stats = useMemo(() => {
+    let total = 0;
+    let done = 0;
+    let excluded = 0;
+    for (const opp of FORMS_OPPORTUNITIES) {
+      for (const a of opp.artists) {
+        total++;
+        const st = statusMap[`${opp.id}__${a}`]?.status;
+        if (st === "done") done++;
+        if (st === "excluded") excluded++;
+      }
+    }
+    return { total, done, excluded, todo: total - done - excluded };
+  }, [statusMap]);
+
+  const visibleOpps = useMemo(() => {
+    return FORMS_OPPORTUNITIES.filter((opp) => {
+      if (artistFilter !== "ALL" && !opp.artists.includes(artistFilter)) return false;
+      if (filter === "urgent") return opp.urgent;
+      const statuses = opp.artists.map((a) => statusMap[`${opp.id}__${a}`]?.status || "todo");
+      if (filter === "todo") return statuses.some((s) => s === "todo");
+      if (filter === "done") return statuses.some((s) => s === "done");
+      return true;
+    });
+  }, [filter, artistFilter, statusMap]);
+
+  const pct = stats.total > 0 ? Math.round(((stats.done + stats.excluded) / stats.total) * 100) : 0;
+
+  return (
+    <div className="forms-shell">
+      <header className="forms-header">
+        <div className="forms-header-top">
+          <div className="forms-brand">
+            <img src="/debo-logo.png" alt="DEBO" className="forms-logo" />
+            <div>
+              <h1>Formulaires 2027</h1>
+              <p className="forms-sub">Copier 1-clic sur mobile ou PC · 0 script · Audit Gmail 21/12</p>
+            </div>
+          </div>
+          <a href="/" className="forms-back-btn">
+            <ArrowLeft size={15} /> Dashboard
+          </a>
+        </div>
+
+        <div className="forms-progress-wrap">
+          <div className="forms-progress-text">
+            <span>
+              <strong>{stats.done}</strong> faits · <strong>{stats.todo}</strong> à faire
+              {stats.excluded > 0 ? ` · ${stats.excluded} exclus` : ""}
+            </span>
+            <span>{pct}%</span>
+          </div>
+          <div className="forms-progress-bar">
+            <div className="forms-progress-fill" style={{ width: `${pct}%` }} />
+          </div>
+        </div>
+
+        <div className="forms-filters">
+          {[
+            { id: "urgent", label: "Urgent ≤ 31 déc" },
+            { id: "todo", label: "À faire" },
+            { id: "done", label: "Faits" },
+            { id: "all", label: "Tous" },
+          ].map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              className={`f-pill ${filter === f.id ? "active" : ""}`}
+              onClick={() => setFilter(f.id)}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="forms-filters artists">
+          {["ALL", "ERKEZ", "GULTRAH", "AMINE", "CONTRAST"].map((ak) => (
+            <button
+              key={ak}
+              type="button"
+              className={`f-chip ${artistFilter === ak ? "active" : ""}`}
+              onClick={() => setArtistFilter(ak)}
+            >
+              {ak === "ALL" ? "Tous les projets" : ak}
+            </button>
+          ))}
+        </div>
+      </header>
+
+      <main className="forms-list">
+        {visibleOpps.length === 0 && (
+          <div className="forms-empty">
+            <CheckCircle2 size={28} />
+            <p>Rien à afficher dans ce filtre.</p>
+          </div>
+        )}
+
+        {visibleOpps.map((opp) => {
+          const fallbackArtist =
+            artistFilter !== "ALL" && opp.artists.includes(artistFilter)
+              ? artistFilter
+              : opp.artists.find((a) => !statusMap[`${opp.id}__${a}`]) || opp.artists[0];
+          const activeArtistKey = selectedArtistByOpp[opp.id] || fallbackArtist;
+          const artist = FORMS_ARTISTS[activeArtistKey];
+          const pairKey = `${opp.id}__${activeArtistKey}`;
+          const pairStatus = statusMap[pairKey]?.status || "todo";
+          const rows = buildRows(artist);
+
+          return (
+            <section key={opp.id} className={`forms-card ${opp.urgent ? "urgent" : ""}`}>
+              <div className="forms-card-head">
+                <div>
+                  <div className="forms-badges">
+                    <span className={`f-badge ${opp.urgent ? "danger" : "neutral"}`}>
+                      DL {opp.deadlineLabel}
+                    </span>
+                    <span className={`f-badge ${opp.feeStatus === "free" ? "ok" : "warn"}`}>
+                      {opp.feeStatus === "free" ? "0 € OK" : "VÉRIFIER 0 €"}
+                    </span>
+                  </div>
+                  <h2>{opp.name}</h2>
+                  <p className="forms-meta">
+                    {opp.location} · {opp.dates}
+                  </p>
+                  <p className="forms-note">{opp.feeNote}</p>
+                  {opp.alreadySubmitted.length > 0 && (
+                    <p className="forms-already">
+                      Déjà envoyés (ne pas refaire) : {opp.alreadySubmitted.join(", ")}
+                    </p>
+                  )}
+                </div>
+
+                <a
+                  href={opp.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="forms-open-btn"
+                >
+                  Ouvrir <ExternalLink size={15} />
+                </a>
+              </div>
+
+              <div className="forms-artist-tabs">
+                {opp.artists.map((ak) => {
+                  const st = statusMap[`${opp.id}__${ak}`]?.status;
+                  return (
+                    <button
+                      key={ak}
+                      type="button"
+                      className={`f-atab ${activeArtistKey === ak ? "active" : ""} ${st || ""}`}
+                      onClick={() =>
+                        setSelectedArtistByOpp((prev) => ({ ...prev, [opp.id]: ak }))
+                      }
+                    >
+                      {st === "done" && <Check size={13} />}
+                      {st === "excluded" && <XCircle size={13} />}
+                      {ak}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="forms-actions-row">
+                <button
+                  type="button"
+                  className={`f-status-btn done ${pairStatus === "done" ? "active" : ""}`}
+                  onClick={() =>
+                    setPairStatus(opp.id, activeArtistKey, pairStatus === "done" ? null : "done")
+                  }
+                >
+                  <CheckCircle2 size={15} />
+                  {pairStatus === "done" ? "Envoyé ✓" : "Marquer envoyé"}
+                </button>
+                <button
+                  type="button"
+                  className={`f-status-btn exclude ${pairStatus === "excluded" ? "active" : ""}`}
+                  onClick={() =>
+                    setPairStatus(
+                      opp.id,
+                      activeArtistKey,
+                      pairStatus === "excluded" ? null : "excluded",
+                    )
+                  }
+                >
+                  <XCircle size={15} />
+                  {pairStatus === "excluded" ? "Exclu" : "Exclure"}
+                </button>
+                <button
+                  type="button"
+                  className={`f-status-btn brief ${copiedId === `brief_${pairKey}` ? "copied" : ""}`}
+                  onClick={() => handleCopy(`brief_${pairKey}`, buildFullBrief(opp, artist))}
+                >
+                  {copiedId === `brief_${pairKey}` ? (
+                    <>
+                      <Check size={15} /> Copié !
+                    </>
+                  ) : (
+                    <>
+                      <ClipboardList size={15} /> Tout copier
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {artist.warning && (
+                <div className="forms-warn">
+                  <AlertTriangle size={15} /> <span>{artist.warning}</span>
+                </div>
+              )}
+
+              <div className="forms-rows">
+                {rows.map((row) => (
+                  <CopyRow
+                    key={row.key}
+                    row={row}
+                    idPrefix={pairKey}
+                    copiedId={copiedId}
+                    onCopy={handleCopy}
+                  />
+                ))}
+              </div>
+            </section>
+          );
+        })}
+
+        <details className="forms-excluded">
+          <summary>Déjà envoyés / exclus ({EXCLUDED_SUMMARY.length})</summary>
+          <ul>
+            {EXCLUDED_SUMMARY.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </details>
+
+        <div className="forms-footer-note">
+          <span>Progression sauvegardée automatiquement sur cet appareil (localStorage).</span>
+          <button
+            type="button"
+            className="f-reset-btn"
+            onClick={() => {
+              if (window.confirm("Réinitialiser tous les statuts cochés ?")) {
+                setStatusMap({});
+              }
+            }}
+          >
+            <RotateCcw size={13} /> Réinitialiser
+          </button>
+        </div>
+      </main>
+    </div>
+  );
+}
