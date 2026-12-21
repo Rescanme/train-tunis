@@ -390,9 +390,10 @@ export const FORMS_OPPORTUNITIES = [
     deadlineLabel: "29 janv. 2027 (23h59 ET)",
     urgent: false,
     feeStatus: "free",
-    feeNote: "0 € vérifié · AUDIT 21/12 : cachet fixe $150 CAD groupe / $100 CAD solo uniquement (vérifier R-022) · Liens seulement (photos 1920×1280 + 4:5)",
+    feeNote: "0 € vérifié · AUDIT 21/12 : cachet fixe $100 CAD solo / $150 CAD groupe · RÈGLE 21/12 : Amine Dhouibi en SOLO uniquement (1 musicien) · Liens seulement (photos 1920×1280 + 4:5)",
     url: "https://departure2027.vfairs.com/en/speaker-registration-form",
-    artists: ["ERKEZ", "GULTRAH", "CONTRAST"],
+    artists: ["AMINE"],
+    formatOverride: "SOLO",
     alreadySubmitted: [],
   },
   {
@@ -454,6 +455,7 @@ export const FORMS_OPPORTUNITIES = [
 ];
 
 export const EXCLUDED_SUMMARY = [
+  "Règle petits cachets (21/12/2026) — quand le cachet est petit (ex. Departure $100/$150 CAD), soumettre uniquement Amine Dhouibi en SOLO (retirer les groupes)",
   "NXNE 2027 — retiré sur demande propriétaire (21/12/2026)",
   "Coastal Jazz / Vancouver 2027 — ERKEZ, AMINE, GULTRAH déjà confirmés (06–09/12)",
   "Liverpool Sound City 2027 — ERKEZ, AMINE déjà confirmés (09/12)",
