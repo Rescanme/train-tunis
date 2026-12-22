@@ -41,16 +41,25 @@ export default function LinkedInPanel({ session, onRequireAuth }) {
   const [publishResult, setPublishResult] = useState(null);
   const [publishErr, setPublishErr] = useState(null);
 
+  async function invokeJson(fnName, payload) {
+    const { ok, status, data } = await callEdgeFunction(
+      fnName,
+      payload,
+      session.access_token,
+    );
+    if (!ok) {
+      const detail = data?.detail || data?.error || data?.raw || `HTTP ${status}`;
+      throw new Error(`HTTP ${status} · ${detail}`);
+    }
+    return data;
+  }
+
   async function handleCheckStatus() {
     if (!session) return onRequireAuth();
     setStatusBusy(true);
     setStatusErr(null);
     try {
-      const data = await callEdgeFunction(
-        "linkedin-publish",
-        { action: "status" },
-        session.access_token,
-      );
+      const data = await invokeJson("linkedin-publish", { action: "status" });
       setStatusData(data);
     } catch (err) {
       setStatusErr(err.message);
@@ -64,11 +73,7 @@ export default function LinkedInPanel({ session, onRequireAuth }) {
     setChannelsBusy(true);
     setChannelsErr(null);
     try {
-      const data = await callEdgeFunction(
-        "linkedin-publish",
-        { action: "list_channels" },
-        session.access_token,
-      );
+      const data = await invokeJson("linkedin-publish", { action: "list_channels" });
       const list = Array.isArray(data?.organizations) ? data.organizations : [];
       setOrgs(list);
       // Auto-select the first LinkedIn channel if none selected yet
@@ -96,19 +101,15 @@ export default function LinkedInPanel({ session, onRequireAuth }) {
     setDraftBusy(true);
     setPublishErr(null);
     try {
-      const data = await callEdgeFunction(
-        "openrouter-proxy",
-        {
-          role: "linkedin_social",
-          messages: [
-            {
-              role: "user",
-              content: `Rédige un seul post LinkedIn B2B prêt à publier (1 200 à 1 600 caractères, hook dans les 2 premières lignes, 3-5 hashtags en fin de post, aucun lien dans le corps, ton humain sans AI-slop) sur ce sujet : ${topic.trim()}. Donne UNIQUEMENT le texte du post, sans titre ni commentaire autour.`,
-            },
-          ],
-        },
-        session.access_token,
-      );
+      const data = await invokeJson("openrouter-proxy", {
+        role: "linkedin_social",
+        messages: [
+          {
+            role: "user",
+            content: `Rédige un seul post LinkedIn B2B prêt à publier (1 200 à 1 600 caractères, hook dans les 2 premières lignes, 3-5 hashtags en fin de post, aucun lien dans le corps, ton humain sans AI-slop) sur ce sujet : ${topic.trim()}. Donne UNIQUEMENT le texte du post, sans titre ni commentaire autour.`,
+          },
+        ],
+      });
       const txt = data?.choices?.[0]?.message?.content || "";
       if (txt) setPostText(txt.trim());
     } catch (err) {
@@ -139,11 +140,7 @@ export default function LinkedInPanel({ session, onRequireAuth }) {
       if (mode === "customScheduled" && dueAtLocal) {
         body.due_at = new Date(dueAtLocal).toISOString();
       }
-      const data = await callEdgeFunction(
-        "linkedin-publish",
-        body,
-        session.access_token,
-      );
+      const data = await invokeJson("linkedin-publish", body);
       setPublishResult(data);
     } catch (err) {
       setPublishErr(err.message);

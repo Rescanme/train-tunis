@@ -208,11 +208,25 @@ export default function App() {
       );
       out.push(
         r.ok
-          ? { name: "openrouter-proxy v12 (Texte IA)", ok: true, detail: `HTTP ${r.status} · fournisseur: ${r.data.provider_used} (${r.data.model_used})` }
-          : { name: "openrouter-proxy v12 (Texte IA)", ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
+          ? { name: "openrouter-proxy v17 (Texte IA)", ok: true, detail: `HTTP ${r.status} · fournisseur: ${r.data.provider_used} (${r.data.model_used})` }
+          : { name: "openrouter-proxy v17 (Texte IA)", ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
       );
     } catch (err) {
-      out.push({ name: "openrouter-proxy v12 (Texte IA)", ok: false, detail: String(err?.message || err) });
+      out.push({ name: "openrouter-proxy v17 (Texte IA)", ok: false, detail: String(err?.message || err) });
+    }
+    try {
+      const r = await callEdgeFunction(
+        "openrouter-proxy",
+        { provider: "gemini", use_skills: false, messages: [{ role: "user", content: "Reply with OK only." }], max_tokens: 32 },
+        session.access_token,
+      );
+      out.push(
+        r.ok
+          ? { name: "Gemini (Gemini_api_key — direct)", ok: true, detail: `HTTP ${r.status} · ${r.data.provider_used} (${r.data.model_used})` }
+          : { name: "Gemini (Gemini_api_key — direct)", ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
+      );
+    } catch (err) {
+      out.push({ name: "Gemini (Gemini_api_key — direct)", ok: false, detail: String(err?.message || err) });
     }
     try {
       const r = await callEdgeFunction(
@@ -563,7 +577,7 @@ export default function App() {
           <section className="card">
             <h2 className="card-title"><Bot size={18} /> Envoyer une tâche à un agent</h2>
             <p className="card-desc">
-              Passe par <span className="mono">openrouter-proxy</span> v13 — bascule automatiquement en cas de quota ou d’erreur : <strong>OpenRouter → Groq (120B) → Mistral</strong>.
+              Passe par <span className="mono">openrouter-proxy</span> v17 — bascule automatiquement en cas de quota ou d’erreur : <strong>OpenRouter → Groq (120B) → Gemini (3.8 Flash) → Mistral</strong>.
             </p>
             <form className="stack" onSubmit={handleRunAgent}>
               <div className="field">
