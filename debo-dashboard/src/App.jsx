@@ -21,6 +21,7 @@ import {
   callEdgeFunction,
   supabase,
 } from "./lib/supabase.js";
+import LinkedInPanel from "./LinkedInPanel.jsx";
 
 const IMAGE_PRESETS = [
   {
@@ -507,7 +508,7 @@ export default function App() {
         <div className="notice notice-warn preview-banner">
           <AlertTriangle size={16} />
           <span>
-            <strong>Mode aperçu :</strong> vous pouvez explorer les 4 onglets et vos 11 agents configurés. Pour exécuter des appels réels vers Supabase, cliquez sur <strong>Se connecter</strong>.
+            <strong>Mode aperçu :</strong> vous pouvez explorer les 5 onglets et vos {roles.length} agents configurés. Pour exécuter des appels réels vers Supabase, cliquez sur <strong>Se connecter</strong>.
           </span>
         </div>
       )}
@@ -518,7 +519,14 @@ export default function App() {
           onClick={() => setTab("agents")}
           type="button"
         >
-          <Bot size={16} /> Agents DEBO (11)
+          <Bot size={16} /> Agents DEBO ({roles.length})
+        </button>
+        <button
+          className={`tab-btn ${tab === "linkedin" ? "active" : ""}`}
+          onClick={() => setTab("linkedin")}
+          type="button"
+        >
+          <Send size={16} /> LinkedIn / Buffer
         </button>
         <button
           className={`tab-btn ${tab === "search" ? "active" : ""}`}
@@ -546,12 +554,16 @@ export default function App() {
         </a>
       </nav>
 
+      {tab === "linkedin" && (
+        <LinkedInPanel session={session} onRequireAuth={() => setPreviewMode(false)} />
+      )}
+
       {tab === "agents" && (
         <div className="grid-2">
           <section className="card">
             <h2 className="card-title"><Bot size={18} /> Envoyer une tâche à un agent</h2>
             <p className="card-desc">
-              Passe par <span className="mono">openrouter-proxy</span> v12 — bascule automatiquement en cas de quota ou d’erreur : <strong>OpenRouter → Groq (120B) → Mistral</strong>.
+              Passe par <span className="mono">openrouter-proxy</span> v13 — bascule automatiquement en cas de quota ou d’erreur : <strong>OpenRouter → Groq (120B) → Mistral</strong>.
             </p>
             <form className="stack" onSubmit={handleRunAgent}>
               <div className="field">
@@ -906,7 +918,7 @@ export default function App() {
           <section className="card">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
               <div>
-                <h2 className="card-title" style={{ margin: 0 }}>Routage des 11 agents DEBO</h2>
+                <h2 className="card-title" style={{ margin: 0 }}>Routage des {roles.length} agents DEBO</h2>
                 <p className="card-desc" style={{ margin: "4px 0 0" }}>
                   Source : {rolesSource === "live" ? "Supabase live (public.debo_ai_role_models)" : "Référence embarquée (connectez-vous pour charger le live)"}.
                 </p>
