@@ -159,7 +159,23 @@ export const ROLE_PROMPTS = {
   coordinateur: "Décompose en étapes claires la préparation des candidatures avant le 31 décembre 2026.",
   manager_projet: "Liste les risques principaux avant de candidater à un festival international payé.",
   redaction: "Rédige une présentation courte (120 mots) pour un projet hip-hop tunisien destiné à un showcase européen.",
-  recherche: "Quels critères vérifier en priorité sur la page officielle d’un appel à candidatures musical ?",
+  recherche: `Recherche commune d’opportunités internationales (horizon 2027–2028, hors Tunisie R-057) pour les 11 projets DEBO Booking : musique (ERKEZ HIP-HOP, GULTRAH, Amine Dhouibi/CROSSINGS, C9.H13.NO3, CONTRAST, DENYA, DENDRI), danse contemporaine (ITINERIS), art urbain (StreetMan, TRANGIS) et art sonore (PHOSPHENES).
+
+Filtres éliminatoires stricts :
+- R-057 : exclure tout dispositif basé en Tunisie.
+- R-060 : exclure tout appel avec frais de candidature (même avec waiver).
+- R-022 : exclure non rémunéré / pay-to-play ; signaler « À vérifier R-022 » si cachet ou prise en charge voyage/vols non confirmés.
+- R-018 : signaler tout doublon potentiel (projet + organisateur + édition + année).
+- Petit cachet forfaitaire (~100–150 $) : cibler uniquement DEBO-0004 (Amine Dhouibi) en SOLO.
+
+Exigences : sources primaires officielles uniquement (ne jamais supposer qu’une édition 2025/2026 est reconduite), distinguer extrait de recherche vs page vérifiée, inscrire « INCONNU » plutôt qu’inventer. Ne pas présélectionner à la place des managers.
+
+Format de sortie :
+1) Tableau : Nom | Organisateur | Pays | Édition | Type | État | Échéance (+TZ) | Frais (R-060) | Cachet/Vols (R-022) | Projets compatibles | URL primaire + date de lecture
+2) Bloc JSON compatible validation_recherche.py (soumise: false)
+3) Liste « Exclues » (motif R-057/R-060/R-022/R-018) et « Inconnues / Lacunes »
+
+Cible de cette passe : [préciser territoire, discipline ou réseau — ex. festivals/showcases Europe & Amériques, IMA/Institut français, résidences art urbain/sonore, bourses mobilité 2027].`,
   emails: "Rédige un brouillon d’e-mail professionnel de relance (poli, concis, en français) pour un festival.",
   humanizer: "Rends ce message plus chaleureux et naturel : Bonjour, nous souhaitons candidater à votre festival.",
   communication: "Construis un plan éditorial d’une semaine (Meta + LinkedIn) autour des 5 piliers DEBO Booking pour préparer la saison festivals 2027.",
