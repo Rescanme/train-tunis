@@ -208,11 +208,11 @@ export default function App() {
       );
       out.push(
         r.ok
-          ? { name: "openrouter-proxy v17 (Texte IA)", ok: true, detail: `HTTP ${r.status} · fournisseur: ${r.data.provider_used} (${r.data.model_used})` }
-          : { name: "openrouter-proxy v17 (Texte IA)", ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
+          ? { name: "openrouter-proxy v18 (Texte IA)", ok: true, detail: `HTTP ${r.status} · fournisseur: ${r.data.provider_used} (${r.data.model_used})` }
+          : { name: "openrouter-proxy v18 (Texte IA)", ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
       );
     } catch (err) {
-      out.push({ name: "openrouter-proxy v17 (Texte IA)", ok: false, detail: String(err?.message || err) });
+      out.push({ name: "openrouter-proxy v18 (Texte IA)", ok: false, detail: String(err?.message || err) });
     }
     try {
       const r = await callEdgeFunction(
@@ -236,11 +236,11 @@ export default function App() {
       );
       out.push(
         r.ok
-          ? { name: "web-search v5 (Recherche web)", ok: true, detail: `HTTP ${r.status} · source: ${r.data.provider_used} (${r.data.results?.length ?? 0} résultat)` }
-          : { name: "web-search v5 (Recherche web)", ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
+          ? { name: "web-search v7 (Recherche web)", ok: true, detail: `HTTP ${r.status} · source: ${r.data.provider_used} (${r.data.results?.length ?? 0} résultat)` }
+          : { name: "web-search v7 (Recherche web)", ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
       );
     } catch (err) {
-      out.push({ name: "web-search v5 (Recherche web)", ok: false, detail: String(err?.message || err) });
+      out.push({ name: "web-search v7 (Recherche web)", ok: false, detail: String(err?.message || err) });
     }
     try {
       const r = await callEdgeFunction(
@@ -250,11 +250,11 @@ export default function App() {
       );
       out.push(
         r.ok
-          ? { name: "generate-image v5 (Cloudflare FLUX.1)", ok: true, detail: `HTTP ${r.status} · ${r.data.mime_type} généré` }
-          : { name: "generate-image v5 (Cloudflare FLUX.1)", ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
+          ? { name: "generate-image v7 (Cloudflare FLUX.1)", ok: true, detail: `HTTP ${r.status} · ${r.data.mime_type} généré` }
+          : { name: "generate-image v7 (Cloudflare FLUX.1)", ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
       );
     } catch (err) {
-      out.push({ name: "generate-image v5 (Cloudflare FLUX.1)", ok: false, detail: String(err?.message || err) });
+      out.push({ name: "generate-image v7 (Cloudflare FLUX.1)", ok: false, detail: String(err?.message || err) });
     }
     setDiagResults(out);
     setDiagBusy(false);
@@ -577,7 +577,7 @@ export default function App() {
           <section className="card">
             <h2 className="card-title"><Bot size={18} /> Envoyer une tâche à un agent</h2>
             <p className="card-desc">
-              Passe par <span className="mono">openrouter-proxy</span> v17 — bascule automatiquement en cas de quota ou d’erreur : <strong>OpenRouter → Groq (120B) → Gemini (3.8 Flash) → Mistral</strong>.
+              Passe par <span className="mono">openrouter-proxy</span> v18 — bascule automatiquement en cas de quota ou d’erreur : <strong>OpenRouter → Groq (120B) → Gemini (3.8 Flash) → Mistral</strong> (et <em>Gemini-first</em> pour <code>recherche</code>).
             </p>
             <form className="stack" onSubmit={handleRunAgent}>
               <div className="field">
@@ -874,17 +874,17 @@ export default function App() {
         <div className="stack">
           <div className="stats-grid">
             <div className="stat-card">
-              <div className="stat-label">Texte / Agents (`openrouter-proxy` v12)</div>
+              <div className="stat-label">Texte / Agents (`openrouter-proxy` v18)</div>
               <div className="stat-value">~1 050+ / jour</div>
               <div className="stat-sub">OpenRouter (:free) → Groq (1 000/j) → Mistral</div>
             </div>
             <div className="stat-card">
-              <div className="stat-label">Images (`generate-image` v5)</div>
+              <div className="stat-label">Images (`generate-image` v7)</div>
               <div className="stat-value">10 000 Neurons / j</div>
               <div className="stat-sub">Cloudflare FLUX.1 [schnell] (~170 images 1024²)</div>
             </div>
             <div className="stat-card">
-              <div className="stat-label">Recherche (`web-search` v5)</div>
+              <div className="stat-label">Recherche (`web-search` v7)</div>
               <div className="stat-value">Active (keyless)</div>
               <div className="stat-sub">Exa → Tavily → Firecrawl → Tavily keyless → Wikipedia</div>
             </div>
