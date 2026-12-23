@@ -49,9 +49,9 @@ export const DEFAULT_ROLES = [
     equipe: null,
     model_id: "nvidia/nemotron-3.5-super-vl:free",
     fallback_model_id: "openrouter/free",
-    max_tokens: 1536,
+    max_tokens: 4096,
     temperature: 0.2,
-    notes: "Veille sourcée et rappel sur longs documents (1M contexte).",
+    notes: "Veille sourcée max-recall et rappel sur longs documents (1M contexte, 4096 tokens).",
   },
   {
     role_id: "emails",
@@ -159,23 +159,26 @@ export const ROLE_PROMPTS = {
   coordinateur: "Décompose en étapes claires la préparation des candidatures avant le 31 décembre 2026.",
   manager_projet: "Liste les risques principaux avant de candidater à un festival international payé.",
   redaction: "Rédige une présentation courte (120 mots) pour un projet hip-hop tunisien destiné à un showcase européen.",
-  recherche: `Recherche commune d’opportunités internationales (horizon 2027–2028, hors Tunisie R-057) pour les 11 projets DEBO Booking : musique (ERKEZ HIP-HOP, GULTRAH, Amine Dhouibi/CROSSINGS, C9.H13.NO3, CONTRAST, DENYA, DENDRI), danse contemporaine (ITINERIS), art urbain (StreetMan, TRANGIS) et art sonore (PHOSPHENES).
+  recherche: `Mission MAX-RECALL en 2 phases (horizon 2027–2028, hors Tunisie R-057) pour les 11 projets DEBO Booking : musique (ERKEZ HIP-HOP, GULTRAH, Amine Dhouibi/CROSSINGS, C9.H13.NO3, CONTRAST, DENYA, DENDRI), danse contemporaine (ITINERIS), art urbain (StreetMan, TRANGIS) et art sonore (PHOSPHENES).
 
-Filtres éliminatoires stricts :
-- R-057 : exclure tout dispositif basé en Tunisie.
-- R-060 : exclure tout appel avec frais de candidature (même avec waiver).
-- R-022 : exclure non rémunéré / pay-to-play ; signaler « À vérifier R-022 » si cachet ou prise en charge voyage/vols non confirmés.
-- R-018 : signaler tout doublon potentiel (projet + organisateur + édition + année).
-- Petit cachet forfaitaire (~100–150 $) : cibler uniquement DEBO-0004 (Amine Dhouibi) en SOLO.
+PHASE 1 — RATISSER TRÈS LARGE (ne jamais brider les requêtes) :
+- Ne mets PAS « no fee », « free » ou « travel covered » dans les requêtes web (ça masque 80 % des vraies opportunités).
+- Explore en 6 langues (FR/EN/ES/DE/PT/IT) : open call, call for artists, convocatoria, Ausschreibung, edital, bando, showcase, artist-in-residence, mobility/touring grant, biennale, programmation directe.
+- Scanne prioritairement les hubs & réseaux : on-the-move.org, circostrada.org, resartis.org, transartists.org, musicinafrica.net, afac.org.lb, mawred.org, e-flux.com, artrabbit.com, Institut français, IMA, Goethe-Institut, Pro Helvetia, Creative Europe, Anna Lindh, Delfina, Cité des arts, Villa Albertine, marchés showcases (WOMEX, MaMA, ESNS, Babel, Visa for Music, Jazzahead, Fira Manresa, Circulart, FIM) + posts publics IG/LinkedIn/FB.
+- Couvre 4 zones (Europe, Amériques, Afrique hors Tunisie, Asie/Océanie) et les 11 projets (vise 25–40 pistes réelles sans rien inventer).
 
-Exigences : sources primaires officielles uniquement (ne jamais supposer qu’une édition 2025/2026 est reconduite), distinguer extrait de recherche vs page vérifiée, inscrire « INCONNU » plutôt qu’inventer. Ne pas présélectionner à la place des managers.
+PHASE 2 — CLASSER EN 4 PANIERS TRANSPARENTS (sans jamais masquer une piste prometteuse) :
+- Panier A · QUALIFIÉES : 0 € frais (R-060) + cachet/voyage confirmés (R-022) + ouvert/permanent.
+- Panier B · À VÉRIFIER : fort potentiel mais frais/cachet/vols/dates non affichés sur la page d’accueil.
+- Panier C · BOOKING DIRECT : festivals/lieux majeurs sans appel ouvert (contact pro ≠ appel ouvert).
+- Panier D · EXCLUES (motif exact) : R-057 Tunisie | R-060 frais candidature (même avec waiver) | R-022 non rémunéré / pay-to-play | R-018 doublon.
+- Petit cachet forfaitaire (~100–150 $) : DEBO-0004 (Amine Dhouibi) SOLO uniquement.
 
-Format de sortie :
-1) Tableau : Nom | Organisateur | Pays | Édition | Type | État | Échéance (+TZ) | Frais (R-060) | Cachet/Vols (R-022) | Projets compatibles | URL primaire + date de lecture
-2) Bloc JSON compatible validation_recherche.py (soumise: false)
-3) Liste « Exclues » (motif R-057/R-060/R-022/R-018) et « Inconnues / Lacunes »
+Exigences : ouvrir la page primaire officielle quand accessible (sinon source_primaire_consultee=false), ne jamais supposer qu’une édition 2025/2026 est reconduite, écrire « INCONNU » plutôt qu’inventer, soumise=false.
 
-Cible de cette passe : [préciser territoire, discipline ou réseau — ex. festivals/showcases Europe & Amériques, IMA/Institut français, résidences art urbain/sonore, bourses mobilité 2027].`,
+Sortie : Tableaux Paniers A/B/C/D (Nom | Org | Pays | Édition | Type | État | Échéance+TZ | Frais R-060 | Cachet/Vols R-022 | Projets | URL + date lecture) + JSON compact validation_recherche.py + Lacunes.
+
+Cible de cette passe : [tous pôles / zone ou discipline précise].`,
   emails: "Rédige un brouillon d’e-mail professionnel de relance (poli, concis, en français) pour un festival.",
   humanizer: "Rends ce message plus chaleureux et naturel : Bonjour, nous souhaitons candidater à votre festival.",
   communication: "Construis un plan éditorial d’une semaine (Meta + LinkedIn) autour des 5 piliers DEBO Booking pour préparer la saison festivals 2027.",

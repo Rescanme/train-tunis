@@ -367,19 +367,19 @@ export default function App() {
       .join("\n\n");
     setSelectedRoleId(targetRole);
     setAgentPrompt(
-      `Analyse ces résultats bruts pour la recherche « ${searchResult.query} » (date de référence : ${new Date().toISOString().slice(0, 10)}) selon les règles DEBO.\n` +
+      `Analyse MAX-RECALL de ces résultats bruts pour « ${searchResult.query} » (date de référence : ${new Date().toISOString().slice(0, 10)}) — ne perds AUCUNE piste exploitable.\n` +
         `⚠️ Ce sont des extraits web, PAS des pages primaires vérifiées : mets source_primaire_consultee=false tant que la page officielle n’est pas ouverte, et écris « INCONNU » plutôt qu’inventer.\n\n` +
-        `Filtres éliminatoires :\n` +
-        `- R-057 : exclure tout appel/lieu/festival basé en Tunisie.\n` +
-        `- R-060 : exclure tout appel avec frais de candidature (même si un fee waiver existe).\n` +
-        `- R-022 : exclure non rémunéré / pay-to-play ; marquer « À vérifier R-022 » si cachet ou vols/mobilité ne sont pas confirmés.\n` +
-        `- R-018 : signaler tout risque de doublon (projet + organisateur + édition + année).\n` +
+        `Classe CHAQUE résultat dans l’un des 4 paniers (ne supprime jamais silencieusement une piste prometteuse) :\n` +
+        `- Panier A · QUALIFIÉES : 0 € frais (R-060) + cachet/voyage confirmés (R-022) + ouvert/permanent.\n` +
+        `- Panier B · À VÉRIFIER : fort potentiel mais frais/cachet/vols/échéance absents de l’extrait.\n` +
+        `- Panier C · BOOKING DIRECT : festival/lieu/réseau récurrent sans appel ouvert (contact pro ≠ appel ouvert).\n` +
+        `- Panier D · EXCLUES (motif exact) : R-057 (Tunisie) | R-060 (frais candidature, même avec waiver) | R-022 (non rémunéré / pay-to-play) | R-018 (doublon projet+org+édition+année).\n` +
         `- Petit cachet (~100–150 $) : DEBO-0004 (Amine Dhouibi) SOLO uniquement.\n\n` +
         `Rapprochement factuel sur les 11 projets DEBO (sans présélectionner pour les managers) : DEBO-0001 ERKEZ HIP-HOP (rap/mezoued (Bagpipes)/électro, pas de danse, OBOS=Vipa solo ≠ ERKEZ), DEBO-0002 GULTRAH (reggae/dub), DEBO-0003 ITINERIS (danse contemp. solo), DEBO-0004 Amine Dhouibi/CROSSINGS (jazz/world trio ou solo), DEBO-0005 C9.H13.NO3 (électro), DEBO-0006 CONTRAST (jazz fusion, vérifier Quartet/Quintet), DEBO-0007 DENYA (fusion soufi/world), DEBO-0008 StreetMan (art urbain — jamais STMAN/SPIRALFOUND), DEBO-0009 TRANGIS (graffiti/muralisme), DEBO-0010 DENDRI (stambeli/transe), DEBO-0011 PHOSPHENES (art sonore/installation).\n\n` +
         `Format attendu :\n` +
-        `1. Tableau : Nom | Organisateur | Pays | Édition | Type | État | Échéance (+TZ) | Frais (R-060) | Cachet/Vols (R-022) | Projets compatibles | Points à vérifier | URL\n` +
-        `2. JSON compact compatible validation_recherche.py (soumise: false)\n` +
-        `3. Exclues (motif) + Lacunes / prochaines vérifications.\n\n` +
+        `1. Tableaux Paniers A / B / C / D : Nom | Organisateur | Pays | Édition | Type | État | Échéance (+TZ) | Frais (R-060) | Cachet/Vols (R-022) | Projets compatibles | Points à vérifier | URL\n` +
+        `2. Requêtes complémentaires à lancer pour élargir la recherche (synonymes FR/EN/ES/DE/PT + hubs)\n` +
+        `3. JSON compact compatible validation_recherche.py (soumise: false)\n\n` +
         `Résultats à analyser :\n\n${summaryLines}`,
     );
     setTab("agents");
