@@ -15,6 +15,7 @@ import {
   Send,
   ShieldCheck,
   Sparkles,
+  Target,
   Wand2,
   X,
 } from "lucide-react";
@@ -25,6 +26,7 @@ import {
   supabase,
 } from "./lib/supabase.js";
 import LinkedInPanel from "./LinkedInPanel.jsx";
+import OpportunitiesPanel from "./OpportunitiesPanel.jsx";
 
 const IMAGE_PRESETS = [
   {
@@ -673,7 +675,7 @@ export default function App() {
         <div className="notice notice-warn preview-banner">
           <AlertTriangle size={16} />
           <span>
-            <strong>Mode aperçu :</strong> vous pouvez explorer les 5 onglets et vos {roles.length} agents configurés. Pour exécuter des appels réels vers Supabase, cliquez sur <strong>Se connecter</strong>.
+            <strong>Mode aperçu :</strong> vous pouvez explorer les 6 onglets et vos {roles.length} agents configurés. Pour exécuter des appels réels vers Supabase, cliquez sur <strong>Se connecter</strong>.
           </span>
         </div>
       )}
@@ -685,6 +687,13 @@ export default function App() {
           type="button"
         >
           <Bot size={16} /> Agents DEBO ({roles.length})
+        </button>
+        <button
+          className={`tab-btn ${tab === "opportunities" ? "active" : ""}`}
+          onClick={() => setTab("opportunities")}
+          type="button"
+        >
+          <Target size={16} /> Opportunités
         </button>
         <button
           className={`tab-btn ${tab === "linkedin" ? "active" : ""}`}
@@ -718,6 +727,18 @@ export default function App() {
           <Copy size={16} /> Formulaires 2027
         </a>
       </nav>
+
+      {tab === "opportunities" && (
+        <OpportunitiesPanel
+          session={session}
+          onRequireAuth={() => setPreviewMode(false)}
+          onScrapeUrl={(url) => {
+            setSearchMode("scrape");
+            setSearchQuery(url);
+            setTab("search");
+          }}
+        />
+      )}
 
       {tab === "linkedin" && (
         <LinkedInPanel session={session} onRequireAuth={() => setPreviewMode(false)} />
@@ -1157,17 +1178,17 @@ export default function App() {
         <div className="stack">
           <div className="stats-grid">
             <div className="stat-card">
-              <div className="stat-label">Texte / Agents (`openrouter-proxy` v19)</div>
+              <div className="stat-label">Texte / Agents (`openrouter-proxy` v23)</div>
               <div className="stat-value">6 fournisseurs</div>
               <div className="stat-sub">OpenRouter → NVIDIA NIM → Groq×2 → Gemini×3 → Cloudflare → Mistral</div>
             </div>
             <div className="stat-card">
-              <div className="stat-label">Images (`generate-image` v8)</div>
+              <div className="stat-label">Images (`generate-image` v11)</div>
               <div className="stat-value">10 000 Neurons / j</div>
               <div className="stat-sub">Cloudflare FLUX.1 [schnell] (~170 images 1024²)</div>
             </div>
             <div className="stat-card">
-              <div className="stat-label">Recherche (`web-search` v10)</div>
+              <div className="stat-label">Recherche (`web-search` v13)</div>
               <div className="stat-value">Fusion + Scrape</div>
               <div className="stat-sub">Exa + Tavily + Firecrawl v2 + r.jina.ai + cache 24h</div>
             </div>
