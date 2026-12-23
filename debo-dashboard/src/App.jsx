@@ -264,11 +264,31 @@ export default function App() {
       );
       out.push(
         r.ok
-          ? { name: "web-search v7 (Recherche web)", ok: true, detail: `HTTP ${r.status} · source: ${r.data.provider_used} (${r.data.results?.length ?? 0} résultat)` }
-          : { name: "web-search v7 (Recherche web)", ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
+          ? { name: "web-search v9 (Recherche web — auto)", ok: true, detail: `HTTP ${r.status} · source: ${r.data.provider_used} (${r.data.results?.length ?? 0} résultat)` }
+          : { name: "web-search v9 (Recherche web — auto)", ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
       );
     } catch (err) {
-      out.push({ name: "web-search v7 (Recherche web)", ok: false, detail: String(err?.message || err) });
+      out.push({ name: "web-search v9 (Recherche web — auto)", ok: false, detail: String(err?.message || err) });
+    }
+    for (const [slug, label] of [
+      ["exa", "Exa (Exa_api_key — direct)"],
+      ["tavily", "Tavily (Tavily_api_key — direct)"],
+      ["firecrawl", "Firecrawl v2 (FIRECRAWL_api_key — direct)"],
+    ]) {
+      try {
+        const r = await callEdgeFunction(
+          "web-search",
+          { provider: slug, query: "world music festival Europe 2027", max_results: 1 },
+          session.access_token,
+        );
+        out.push(
+          r.ok
+            ? { name: label, ok: true, detail: `HTTP ${r.status} · ${r.data.provider_used} (${r.data.results?.length ?? 0} résultat)` }
+            : { name: label, ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
+        );
+      } catch (err) {
+        out.push({ name: label, ok: false, detail: String(err?.message || err) });
+      }
     }
     try {
       const r = await callEdgeFunction(
@@ -926,9 +946,9 @@ export default function App() {
               <div className="stat-sub">Cloudflare FLUX.1 [schnell] (~170 images 1024²)</div>
             </div>
             <div className="stat-card">
-              <div className="stat-label">Recherche (`web-search` v7)</div>
-              <div className="stat-value">Active (keyless)</div>
-              <div className="stat-sub">Exa → Tavily → Firecrawl → Tavily keyless → Wikipedia</div>
+              <div className="stat-label">Recherche (`web-search` v9)</div>
+              <div className="stat-value">~4 000 / mois</div>
+              <div className="stat-sub">Exa (~2 500) → Tavily (1 000) → Firecrawl v2 (~500) → Wikipedia</div>
             </div>
             <div className="stat-card">
               <div className="stat-label">Sécurité & budget</div>
