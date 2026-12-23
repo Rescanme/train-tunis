@@ -530,7 +530,7 @@ export default function App() {
           <div className="brand-mark">D</div>
           <div>
             <h1 className="brand-title">DEBO JumpOff System</h1>
-            <p className="brand-sub">Tableau de bord IA gratuit · 11 agents · Recherche web · Studio Graphisme</p>
+            <p className="brand-sub">Tableau de bord IA gratuit · {roles.length} agents · Recherche web · Studio Graphisme</p>
           </div>
         </div>
         <div className="topbar-right">
@@ -619,7 +619,7 @@ export default function App() {
           <section className="card">
             <h2 className="card-title"><Bot size={18} /> Envoyer une tâche à un agent</h2>
             <p className="card-desc">
-              Passe par <span className="mono">openrouter-proxy</span> v18 — bascule automatiquement en cas de quota ou d’erreur : <strong>OpenRouter → Groq (120B) → Gemini (3.8 Flash) → Mistral</strong> (et <em>Gemini-first</em> pour <code>recherche</code>).
+              Passe par <span className="mono">openrouter-proxy</span> v19 — bascule automatiquement en cas de quota ou d’erreur : <strong>OpenRouter → NVIDIA NIM (×2) → Groq (×2) → Gemini (×3) → Cloudflare → Mistral</strong> (et <em>Gemini → NVIDIA</em> en premier pour <code>recherche</code>).
             </p>
             <form className="stack" onSubmit={handleRunAgent}>
               <div className="field">
