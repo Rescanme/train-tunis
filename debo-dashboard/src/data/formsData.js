@@ -64,9 +64,9 @@ export const FORMS_ARTISTS = {
     press_url:
       "https://www.tekiano.com/2024/03/28/erkez-hiphop-sapprete-a-faire-une-tournee-mondiale-de-montreal-a-paris-retenez-les-dates/",
     press_coverage:
-      "Tekiano (28 Mar 2024): https://www.tekiano.com/2024/03/28/erkez-hiphop-sapprete-a-faire-une-tournee-mondiale-de-montreal-a-paris-retenez-les-dates/ | Music In Africa: https://musicinafrica.net/node/330099",
+      "Tekiano (28 Mar 2024): https://www.tekiano.com/2024/03/28/erkez-hiphop-sapprete-a-faire-une-tournee-mondiale-de-montreal-a-paris-retenez-les-dates/ | Kapitalis (23 Aug 2023, Carthage & El Jem): https://kapitalis.com/tunisie/2023/08/23/apres-carthage-erkez-hip-hop-sur-la-scene-del-jem/ | L'Économiste Maghrébin (22 Jul 2023): https://www.leconomistemaghrebin.com/2023/07/22/erkez-hip-hop-une-performance-spectaculaire-et-inedite-au-festival-international-de-carthage/ | Music In Africa: https://musicinafrica.net/node/330099",
     recent_shows:
-      "Festival International de Sfax (28 Jul 2025) · World Tour Spring 2024: Montréal (Les Nuits de Carthage, 19 Apr 2024), Québec (Univ. Laval, 20 Apr 2024), Munich (17 May 2024), Berlin (18 May 2024), Paris (La Bellevilloise, 25 May 2024) · Carthage International Festival (2023, 10,000 seats sold out) · L'Olympia Paris.",
+      "Festival International de Sfax (28 Jul 2025) · World Tour Spring 2024: Montréal (Les Nuits de Carthage, 19 Apr 2024), Québec (Univ. Laval, 20 Apr 2024), Munich (17 May 2024), Berlin (18 May 2024), Paris (La Bellevilloise, 25 May 2024) · El Jem (28 Aug 2023) · Carthage International Festival (12 Aug 2023, 10,000 seats sold out, 12-voice choir) · L'Olympia Paris · JMC 2019 & IFT Tunisia tour.",
     distinctive:
       "Raw Tunisian rap fronted by three rappers (Vipa, Massi, Tiga Black’na) colliding with live mezwed bagpipes (Montassar Jebali), darbouka, bendir, and electronic production.",
     milestone:
@@ -148,9 +148,9 @@ export const FORMS_ARTISTS = {
     press_url:
       "https://www.lagrosseradio.com/webzine-reggae/p210473-dub-caravan-x-gultrah-sound-system-dub-revival/",
     press_coverage:
-      "La Grosse Radio Reggae (2 Jun 2026) — Review of Dub Caravan x Gultrah Sound System 'Dub Revival': https://www.lagrosseradio.com/webzine-reggae/p210473-dub-caravan-x-gultrah-sound-system-dub-revival/",
+      "La Grosse Radio Reggae (2 Jun 2026 — Dub Revival): https://www.lagrosseradio.com/webzine-reggae/p210473-dub-caravan-x-gultrah-sound-system-dub-revival/ | La Presse de Tunisie (31 Dec 2024 — Revival): https://lapresse.tn/2024/12/31/arts-et-culture-les-moments-forts-de-2024-la-scene-musicale-tunisienne-les-sonorites-qui-ont-marque-lannee/ | WMC (4 Aug 2022 — Carthage): https://www.webmanagercenter.com/2022/08/04/490701/carthage-cocktail-de-sonorites-au-concert-de-gultrah-sound-system-et-ckay/",
     latest_release:
-      "Dub Revival (album with UK producer Dub Caravan) — 21 April 2026 (Gultrah Music). Single: Jazz fezzanga (28 Jan 2026). Previous album: Revival (26 Apr 2024).",
+      "Dub Revival (album with UK producer Dub Caravan / Felix Russell Aburdene) — 21 April 2026 (Gultrah Music, 10 tracks). Singles 2025–2026: Melk ezzine (23 Oct 2025), Jazz fezzanga (28 Jan 2026), Toul 3omri (2026), So Long (2026). Previous albums: Revival (26 Apr 2024, 9 tracks) · Prelude (2022, 14 tracks).",
     distinctive:
       "Two decades fusing Tunisian roots reggae, afrobeat, funk, and jazz horns, with a 2026 UK dub collaboration (Dub Caravan).",
     milestone:
@@ -160,6 +160,7 @@ export const FORMS_ARTISTS = {
     imbizo_goals: "Festival or venue bookings",
     additional_comments:
       "EPK PDF: https://debo-dashboard.vercel.app/epk/gultrah-press-kit-2026.pdf — LIGHT international format (6 on stage / 8 touring total, 90 min set). Touring new 2026 album Dub Revival (with Dub Caravan).",
+    recent_shows: "Tunez Fest Barcelona (Nau Bostik, 9 May 2025) · Revival Release Show (Ibn Rachik, Tunis, 31 May 2024) · 56th Festival International de Carthage (3 Aug 2022, w/ CKay) · Rototom Sunsplash (Spain) · Boulevard Festival (Morocco) · JMC 2019.",
     mp3_files: [],
     missing_assets: ["MP3 audio uniquement si formulaire exige un upload .mp3 (Bandcamp/Spotify/Deezer déjà dispos)"],
   },
@@ -222,9 +223,9 @@ export const FORMS_ARTISTS = {
     latest_release:
       "Eternity Vol. 2 — April 2026 (cassette + digital, recorded Jan 2026 at Phare à Lucioles). Previous: Eternity Vol. 1 (2023), The Resurrection (2021).",
     recent_shows:
-      "2026: Collision Points Festival (Sweden, 3 Jul), Vox Café Sousse (10 Jul), American Corner Sousse (11 Jul), I-Park Foundation CT residency & live (31 Oct), Arts Letters & Numbers NY (7 Nov). Upcoming: Albany NY (9 Jan 2027), Berlin Hošek Contemporary (13 Oct 2027).",
+      "2026: Collision Points Festival (Sweden, 3 Jul), Vox Café Sousse (10 Jul), American Corner Sousse (11 Jul), Burden Lake Market NY (18 Apr), I-Park Foundation CT residency & live (31 Oct), Arts Letters & Numbers NY (7 Nov). 2024: Art Omi Music residency (NY), Lenzburg residency (CH), FIMU Belfort (FR). Upcoming 2027: Albany NY (9 Jan), Berlin Hošek Contemporary Trio (13 Oct).",
     distinctive:
-      "Contemporary jazz guitar rooted in Tunisian and North African melodic phrasing, balancing composition and open improvisation; 3x Mzantsi Jazz nominee.",
+      "Simultaneous dual-line guitar technique rooted in Tunisian and North African melodic phrasing, balancing composition and open improvisation; 3x Mzantsi Jazz Awards nominee (2021 Best Newcomer, 2023 Best Contemporary Jazz Album, 2025 Best Jazz Song).",
     milestone:
       "Released Eternity Vol. 2 (Apr 2026) and completed US residencies at I-Park Foundation (CT) and Arts Letters & Numbers (NY).",
     goals:
@@ -232,6 +233,7 @@ export const FORMS_ARTISTS = {
     imbizo_goals: "Festival or venue bookings",
     additional_comments:
       "EPK PDF: https://debo-dashboard.vercel.app/epk/amine-dhouibi-press-kit.pdf | Website: https://aminedhouibi.vercel.app/ — Trio (3 on stage, 4 touring) or solo guitar option.",
+    press_coverage: "Official site: https://aminedhouibi.vercel.app/ | All About Jazz: https://www.allaboutjazz.com/album/the-resurrection-amine-dhouibi | artlink (CH): https://www.artlink.ch/directory/profiles/amine-dhouibi | Beyond Music: https://www.beyondmusic.org/artist/2001",
     mp3_files: [],
     missing_assets: [
       "3 MP3 reçus par email le 21/12 (Gravity_Void, The_Resurrection, Zuravan — fil 1a298f5a4dd7c039) : uploader sur Drive ou joindre manuellement",
@@ -282,7 +284,7 @@ export const FORMS_ARTISTS = {
     set_duration: "60 min",
     stage_count: "4",
     touring_count: "5",
-    lineup: "Quartet (4 on stage, 5 touring); Quintet or Sextet also available.",
+    lineup: "Quartet (4 on stage, 5 touring); Quintet (Paris Jass Club Mar 2027: Julie Varlet tpt, Maxime Chauvin sax, Alaeddine Ben Fguira keys, Slim Abida bass, Léo Mercier drums) or Sextet also available.",
     fee: "Upon request (depends on Quartet/Quintet/Sextet)",
     tech: "Electric bass, keys, guitar, drums. Riders available per format.",
     active_since: "2020",
@@ -327,6 +329,7 @@ export const FORMS_ARTISTS = {
     additional_comments:
       "EPK PDF: https://debo-dashboard.vercel.app/epk/contrast-quartet-epk.pdf | Website: https://www.slimabida.fr — Quartet (4 on stage, 5 touring total); Quintet/Sextet available. | 6 press photos Drive (21/12, Gmail 1a299a6170be3db4): 19CLGHCpRQMzEC6fcsLLPPI4TKYC8xPO2, 1tM5lNpwZxYv14dYtY_wllDkg0K2TTlhW, 14YW2SGc_ftQVv9VXOTc0pHrreOh4emZ5, 19yohDNie67SQi6ijgPkbt4n-lfr0fhRg, 1yAuUGwh4R8SHwVFiZ_zTOjOGAAf-d3YK, 1FDlqCO7FahQ4TUlaX07Zv1GiyOSmOIE_ | 2 MP3 reçus (Gmail 1a299a6170be3db4): The Beginnings.mp3 (13.0 MB), Contrast (Softer).mp3 (12.9 MB) — 3e titre demandé.",
     mp3_folder_url: "https://www.dropbox.com/scl/fo/jw4hugfd0xl1xmxe5eqrp/ANz-iWur7XCvyc0t14yDE5o?rlkey=e65iq5p5na2prqazf7pot8lf6&dl=0",
+    press_coverage: "Maison de la Tunisie (18 Oct 2026 — Jazz à la Cité #16): https://maisondelatunisie.com/%C3%A9v%C3%A8nement/concert-slim-abida-festival-jazz-a-la-cite16eme-edition/ | Citescope / Saison Méditerranée 2026 (Institut français): https://www.citescope.fr/selection/saison-mediterranee/ | La Presse de Tunisie (29 Oct 2026 — Tuni-Jazz #2): https://www.lapresse.tn/2026/10/29/tuni-jazz-2026-le-jazz-retrouve-les-remparts-de-ghar-el-melh | Paris 24 Mar 2027 Quintet (Oazis): https://oazis.app/en/event/slim-abida-quintet-contrast-paris-2027-03-24-3",
     mp3_files: [
       { name: "The Beginnings.mp3", label: "Contrast · 12.4 MB (Dropbox)", url: "https://www.dropbox.com/scl/fi/58jt6au5nv2crygeing5x/The-Beginnings.mp3?rlkey=l2kry1bmr8snkenejvpxfrpbm&dl=0", download_url: "https://www.dropbox.com/scl/fi/58jt6au5nv2crygeing5x/The-Beginnings.mp3?rlkey=l2kry1bmr8snkenejvpxfrpbm&dl=1" },
       { name: "Contrast (Softer).mp3", label: "Contrast · 12.3 MB (Dropbox)", url: "https://www.dropbox.com/scl/fi/ruyqelx9dx5bb1rmczlls/Contrast-Softer.mp3?rlkey=aeysd89dr9ukygxpz0g0gcv71&dl=0", download_url: "https://www.dropbox.com/scl/fi/ruyqelx9dx5bb1rmczlls/Contrast-Softer.mp3?rlkey=aeysd89dr9ukygxpz0g0gcv71&dl=1" },
@@ -375,6 +378,8 @@ export const FORMS_ARTISTS = {
     press_url: "https://www.cmam.tn/activite/en/184/DENYA.html",
     website_url: "https://debo-dashboard.vercel.app/epk/denya-epk.pdf",
     latest_release: "DENYA (8-track album, 25 Feb 2023, 4975976 Records DK2) · Malla Raha (11 Mar 2025, Dali Chebil).",
+    recent_shows: "Festival International de Hammamet (4 Aug 2023, CCIH) · Les Nuits du Musée de Sousse (27 Aug 2023) · DENYA album release at Théâtre Le 4e Art (7 Apr 2023) & Place Halfaouine / TNT Illuminations (9 Apr 2023) · Institut Français de Tunisie — Layali Ramadan (15 Apr 2022) · Cité de la Culture · Ennejma Ezzahra.",
+    press_coverage: "Festival de Hammamet: https://www.festivaldehammamet.com/fr/programme/dali_chebil_et_mohamed_ben_salha_denya | La Presse / Arab News (31 Mar 2023): https://www.arabnews.fr/mosaique/denya-de-dali-chebil-modernite-et-innovation-364491 | Tekiano (24 Aug 2023 — Sousse): https://www.tekiano.com/2023/08/24/la-manifestation-les-nuits-du-musee-a-sousse-de-retour-du-26-au-31-aout-2023-programme/",
     mp3_files: [],
     missing_assets: ["MP3 audio", "Instagram / TikTok officiels DENYA", "Photos presse HD >1 MB", "Line-up exact en tournée"],
     warning: "Liens YT/Spotify/Deezer trouvés — MP3, Instagram DENYA et photos HD encore à recevoir.",
@@ -399,7 +404,7 @@ export const FORMS_ARTISTS = {
     set_duration: "60 min",
     stage_count: "7",
     touring_count: "7",
-    lineup: "Full band: 7 musicians (piano included in full band rider).",
+    lineup: "Full band (7 musicians): Mohamed Khachnaoui (drums, founder), Belhassen Mihoub & Mohamed Jouini (gombri/gambra, vocals, chkachek), Aymen Ben Attia (guitar), Sahbi Ben Mustapha (bass), Hassen Mchaikhi (rare gougay & chkachek), Wajdi Riahi (piano).",
     fee: "Upon request",
     tech: "Full band rider 2025–2026 (reçu par email le 21/12/2026).",
     artsquest_before: "No",
@@ -427,6 +432,9 @@ export const FORMS_ARTISTS = {
     additional_social: "https://www.facebook.com/dendristambeli",
     latest_release: "Singles via 3018549 Records DK: SIDI ABDELKADER (19 May 2022), Nana Aicha (11 Jul 2021), BORI album (MP3s reçus).",
     mp3_folder_url: "https://drive.google.com/drive/folders/1GqkwQeXnWD6vXNx9RWhmz1O8xkZQdPUr",
+    milestone: "BORI — Tunisia's first-ever stambeli album (recorded 2020, released 2021, 9 noubas). Showcases: ACCES 2021 (Johannesburg), Visa For Music (Rabat, laureates compilation), Carthage 2021 (opening for Gnawa Diffusion), TICAD 8 / Opéra de Tunis (2022).",
+    recent_shows: "TICAD 8 — 'La Tunisie chante l'Afrique' (Théâtre de l'Opéra, Cité de la Culture, 23 Aug 2022) · ACCES 2021 Showcase (Constitution Hill, Johannesburg, 25 Nov 2021) · Festival International de Carthage (24 Jul 2021, opening for Gnawa Diffusion) · Visa For Music (Rabat).",
+    press_coverage: "Music In Africa (ACCES 2021): https://musicinafrica.net/node/199079 | Tekiano (22 Jun 2021 — BORI): https://www.tekiano.com/2021/06/22/sortie-de-bori-1er-album-stambeli-dans-lhistoire-de-la-tunisie-par-dendri-stambeli-movement/ | La Presse / AllAfrica (12 Jul 2021): https://fr.allafrica.com/stories/202107120601.html | WMC (21 Aug 2022 — TICAD 8): https://www.webmanagercenter.com/2022/08/21/491280/ticad8-la-musique-tuniso-africaine-au-programme-de-la-tunisie-chante-lafrique/",
     mp3_files: [
       { name: "Baba-Bahri.mp3", label: "BORI · 5.9 MB", url: "https://drive.google.com/file/d/1NEXvvaDvvIaipoNjI7k6DtbybPdo9Imp/view?usp=drivesdk", download_url: "https://drive.google.com/uc?export=download&id=1NEXvvaDvvIaipoNjI7k6DtbybPdo9Imp" },
       { name: "Bou-Saadiya.mp3", label: "BORI · 8.3 MB", url: "https://drive.google.com/file/d/1YQFZkO-3QiWs1PIxwOdVgVoh6G-S80hA/view?usp=drivesdk", download_url: "https://drive.google.com/uc?export=download&id=1YQFZkO-3QiWs1PIxwOdVgVoh6G-S80hA" },
@@ -467,7 +475,7 @@ export const FORMS_ARTISTS = {
     produced_by:
       "Al Badil – L'Alternative Culturelle & Ministry of Cultural Affairs (Tunisia), with support from El Teatro Tunis, VIADANSE CCN de Bourgogne-Franche-Comté (Belfort), Grand Théâtre de Genève, Pro Helvetia Cairo, Institut Français de Tunisie, Collectif Debo",
     previously_showcased:
-      "Yes — Avant-première: El Teatro Tunis (25 Dec 2024); studio presentation: CN D Journées Canal 2025 at Ballet National de Marseille, France (30 Jan 2025); official premiere: Festival Les Premières Chorégraphiques de Tunis (1 Feb 2025).",
+      "Yes — Avant-première: El Teatro Tunis (25 Dec 2024); CN D Journées Canal 2025 at Ballet National de Marseille (30 Jan 2025); official premiere: FPC Tunis / Le Central (1 Feb 2025); El Teatro (4 & 11 Mar 2025); Mare Nostrum — Museo Archeologico Nazionale di Pontecagnano, Italy (17 May 2025, Notte Europea dei Musei, Carte Blanche w/ Al Badil).",
     lineup:
       "Solo dance & choreography: Marwen Errouine · Dramaturgy: Myriam Soufy · Live electronic music: Mohamed Seddik Kekli · Lighting design: Mohamed Zidane Mehrez (3 touring, min. 2 if local tech).",
     fee: "1,500 EUR net HT (reference, excl. flights, visas, lodging & production; negotiable per festival)",
@@ -495,6 +503,7 @@ export const FORMS_ARTISTS = {
     website_url: "https://drive.google.com/file/d/126oqBF96iMNWewB9zOZrbBkI9RcAuLWo/view",
     additional_comments:
       "Full video (33:11, unlisted): https://www.youtube.com/watch?v=LGD1XX_goZg | Teaser (0:34): https://www.youtube.com/watch?v=Ff-e-AXvwU0 | Dossier PDF: https://drive.google.com/file/d/126oqBF96iMNWewB9zOZrbBkI9RcAuLWo/view | Technical Rider PDF: https://drive.google.com/file/d/1FeWb27rS4PWIphBC1YmWoUc7NnqHYbZ9/view | Manager Tunisia: Myriam Soufy (+216 96 56 58 25, myriam.soufychebaane@yahoo.fr) | Artist: marwen.errouine@gmail.com | Tech: Mohamed Zidane Mehrez (mahrezzidan6@gmail.com).",
+    press_coverage: "Culture Tunisie (5 Mar 2025 — El Teatro review): https://www.culturetunisie.com/single-post/marwen | DanzaSi (May 2025 — Mare Nostrum, Italy): https://www.danzasi.it/festival-eventi/mare-nostrum-il-mediterraneo-che-danza-prende-il-via-sabato-17-dal-museo-di-pontecagnano-001657.php | La Rotonde (QC, bio 2025): https://www.larotonde.qc.ca/en/artists/marwen-errouine/",
     mp3_files: [],
     missing_assets: ["Extrait vidéo autonome 8–20 min (requis pour Kuopio Dance Festival Gala 2027, DL 15 janv.)"],
   },
