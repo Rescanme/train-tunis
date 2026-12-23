@@ -32,7 +32,7 @@ export const FORMS_ARTISTS = {
     stage_count: "6",
     touring_count: "8",
     lineup:
-      "LIGHT international setup: 6 on stage (3 rappers: Vipa, Massi, Tiga Black’na; mezwed bagpipes: Montassar Jbali; machines; back-track), 8 touring total — 70 min set.",
+      "LIGHT international setup: 6 on stage (3 rappers: Vipa, Massi, Tiga Black’na; mezwed bagpipes: Montassar Jebali; machines; back-track), 8 touring total — 70 min set.",
     fee: "3,500 EUR net HT (excl. travel, visas, lodging & production)",
     tech: "Digital console 24 channels min., in-ear monitoring, stereo backing track.",
     active_since: "2018",
@@ -45,11 +45,11 @@ export const FORMS_ARTISTS = {
     accessibility: "No",
     signed_to_label: "",
     bio_short:
-      "Formed in Tunis in 2018, ERKEZ HIP-HOP collides raw Tunisian rap with live mezwed bagpipes, darbouka, bendir, and electronic production. Fronted by three rappers — Vipa, Massi, and Tiga Black’na — alongside mezwed player Montassar Jbali, they sold out 10,000 seats at Carthage International Festival and performed at L'Olympia in Paris.",
+      "Formed in Tunis in 2018, ERKEZ HIP-HOP collides raw Tunisian rap with live mezwed bagpipes, darbouka, bendir, and electronic production. Fronted by three rappers — Vipa, Massi, and Tiga Black’na — alongside mezwed player Montassar Jebali, they sold out 10,000 seats at Carthage International Festival and performed at L'Olympia in Paris.",
     bio_long:
-      "Formed in Tunis in 2018, ERKEZ HIP-HOP collides raw Tunisian rap with live mezwed (bagpipes), North African percussion (darbouka, bendir), and contemporary electronic production. Fronted on stage by three rappers — Vipa, Massi, and Tiga Black’na — joined by mezwed (bagpipes) player Montassar Jbali, live machines, and backing tracks, the collective delivers a high-impact, crowd-commanding live set. They sold out 10,000 seats at the Carthage International Festival, performed at L'Olympia in Paris, and toured Montréal, Québec, Munich, Berlin, and Paris. For international festivals, ERKEZ tours a tight LIGHT configuration: 6 artists on stage (8 touring total) for a 70-minute live set.",
+      "Formed in Tunis in 2018, ERKEZ HIP-HOP collides raw Tunisian rap with live mezwed (bagpipes), North African percussion (darbouka, bendir), and contemporary electronic production. Fronted on stage by three rappers — Vipa, Massi, and Tiga Black’na — joined by mezwed (bagpipes) player Montassar Jebali, live machines, and backing tracks, the collective delivers a high-impact, crowd-commanding live set. They sold out 10,000 seats at the Carthage International Festival, performed at L'Olympia in Paris, and toured Montréal, Québec, Munich, Berlin, and Paris. For international festivals, ERKEZ tours a tight LIGHT configuration: 6 artists on stage (8 touring total) for a 70-minute live set.",
     bio_100:
-      "Formed in Tunis in 2018, ERKEZ HIP-HOP collides raw Tunisian rap with live mezwed (bagpipes), darbouka, bendir, and contemporary electronic production. Fronted by three rappers — Vipa, Massi, and Tiga Black’na — alongside mezwed (bagpipes) player Montassar Jbali, live machines, and backing tracks, the collective delivers a high-impact live show. They sold out 10,000 seats at Carthage International Festival (2023), performed at L'Olympia in Paris, and toured Montréal, Québec, Munich, Berlin, and Paris (La Bellevilloise) in 2024. International LIGHT configuration: 6 on stage (8 touring total), 70-minute set.",
+      "Formed in Tunis in 2018, ERKEZ HIP-HOP collides raw Tunisian rap with live mezwed (bagpipes), darbouka, bendir, and contemporary electronic production. Fronted by three rappers — Vipa, Massi, and Tiga Black’na — alongside mezwed (bagpipes) player Montassar Jebali, live machines, and backing tracks, the collective delivers a high-impact live show. They sold out 10,000 seats at Carthage International Festival (2023), performed at L'Olympia in Paris, and toured Montréal, Québec, Munich, Berlin, and Paris (La Bellevilloise) in 2024. International LIGHT configuration: 6 on stage (8 touring total), 70-minute set.",
     epk_url: "https://debo-dashboard.vercel.app/epk/erkez-hiphop-epk.pdf",
     video_1: "https://www.youtube.com/watch?v=g0c7WZAEOBw",
     video_2: "https://www.youtube.com/watch?v=7J90CL-vRt8",
@@ -68,7 +68,7 @@ export const FORMS_ARTISTS = {
     recent_shows:
       "Festival International de Sfax (28 Jul 2025) · World Tour Spring 2024: Montréal (Les Nuits de Carthage, 19 Apr 2024), Québec (Univ. Laval, 20 Apr 2024), Munich (17 May 2024), Berlin (18 May 2024), Paris (La Bellevilloise, 25 May 2024) · Carthage International Festival (2023, 10,000 seats sold out) · L'Olympia Paris.",
     distinctive:
-      "Raw Tunisian rap fronted by three rappers (Vipa, Massi, Tiga Black’na) colliding with live mezwed bagpipes (Montassar Jbali), darbouka, bendir, and electronic production.",
+      "Raw Tunisian rap fronted by three rappers (Vipa, Massi, Tiga Black’na) colliding with live mezwed bagpipes (Montassar Jebali), darbouka, bendir, and electronic production.",
     milestone:
       "Sold out 10,000 seats at Carthage International Festival (2023), performed at L'Olympia Paris, and completed a 2024 North America / Europe tour.",
     goals:
