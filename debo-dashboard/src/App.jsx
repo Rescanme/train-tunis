@@ -6,7 +6,9 @@ import {
   Copy,
   Download,
   ExternalLink,
+  FileText,
   Image as ImageIcon,
+  Layers,
   LogOut,
   RefreshCw,
   Search,
@@ -14,6 +16,7 @@ import {
   ShieldCheck,
   Sparkles,
   Wand2,
+  X,
 } from "lucide-react";
 import {
   DEFAULT_ROLES,
@@ -74,10 +77,20 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState(
     "open call showcase music festival Europe 2027 deadline",
   );
-  const [searchMax, setSearchMax] = useState(6);
+  const [searchMax, setSearchMax] = useState(8);
+  const [searchMode, setSearchMode] = useState("deep");
+  const [searchDays, setSearchDays] = useState("");
+  const [searchDomains, setSearchDomains] = useState("");
+  const [searchNoCache, setSearchNoCache] = useState(false);
   const [searchBusy, setSearchBusy] = useState(false);
   const [searchResult, setSearchResult] = useState(null);
   const [searchError, setSearchError] = useState(null);
+
+  // Full-page / PDF reader (`r.jina.ai` + Firecrawl fallback)
+  const [scrapeInputUrl, setScrapeInputUrl] = useState("");
+  const [scrapeBusy, setScrapeBusy] = useState(false);
+  const [scrapeResult, setScrapeResult] = useState(null);
+  const [scrapeError, setScrapeError] = useState(null);
 
   // Image generation tab
   const [imagePrompt, setImagePrompt] = useState(IMAGE_PRESETS[0].prompt);
@@ -259,16 +272,16 @@ export default function App() {
     try {
       const r = await callEdgeFunction(
         "web-search",
-        { query: "DEBO music festival Europe", max_results: 1 },
+        { query: "DEBO music festival Europe", max_results: 1, no_cache: true },
         session.access_token,
       );
       out.push(
         r.ok
-          ? { name: "web-search v9 (Recherche web — auto)", ok: true, detail: `HTTP ${r.status} · source: ${r.data.provider_used} (${r.data.results?.length ?? 0} résultat)` }
-          : { name: "web-search v9 (Recherche web — auto)", ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
+          ? { name: "web-search v10 (Recherche web — auto)", ok: true, detail: `HTTP ${r.status} · source: ${r.data.provider_used} (${r.data.results?.length ?? 0} résultat)` }
+          : { name: "web-search v10 (Recherche web — auto)", ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
       );
     } catch (err) {
-      out.push({ name: "web-search v9 (Recherche web — auto)", ok: false, detail: String(err?.message || err) });
+      out.push({ name: "web-search v10 (Recherche web — auto)", ok: false, detail: String(err?.message || err) });
     }
     for (const [slug, label] of [
       ["exa", "Exa (Exa_api_key — direct)"],
@@ -292,17 +305,31 @@ export default function App() {
     }
     try {
       const r = await callEdgeFunction(
+        "web-search",
+        { action: "scrape", url: "https://en.wikipedia.org/wiki/World_music", provider: "jina", no_cache: true },
+        session.access_token,
+      );
+      out.push(
+        r.ok
+          ? { name: "Lecteur de page (r.jina.ai — gratuit)", ok: true, detail: `HTTP ${r.status} · ${r.data.provider_used} (${r.data.chars} car.)` }
+          : { name: "Lecteur de page (r.jina.ai — gratuit)", ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
+      );
+    } catch (err) {
+      out.push({ name: "Lecteur de page (r.jina.ai — gratuit)", ok: false, detail: String(err?.message || err) });
+    }
+    try {
+      const r = await callEdgeFunction(
         "generate-image",
         { prompt: "minimalist amber circle on dark background", steps: 1 },
         session.access_token,
       );
       out.push(
         r.ok
-          ? { name: "generate-image v7 (Cloudflare FLUX.1)", ok: true, detail: `HTTP ${r.status} · ${r.data.mime_type} généré` }
-          : { name: "generate-image v7 (Cloudflare FLUX.1)", ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
+          ? { name: "generate-image v8 (Cloudflare FLUX.1)", ok: true, detail: `HTTP ${r.status} · ${r.data.mime_type} généré` }
+          : { name: "generate-image v8 (Cloudflare FLUX.1)", ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
       );
     } catch (err) {
-      out.push({ name: "generate-image v7 (Cloudflare FLUX.1)", ok: false, detail: String(err?.message || err) });
+      out.push({ name: "generate-image v8 (Cloudflare FLUX.1)", ok: false, detail: String(err?.message || err) });
     }
     setDiagResults(out);
     setDiagBusy(false);
@@ -318,9 +345,18 @@ export default function App() {
     setSearchError(null);
     setSearchResult(null);
     try {
+      const payload = {
+        action: "search",
+        mode: searchMode,
+        query: searchQuery.trim(),
+        max_results: Number(searchMax),
+        no_cache: searchNoCache,
+      };
+      if (searchDays) payload.days = Number(searchDays);
+      if (searchDomains.trim()) payload.include_domains = searchDomains.trim();
       const { ok, status, data } = await callEdgeFunction(
         "web-search",
-        { query: searchQuery.trim(), max_results: Number(searchMax) },
+        payload,
         session.access_token,
       );
       if (!ok) {
@@ -340,6 +376,59 @@ export default function App() {
     } finally {
       setSearchBusy(false);
     }
+  }
+
+  async function handleScrapeUrl(targetUrl) {
+    const cleanUrl = (targetUrl || "").trim();
+    if (!cleanUrl) return;
+    if (!session) {
+      setScrapeError("Connectez-vous avec votre compte Supabase pour lire une page.");
+      return;
+    }
+    setScrapeInputUrl(cleanUrl);
+    setScrapeBusy(true);
+    setScrapeError(null);
+    setScrapeResult(null);
+    try {
+      const { ok, status, data } = await callEdgeFunction(
+        "web-search",
+        { action: "scrape", url: cleanUrl, no_cache: searchNoCache },
+        session.access_token,
+      );
+      if (!ok) {
+        const attemptsInfo = Array.isArray(data.attempts)
+          ? ` [${data.attempts.map((a) => `${a.provider}:${a.status}`).join(", ")}]`
+          : "";
+        setScrapeError(`HTTP ${status} — ${data.detail || data.error || "Lecture impossible"}${attemptsInfo}`);
+        return;
+      }
+      setScrapeResult(data);
+    } catch (err) {
+      setScrapeError(err?.message || "Erreur réseau.");
+    } finally {
+      setScrapeBusy(false);
+    }
+  }
+
+  function sendScrapeToAgent(targetRole = "recherche") {
+    if (!scrapeResult?.markdown) return;
+    const excerpt = scrapeResult.markdown.slice(0, 14000);
+    setSelectedRoleId(targetRole);
+    setAgentPrompt(
+      `Vérification PAGE PRIMAIRE (source_primaire_consultee = true) — date du jour : ${new Date().toISOString().slice(0, 10)}.\n` +
+        `URL officielle lue via ${scrapeResult.provider_used}${scrapeResult.cached ? " (cache 24h)" : ""} : ${scrapeResult.url}\n` +
+        `Titre : ${scrapeResult.title || "INCONNU"}\n\n` +
+        `Extrais UNIQUEMENT ce qui est explicitement écrit dans la page ci-dessous (sinon « INCONNU ») :\n` +
+        `- Nom officiel, organisateur, pays / zone (exclure Tunisie R-057)\n` +
+        `- État exact (OUVERT / FERMÉ / PERMANENT) + date limite exacte (+fuseau)\n` +
+        `- Frais de candidature exacts (R-060 : même minime ou avec waiver => D_EXCLUE)\n` +
+        `- Cachet / bourse / résidence / voyage / hébergement / per diem (R-022)\n` +
+        `- Critères d’éligibilité (nationalité, résidence, âge, collectif, langue, pièces)\n` +
+        `- Projets DEBO compatibles (0001..0011) et panier final (A_QUALIFIEE / B_A_VERIFIER / C_BOOKING_DIRECT / D_EXCLUE + motif)\n` +
+        `- SQL UPDATE/UPSERT prêt pour public.debo_opportunities (source_primaire_consultee = true, soumise = false)\n\n` +
+        `--- CONTENU DE LA PAGE ---\n\n${excerpt}`,
+    );
+    setTab("agents");
   }
 
   async function handleEnhancePrompt() {
@@ -757,32 +846,135 @@ export default function App() {
       {tab === "search" && (
         <div className="stack">
           <section className="card">
-            <h2 className="card-title"><Search size={18} /> Recherche web gratuite (`web-search`)</h2>
+            <h2 className="card-title"><Search size={18} /> Recherche web gratuite v10 (`web-search`)</h2>
             <p className="card-desc">
-              Chaîne automatique sans carte : <strong>Exa → Tavily → Firecrawl → Tavily keyless</strong> (fonctionne même sans clé ajoutée).
+              Mode <strong>Deep (Fusion 3 moteurs)</strong> : interroge <strong>Exa + Tavily + Firecrawl v2 en parallèle</strong> avec déduplication URL & classement consensus. Cache Supabase <strong>24h</strong> pour économiser les quotas.
             </p>
-            <form className="row-actions" onSubmit={handleSearch} style={{ alignItems: "flex-end" }}>
+            <form className="stack" onSubmit={handleSearch} style={{ gap: 12 }}>
+              <div className="row-actions" style={{ alignItems: "flex-end" }}>
+                <div className="field" style={{ flex: 1, minWidth: 260 }}>
+                  <label>Requête de recherche (FR / EN / ES / DE / PT / IT / AR)</label>
+                  <input
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Ex. open call showcase music festival Europe 2027"
+                    required
+                  />
+                </div>
+                <div className="field" style={{ width: 175 }}>
+                  <label>Mode</label>
+                  <select value={searchMode} onChange={(e) => setSearchMode(e.target.value)}>
+                    <option value="deep">Deep · Fusion 3 moteurs</option>
+                    <option value="auto">Auto · Économique</option>
+                  </select>
+                </div>
+                <div className="field" style={{ width: 100 }}>
+                  <label>Résultats</label>
+                  <select value={searchMax} onChange={(e) => setSearchMax(e.target.value)}>
+                    {[5, 8, 12, 15, 20, 25].map((n) => (
+                      <option key={n} value={n}>{n}</option>
+                    ))}
+                  </select>
+                </div>
+                <button className="btn btn-primary" type="submit" disabled={searchBusy || !searchQuery.trim()}>
+                  {searchMode === "deep" ? <Layers size={15} /> : <Search size={15} />}
+                  {searchBusy ? "Recherche…" : searchMode === "deep" ? "Fusionner" : "Rechercher"}
+                </button>
+              </div>
+              <div className="row-actions" style={{ alignItems: "flex-end" }}>
+                <div className="field" style={{ width: 160 }}>
+                  <label>Fraîcheur</label>
+                  <select value={searchDays} onChange={(e) => setSearchDays(e.target.value)}>
+                    <option value="">Toutes dates</option>
+                    <option value="7">7 derniers jours</option>
+                    <option value="30">30 derniers jours</option>
+                    <option value="90">90 derniers jours</option>
+                    <option value="365">12 derniers mois</option>
+                  </select>
+                </div>
+                <div className="field" style={{ flex: 1, minWidth: 220 }}>
+                  <label>Filtrer par domaines (optionnel, séparés par virgules)</label>
+                  <input
+                    value={searchDomains}
+                    onChange={(e) => setSearchDomains(e.target.value)}
+                    placeholder="Ex. artcena.fr, mophradat.org, musicinafrica.net, callopen.art"
+                  />
+                </div>
+                <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--text-muted)", paddingBottom: 10, cursor: "pointer" }}>
+                  <input
+                    type="checkbox"
+                    checked={searchNoCache}
+                    onChange={(e) => setSearchNoCache(e.target.checked)}
+                  />
+                  Ignorer le cache 24h
+                </label>
+              </div>
+            </form>
+          </section>
+
+          <section className="card">
+            <h2 className="card-title"><FileText size={18} /> Lecteur de page / PDF officiel (gratuit)</h2>
+            <p className="card-desc">
+              Lit la page complète ou le PDF en Markdown via <strong>r.jina.ai</strong> (gratuit sans clé) avec secours <strong>Firecrawl /v2/scrape</strong> — idéal pour vérifier échéances, frais (`R-060`) et défraiements (`R-022`).
+            </p>
+            <form
+              className="row-actions"
+              style={{ alignItems: "flex-end" }}
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleScrapeUrl(scrapeInputUrl);
+              }}
+            >
               <div className="field" style={{ flex: 1, minWidth: 260 }}>
-                <label>Requête de recherche</label>
+                <label>URL officielle (page web ou PDF)</label>
                 <input
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Ex. open call showcase music festival Europe 2027"
+                  type="url"
+                  value={scrapeInputUrl}
+                  onChange={(e) => setScrapeInputUrl(e.target.value)}
+                  placeholder="https://www.artcena.fr/fil-vie-pro/..."
                   required
                 />
               </div>
-              <div className="field" style={{ width: 110 }}>
-                <label>Résultats</label>
-                <select value={searchMax} onChange={(e) => setSearchMax(e.target.value)}>
-                  {[3, 5, 6, 8, 10, 12, 15].map((n) => (
-                    <option key={n} value={n}>{n}</option>
-                  ))}
-                </select>
-              </div>
-              <button className="btn btn-primary" type="submit" disabled={searchBusy || !searchQuery.trim()}>
-                <Search size={15} /> {searchBusy ? "Recherche…" : "Rechercher"}
+              <button className="btn btn-secondary" type="submit" disabled={scrapeBusy || !scrapeInputUrl.trim()}>
+                <FileText size={15} /> {scrapeBusy ? "Lecture…" : "Lire la page"}
               </button>
             </form>
+
+            {scrapeError && (
+              <div className="notice notice-err" style={{ marginTop: 12 }}>
+                <AlertTriangle size={16} /> <span>{scrapeError}</span>
+              </div>
+            )}
+
+            {scrapeResult && (
+              <div style={{ marginTop: 14 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
+                  <div className="meta-strip" style={{ margin: 0 }}>
+                    <span className="pill pill-green">{scrapeResult.provider_used}</span>
+                    {scrapeResult.cached && <span className="pill pill-amber">Cache 24h</span>}
+                    <span className="pill mono">{scrapeResult.chars?.toLocaleString?.("fr-FR") ?? scrapeResult.chars} car.{scrapeResult.truncated ? " (tronqué)" : ""}</span>
+                  </div>
+                  <div className="row-actions">
+                    <button className="btn btn-primary btn-sm" type="button" onClick={() => sendScrapeToAgent("recherche")}>
+                      Analyser page primaire (`recherche`)
+                    </button>
+                    <button
+                      className="btn btn-ghost btn-sm"
+                      type="button"
+                      onClick={() => navigator.clipboard?.writeText(scrapeResult.markdown || "")}
+                    >
+                      <Copy size={13} /> Copier
+                    </button>
+                    <button className="btn btn-ghost btn-sm" type="button" onClick={() => setScrapeResult(null)}>
+                      <X size={13} /> Fermer
+                    </button>
+                  </div>
+                </div>
+                <div className="output-box" style={{ maxHeight: 340, fontSize: 12 }}>
+                  {scrapeResult.markdown}
+                </div>
+              </div>
+            )}
           </section>
 
           {searchError && (
@@ -801,8 +993,14 @@ export default function App() {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 14 }}>
                 <div className="meta-strip" style={{ margin: 0 }}>
                   <span className="pill pill-green">free_only: true</span>
-                  <span className="pill pill-blue">source : {searchResult.provider_used}</span>
-                  <span className="pill">{searchResult.results?.length ?? 0} résultat(s)</span>
+                  <span className="pill pill-blue">{searchResult.provider_used}</span>
+                  {searchResult.cached && <span className="pill pill-amber">Cache 24h</span>}
+                  <span className="pill">
+                    {searchResult.results?.length ?? 0} résultat(s)
+                    {typeof searchResult.raw_count === "number" && searchResult.raw_count > (searchResult.results?.length ?? 0)
+                      ? ` (${searchResult.raw_count} bruts fusionnés)`
+                      : ""}
+                  </span>
                 </div>
                 <div className="row-actions">
                   <button className="btn btn-secondary btn-sm" type="button" onClick={() => sendSearchToAgent("recherche")}>
@@ -817,12 +1015,35 @@ export default function App() {
               <div className="result-list">
                 {(searchResult.results || []).map((item, i) => (
                   <article className="result-item" key={`${item.url}-${i}`}>
-                    <h4>
-                      <a href={item.url} target="_blank" rel="noreferrer">
-                        {item.title || item.url} <ExternalLink size={12} style={{ verticalAlign: "middle" }} />
-                      </a>
-                    </h4>
-                    <div className="result-url">{item.url}</div>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10, flexWrap: "wrap" }}>
+                      <h4 style={{ flex: 1, minWidth: 200 }}>
+                        <a href={item.url} target="_blank" rel="noreferrer">
+                          {item.title || item.url} <ExternalLink size={12} style={{ verticalAlign: "middle" }} />
+                        </a>
+                      </h4>
+                      <button
+                        className="btn btn-ghost btn-sm"
+                        type="button"
+                        disabled={scrapeBusy}
+                        onClick={() => handleScrapeUrl(item.url)}
+                        title="Lire la page complète en Markdown gratuit (r.jina.ai → Firecrawl)"
+                      >
+                        <FileText size={13} /> Lire la page
+                      </button>
+                    </div>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", margin: "2px 0 6px" }}>
+                      <span className="result-url" style={{ margin: 0 }}>{item.url}</span>
+                      {Array.isArray(item.sources) && item.sources.map((src) => (
+                        <span className={`pill ${item.sources.length > 1 ? "pill-green" : ""}`} key={src} style={{ fontSize: 10, padding: "2px 6px" }}>
+                          {src}
+                        </span>
+                      ))}
+                      {item.published_date && (
+                        <span className="pill mono" style={{ fontSize: 10, padding: "2px 6px" }}>
+                          {String(item.published_date).slice(0, 10)}
+                        </span>
+                      )}
+                    </div>
                     <p className="result-snippet">{item.snippet}</p>
                   </article>
                 ))}
@@ -941,14 +1162,14 @@ export default function App() {
               <div className="stat-sub">OpenRouter → NVIDIA NIM → Groq×2 → Gemini×3 → Cloudflare → Mistral</div>
             </div>
             <div className="stat-card">
-              <div className="stat-label">Images (`generate-image` v7)</div>
+              <div className="stat-label">Images (`generate-image` v8)</div>
               <div className="stat-value">10 000 Neurons / j</div>
               <div className="stat-sub">Cloudflare FLUX.1 [schnell] (~170 images 1024²)</div>
             </div>
             <div className="stat-card">
-              <div className="stat-label">Recherche (`web-search` v9)</div>
-              <div className="stat-value">~4 000 / mois</div>
-              <div className="stat-sub">Exa (~2 500) → Tavily (1 000) → Firecrawl v2 (~500) → Wikipedia</div>
+              <div className="stat-label">Recherche (`web-search` v10)</div>
+              <div className="stat-value">Fusion + Scrape</div>
+              <div className="stat-sub">Exa + Tavily + Firecrawl v2 + r.jina.ai + cache 24h</div>
             </div>
             <div className="stat-card">
               <div className="stat-label">Sécurité & budget</div>
