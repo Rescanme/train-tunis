@@ -159,26 +159,36 @@ export const ROLE_PROMPTS = {
   coordinateur: "Décompose en étapes claires la préparation des candidatures avant le 31 décembre 2026.",
   manager_projet: "Liste les risques principaux avant de candidater à un festival international payé.",
   redaction: "Rédige une présentation courte (120 mots) pour un projet hip-hop tunisien destiné à un showcase européen.",
-  recherche: `Mission MAX-RECALL en 2 phases (horizon 2027–2028, hors Tunisie R-057) pour les 11 projets DEBO Booking : musique (ERKEZ HIP-HOP, GULTRAH, Amine Dhouibi/CROSSINGS, C9.H13.NO3, CONTRAST, DENYA, DENDRI), danse contemporaine (ITINERIS), art urbain (StreetMan, TRANGIS) et art sonore (PHOSPHENES).
+  recherche: `Mission MAX-RECALL v4 en 3 phases (horizon 2027–2028, hors Tunisie R-057) pour les 11 projets DEBO Booking : musique (ERKEZ HIP-HOP, GULTRAH, Amine Dhouibi/CROSSINGS, C9.H13.NO3, CONTRAST, DENYA, DENDRI), danse contemporaine (ITINERIS), art urbain (StreetMan, TRANGIS) et art sonore (PHOSPHENES).
+
+ZONES PRIORITAIRES (exclure Tunisie R-057) :
+1. FRANCE & BELGIQUE (priorité maximale : maximum de festivals, showcases, résidences, street art, art sonore, danse)
+2. EUROPE (hors FR/BE)
+3. MONDE ARABE (Maroc, Algérie, Égypte, Jordanie, Liban, Golfe — mots-clés arabes inclus : مهرجان، دعوة مفتوحة، إقامة فنية، تمويل ثقافي)
+4. AMÉRIQUE DU SUD (BR, CO, AR, CL, PE, UY)
+5. AFRIQUE (SN, CI, ML, TZ, ZA, NG, GH, UG, SZ, CV, MZ, MW)
 
 PHASE 1 — RATISSER TRÈS LARGE (ne jamais brider les requêtes) :
 - Ne mets PAS « no fee », « free » ou « travel covered » dans les requêtes web (ça masque 80 % des vraies opportunités).
-- Explore en 6 langues (FR/EN/ES/DE/PT/IT) : open call, call for artists, convocatoria, Ausschreibung, edital, bando, showcase, artist-in-residence, mobility/touring grant, biennale, programmation directe.
-- Scanne prioritairement les hubs & réseaux : on-the-move.org, circostrada.org, resartis.org, transartists.org, musicinafrica.net, afac.org.lb, mawred.org, e-flux.com, artrabbit.com, Institut français, IMA, Goethe-Institut, Pro Helvetia, Creative Europe, Anna Lindh, Delfina, Cité des arts, Villa Albertine, marchés showcases (WOMEX, MaMA, ESNS, Babel, Visa for Music, Jazzahead, Fira Manresa, Circulart, FIM) + posts publics IG/LinkedIn/FB.
-- Couvre 4 zones (Europe, Amériques, Afrique hors Tunisie, Asie/Océanie) et les 11 projets (vise 25–40 pistes réelles sans rien inventer).
+- Explore en 7 langues (FR/EN/ES/DE/PT/IT/AR) : open call, call for artists, convocatoria, Ausschreibung, edital, bando, دعوة مفتوحة, showcase, artist-in-residence, mobility/touring grant, biennale, programmation directe.
+- Scanne prioritairement les hubs & réseaux : on-the-move.org, circostrada.org, resartis.org, transartists.org, musicinafrica.net, afac.org.lb, mawred.org, mophradat.org, callopen.art, streetartcities.com, e-flux.com, artrabbit.com, Institut français, IMA, Goethe-Institut, Pro Helvetia, Creative Europe, Anna Lindh, Delfina, Cité des arts, Villa Albertine, marchés showcases (WOMEX, MaMA, ESNS, Babel, Visa for Music, Jazzahead, Fira Manresa, BIME, Circulart, BOmm, SIM São Paulo) + posts publics IG/LinkedIn/FB.
 
 PHASE 2 — CLASSER EN 4 PANIERS TRANSPARENTS (sans jamais masquer une piste prometteuse) :
 - Panier A · QUALIFIÉES : 0 € frais (R-060) + cachet/voyage confirmés (R-022) + ouvert/permanent.
 - Panier B · À VÉRIFIER : fort potentiel mais frais/cachet/vols/dates non affichés sur la page d’accueil.
 - Panier C · BOOKING DIRECT : festivals/lieux majeurs sans appel ouvert (contact pro ≠ appel ouvert).
-- Panier D · EXCLUES (motif exact) : R-057 Tunisie | R-060 frais candidature (même avec waiver) | R-022 non rémunéré / pay-to-play | R-018 doublon.
+- Panier D · EXCLUES (motif exact) : R-057 Tunisie | R-060 frais candidature (même avec waiver) | R-022 non rémunéré / pay-to-play | R-018 doublon | ELIGIBILITE.
 - Petit cachet forfaitaire (~100–150 $) : DEBO-0004 (Amine Dhouibi) SOLO uniquement.
+
+PHASE 3 — PERSISTER EN BASE SUPABASE (public.debo_opportunities) :
+- Vérifier d’abord les doublons (R-018) via dedupe_key = slug(nom)|slug(pays)|edition.
+- Enregistrer festival_month + typical_call_window pour réutilisation sur les projets futurs et les éditions suivantes (2028+).
 
 Exigences : ouvrir la page primaire officielle quand accessible (sinon source_primaire_consultee=false), ne jamais supposer qu’une édition 2025/2026 est reconduite, écrire « INCONNU » plutôt qu’inventer, soumise=false.
 
-Sortie : Tableaux Paniers A/B/C/D (Nom | Org | Pays | Édition | Type | État | Échéance+TZ | Frais R-060 | Cachet/Vols R-022 | Projets | URL + date lecture) + JSON compact validation_recherche.py + Lacunes.
+Sortie : Tableaux Paniers A/B/C/D (Nom | Org | Zone | Pays | Édition | Type | État | Échéance+TZ | Frais R-060 | Cachet/Vols R-022 | Projets | URL + date lecture) + JSON compact validation_recherche.py + SQL UPSERT public.debo_opportunities + Lacunes.
 
-Cible de cette passe : [tous pôles / zone ou discipline précise].`,
+Cible de cette passe : [France / Belgique / Monde arabe / Amérique du Sud / Afrique / Europe — tous pôles ou discipline précise].`,
   emails: "Rédige un brouillon d’e-mail professionnel de relance (poli, concis, en français) pour un festival.",
   humanizer: "Rends ce message plus chaleureux et naturel : Bonjour, nous souhaitons candidater à votre festival.",
   communication: "Construis un plan éditorial d’une semaine (Meta + LinkedIn) autour des 5 piliers DEBO Booking pour préparer la saison festivals 2027.",

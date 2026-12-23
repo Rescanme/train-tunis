@@ -1,20 +1,18 @@
-# Prompt maître optimisé — Recherche d’opportunités DEBO (v3 · MAX RECALL · 23 décembre 2026)
+# Prompt maître optimisé — Recherche d’opportunités DEBO (v4 · 4 ZONES + MAX FR/BE + BASE SUPABASE · 23 décembre 2026)
 
-> **Objectif v3 :** trouver le **MAXIMUM de vraies opportunités** sur l’ensemble des **11 projets DEBO Booking** (`DEBO-0001..0011`), **sans jamais perdre de pistes** à cause de filtres trop stricts lancés trop tôt, puis trier proprement en **4 paniers transparents** (`A Qualifiées` · `B À vérifier` · `C Booking direct` · `D Exclues`).
-> **Note système :** la version compacte (`2 554` car. ≤ `MAX_SKILLS_CHARS = 2600`) est **injectée automatiquement** dans chaque appel au rôle `recherche` via Supabase `debo_agent_skills` → `deep-research` (`max_tokens = 4096`, `openrouter-proxy` v18).
+> **Objectif v4 :** élargir au maximum la recherche sur **France & Belgique (priorité maximale festivals/showcases/résidences)**, **Europe**, **Monde arabe (hors Tunisie `R-057`, requêtes arabes incluses)**, **Amérique du Sud** et **Afrique (hors Tunisie `R-057`)**, sur les **11 projets DEBO Booking** (`DEBO-0001..0011`), puis **persister chaque piste vérifiée dans Supabase `public.debo_opportunities`** pour les projets futurs et les éditions des années suivantes (`2028+`).
+> **Note système :** la version compacte (`2 521` car. ≤ `MAX_SKILLS_CHARS = 2600`) est **injectée automatiquement** dans chaque appel au rôle `recherche` via Supabase `debo_agent_skills` → `deep-research` (`source_version = 'v4-4zones-frbe-db'`, `max_tokens = 4096`, `openrouter-proxy` v18).
 
 ---
 
-## 1. Pourquoi v3 trouve beaucoup PLUS de résultats que v2
+## 1. Nouveautés v4 (en plus du moteur MAX-RECALL v3)
 
-| Ce qui bridait le volume en v2 | Optimisation MAX-RECALL en v3 |
+| Évolution v3 → v4 | Impact opérationnel |
 |---|---|
-| Requêtes contenant `"no application fee"`, `"artist fee"`, `"travel covered"` | **SUPPRIMÉS des requêtes de recherche** *(80 % des vrais appels écrivent honorarium, stipend, hospitality, per diem, ou mettent l’info dans la FAQ/PDF)* |
-| 1 seule passe de filtrage éliminatoire | **Moteur 2 phases** : Phase 1 = filet ultra-large multi-langues · Phase 2 = classement transparent en **4 paniers (`A/B/C/D`)** |
-| Seulement FR/EN/ES | **6 langues + hubs mondiaux** : FR, EN, ES, DE, PT, IT + **40+ hubs/réseaux/marchés showcases** |
-| Les festivals majeurs sans appel public étaient ignorés | **Panier C · BOOKING DIRECT** : capturés séparément (*contact pro ≠ appel ouvert*) |
-| Les appels dont le cachet/frais n’est pas sur la page d’accueil étaient rejetés | **Panier B · À VÉRIFIER** : conservés pour inspection FAQ/PDF avant élimination |
-| `max_tokens = 3072` coupait les longues listes | Monté à **`4096`** (plafond d’`openrouter-proxy` v18) |
+| **5 zones structurées (excl. Tunisie `R-057`)** | **France & Belgique** (priorité max) · **Europe** · **Monde arabe** · **Amérique du Sud** · **Afrique** |
+| **7e langue : arabe (`AR`)** | Requêtes natives `دعوة مفتوحة`, `مهرجان`, `إقامة فنية`, `تمويل ثقافي` (capte Fanak, Dimajazz, Al Quoz, Doha, etc.) |
+| **Base persistante `public.debo_opportunities`** | **130 opportunités déjà stockées** (42 FR · 33 BE · 25 Monde arabe · 15 Afrique · 12 Amérique du Sud · 3 Europe) avec `dedupe_key UNIQUE`, `festival_month` et `typical_call_window` pour réutilisation annuelle (`R-018`) |
+| **Phase 3 obligatoire** | Vérifier `R-018` dans la base avant ajout + produire un `SQL UPSERT` pour garder les données pour les futurs projets |
 
 ---
 
@@ -44,6 +42,7 @@ RÈGLE D’OR : N’ÉCRIS JAMAIS « no fee », « free to apply », « artist f
    - DE : Ausschreibung, Open Call, Bewerbung, Residenz, Förderung, Gastspiel
    - PT : edital, convocatória, residência artística, feira de música, apoio mobilidade
    - IT : bando, chiamata aperta, residenza artistica, vetrina musicale
+   - AR : دعوة مفتوحة (open call), مهرجان (festival), إقامة فنية (residency), تمويل ثقافي (funding), منحة سفر/تنقل (mobility grant)
 
 2. Scanne systématiquement ces HUBS & RÉSEAUX prioritaires :
    - Agrégateurs mobilité/appels : on-the-move.org, circostrada.org, resartis.org, transartists.org, touring-artists.info, artistcommunities.org, wooloo.org, callforcurators.com, e-flux.com/announcements, artrabbit.com, nyfa.org
@@ -147,10 +146,11 @@ FORMAT DE SORTIE OBLIGATOIRE
 
 ---
 
-## 4. Synchronisation système (23 décembre 2026)
+## 4. Synchronisation système (23 décembre 2026 — v4)
 
-- **Supabase `debo_agent_skills` → `deep-research`** : `2 554` car. (≤ `MAX_SKILLS_CHARS = 2600` d’`openrouter-proxy` v18).
-- **Supabase `debo_ai_role_models` → `recherche`** : `max_tokens` relevé à **`4096`** (évite les listes coupées).
-- **Dashboard `debo-dashboard/src/lib/supabase.js`** : `ROLE_PROMPTS.recherche` v3 MAX-RECALL + `max_tokens: 4096`.
-- **Dashboard `debo-dashboard/src/App.jsx`** : `sendSearchToAgent()` v3 (4 paniers `A/B/C/D` + requêtes complémentaires).
-- **Dropbox `/DEBO JumpOff System/04 Equipe/PROMPT_RECHERCHE_OPPORTUNITES_V2.md`** : mis à jour en v3 MAX-RECALL.
+- **Supabase `public.debo_opportunities`** : **`130` opportunités persistées** (`42` FR · `33` BE · `25` Monde arabe · `15` Afrique · `12` Amérique du Sud · `3` Europe ; `10` `A_QUALIFIEE` · `23` `B_A_VERIFIER` · `86` `C_BOOKING_DIRECT` · `11` `D_EXCLUE`) avec `dedupe_key UNIQUE`, `festival_month`, `typical_call_window`, index GIN `disciplines[]`/`compatible_projects[]` et RLS `{authenticated}`.
+- **Supabase `debo_agent_skills` → `deep-research`** : **`v4-4zones-frbe-db` (`2 521` car. ≤ `MAX_SKILLS_CHARS = 2600` d’`openrouter-proxy` v18)**.
+- **Supabase `debo_ai_role_models` → `recherche`** : `max_tokens = 4096`.
+- **Dashboard `debo-dashboard/src/lib/supabase.js`** : `ROLE_PROMPTS.recherche` v4 (FR/BE + 4 zones + AR + persistance DB).
+- **Dashboard `debo-dashboard/src/App.jsx`** : `sendSearchToAgent()` v4 (4 paniers `A/B/C/D` + requêtes FR/EN/ES/DE/PT/IT/AR + SQL UPSERT).
+- **Dropbox `/DEBO JumpOff System/04 Equipe/PROMPT_RECHERCHE_OPPORTUNITES_V2.md`** : à synchroniser avec v4.
