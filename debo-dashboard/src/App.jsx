@@ -208,11 +208,39 @@ export default function App() {
       );
       out.push(
         r.ok
-          ? { name: "openrouter-proxy v18 (Texte IA)", ok: true, detail: `HTTP ${r.status} · fournisseur: ${r.data.provider_used} (${r.data.model_used})` }
-          : { name: "openrouter-proxy v18 (Texte IA)", ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
+          ? { name: "openrouter-proxy v19 (Texte IA)", ok: true, detail: `HTTP ${r.status} · fournisseur: ${r.data.provider_used} (${r.data.model_used})` }
+          : { name: "openrouter-proxy v19 (Texte IA)", ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
       );
     } catch (err) {
-      out.push({ name: "openrouter-proxy v18 (Texte IA)", ok: false, detail: String(err?.message || err) });
+      out.push({ name: "openrouter-proxy v19 (Texte IA)", ok: false, detail: String(err?.message || err) });
+    }
+    try {
+      const r = await callEdgeFunction(
+        "openrouter-proxy",
+        { provider: "nvidia", use_skills: false, messages: [{ role: "user", content: "Reply with OK only." }], max_tokens: 32 },
+        session.access_token,
+      );
+      out.push(
+        r.ok
+          ? { name: "NVIDIA NIM (Nvidia_Api_Key — direct)", ok: true, detail: `HTTP ${r.status} · ${r.data.provider_used} (${r.data.model_used})` }
+          : { name: "NVIDIA NIM (Nvidia_Api_Key — direct)", ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
+      );
+    } catch (err) {
+      out.push({ name: "NVIDIA NIM (Nvidia_Api_Key — direct)", ok: false, detail: String(err?.message || err) });
+    }
+    try {
+      const r = await callEdgeFunction(
+        "openrouter-proxy",
+        { provider: "cloudflare", use_skills: false, messages: [{ role: "user", content: "Reply with OK only." }], max_tokens: 32 },
+        session.access_token,
+      );
+      out.push(
+        r.ok
+          ? { name: "Cloudflare Workers AI (texte — direct)", ok: true, detail: `HTTP ${r.status} · ${r.data.provider_used} (${r.data.model_used})` }
+          : { name: "Cloudflare Workers AI (texte — direct)", ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
+      );
+    } catch (err) {
+      out.push({ name: "Cloudflare Workers AI (texte — direct)", ok: false, detail: String(err?.message || err) });
     }
     try {
       const r = await callEdgeFunction(
@@ -686,7 +714,7 @@ export default function App() {
                 agentText
               ) : (
                 <span className="output-empty">
-                  La réponse de l’agent apparaîtra ici avec le nom exact du fournisseur gratuit qui a répondu (<span className="mono">openrouter</span>, <span className="mono">groq</span> ou <span className="mono">mistral</span>).
+                  La réponse de l’agent apparaîtra ici avec le nom exact du fournisseur gratuit qui a répondu (<span className="mono">openrouter</span>, <span className="mono">nvidia</span>, <span className="mono">groq</span>, <span className="mono">gemini</span>, <span className="mono">cloudflare</span> ou <span className="mono">mistral</span>).
                 </span>
               )}
             </div>
@@ -888,9 +916,9 @@ export default function App() {
         <div className="stack">
           <div className="stats-grid">
             <div className="stat-card">
-              <div className="stat-label">Texte / Agents (`openrouter-proxy` v18)</div>
-              <div className="stat-value">~1 050+ / jour</div>
-              <div className="stat-sub">OpenRouter (:free) → Groq (1 000/j) → Mistral</div>
+              <div className="stat-label">Texte / Agents (`openrouter-proxy` v19)</div>
+              <div className="stat-value">6 fournisseurs</div>
+              <div className="stat-sub">OpenRouter → NVIDIA NIM → Groq×2 → Gemini×3 → Cloudflare → Mistral</div>
             </div>
             <div className="stat-card">
               <div className="stat-label">Images (`generate-image` v7)</div>
