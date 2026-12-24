@@ -65,6 +65,7 @@ Canonical machine-readable rules live in Supabase `public.debo_agent_skills` (`p
 
 ## 4. Quick Environment Facts
 - **Supabase:** `debo-social`, `project_ref: mkgchdikgoqsignweogp` (`eu-west-3`). Always pass `project_ref` to `execute_query`.
+- **Live brain edge function:** `supabase/functions/openrouter-proxy/index.ts` (deployed `v25`, auto-injects `public.v_debo_context_brief` + `public.debo_agent_skills`; opt out with `use_live_context: false`).
 - **Official logo asset:** `debo-dashboard/public/debo-logo.png` (`1647×881` RGBA transparent red stencil).
 - **Python PDF tooling:** `/tmp/debo_venv/bin/python` has `pymupdf` (`fitz`) and `openpyxl`. No `weasyprint`, `playwright`, or `PIL`.
 - **Git hygiene:** Stay on the assigned session branch. Never commit secrets, generated temp PDFs, or unrelated untracked assets.

@@ -223,11 +223,11 @@ export default function App() {
       );
       out.push(
         r.ok
-          ? { name: "openrouter-proxy v19 (Texte IA)", ok: true, detail: `HTTP ${r.status} · fournisseur: ${r.data.provider_used} (${r.data.model_used})` }
-          : { name: "openrouter-proxy v19 (Texte IA)", ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
+          ? { name: "openrouter-proxy v25 (Texte IA + live brain)", ok: true, detail: `HTTP ${r.status} · fournisseur: ${r.data.provider_used} (${r.data.model_used}) · brain: ${r.data.context_injected ? `${r.data.projects_loaded} projets, ${r.data.decisions_loaded} décisions` : "off"}` }
+          : { name: "openrouter-proxy v25 (Texte IA + live brain)", ok: false, detail: `HTTP ${r.status} · ${r.data.detail || r.data.error || r.data.raw || "Erreur"}` },
       );
     } catch (err) {
-      out.push({ name: "openrouter-proxy v19 (Texte IA)", ok: false, detail: String(err?.message || err) });
+      out.push({ name: "openrouter-proxy v25 (Texte IA + live brain)", ok: false, detail: String(err?.message || err) });
     }
     try {
       const r = await callEdgeFunction(
@@ -749,7 +749,7 @@ export default function App() {
           <section className="card">
             <h2 className="card-title"><Bot size={18} /> Envoyer une tâche à un agent</h2>
             <p className="card-desc">
-              Passe par <span className="mono">openrouter-proxy</span> v19 — bascule automatiquement en cas de quota ou d’erreur : <strong>OpenRouter → NVIDIA NIM (×2) → Groq (×2) → Gemini (×3) → Cloudflare → Mistral</strong> (et <em>Gemini → NVIDIA</em> en premier pour <code>recherche</code>).
+              Passe par <span className="mono">openrouter-proxy</span> v25 (+ live brain <code>v_debo_context_brief</code>) — bascule automatiquement en cas de quota ou d’erreur : <strong>OpenRouter → NVIDIA NIM (×2) → Groq (×2) → Gemini (×3) → Cloudflare → Mistral</strong> (et <em>Gemini → NVIDIA</em> en premier pour <code>recherche</code>).
             </p>
             <form className="stack" onSubmit={handleRunAgent}>
               <div className="field">
@@ -1178,7 +1178,7 @@ export default function App() {
         <div className="stack">
           <div className="stats-grid">
             <div className="stat-card">
-              <div className="stat-label">Texte / Agents (`openrouter-proxy` v23)</div>
+              <div className="stat-label">Texte / Agents (`openrouter-proxy` v25 + brain)</div>
               <div className="stat-value">6 fournisseurs</div>
               <div className="stat-sub">OpenRouter → NVIDIA NIM → Groq×2 → Gemini×3 → Cloudflare → Mistral</div>
             </div>
