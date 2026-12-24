@@ -6,13 +6,15 @@ Canonical machine-readable rules live in Supabase `public.debo_agent_skills` (`p
 ## 1. Mandatory Pre-Flight Read Order
 1. **Before writing or updating ANY email draft:**
    - Query Supabase `public.debo_agent_skills` for `skill_id = 'booking-email-debo'` (and `humanizer` for external outreach).
-   - Read the relevant verified project dossier in `docs/` (e.g. `docs/DEEP_RESEARCH_DEBO_0000_2026-12-23.md`, `docs/DEEP_RESEARCH_11_PROJETS_2026-12-23.md`) to understand context — **do NOT dump internal history/bios into the email**.
+   - Read the relevant verified project dossier in `docs/` (e.g. `docs/DEEP_RESEARCH_DEBO_0000_2026-12-23.md`, `docs/DEEP_RESEARCH_11_PROJETS_2026-12-23.md`, `docs/DEEP_RESEARCH_DEBO_0003_MARWEN_ERROUINE_2026-12-24.md`) to understand context — **do NOT dump internal history/bios into the email**.
    - Check `docs/DEBO_EMAIL_SIGNATURE_CHECKLIST.md` for the exact `R-040` HTML signature block.
 2. **Before editing ANY PDF / EPK:**
    - Never hide old text with `draw_rect` — the old text stays inside the searchable/copyable text layer.
    - Always physically remove old text with PyMuPDF `add_redact_annot` + `apply_redactions`, then re-insert clean text.
 3. **Before assuming or applying ANY restriction on a project:**
    - Restrictions from one open call (e.g. `PRISMA 2027`) apply to **that single call only** — never globally block/restrict any DEBO project without explicit owner confirmation.
+4. **Before narrowing or recommending projects for ANY opportunity (2026-12-24):**
+   - Always **scan ALL 11 DEBO projects** (`DEBO-0001` through `DEBO-0011`, plus `DEBO-0000` when relevant) against the **official primary call regulation** — never rely solely on DB `compatible_projects` tags.
 
 ## 2. Non-Negotiable Email Hard Stops (`R-001`, `R-040`, `R-054`–`R-061`)
 - **`R-001` Draft-only, one at a time:** Review and handle Gmail drafts **strictly one email at a time**. Never call `send_draft` without explicit user `send` approval.
