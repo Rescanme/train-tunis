@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "updated_at": "2026-12-21",
+  "version": "2.1.0",
+  "updated_at": "2026-12-24",
   "contact": {
     "full_name": "Mohamed Seddik KEKLI",
     "first_name": "Mohamed Seddik",
@@ -10,7 +10,8 @@
     "organization": "DEBO Booking",
     "city": "Paris / Tunis",
     "country": "France / Tunisia",
-    "website": "https://debo-dashboard.vercel.app"
+    "website": "https://thedebo.org/",
+    "epk_general": "https://www.dropbox.com/scl/fi/cb151ohl9676cinvmfk5d/DEBO_GENERAL_EPK_FINAL_FR_EN.pdf?rlkey=vopsud7merfq6ex1xi2fpjfqm&dl=0"
   },
   "artists": {
     "ERKEZ": {
@@ -33,9 +34,9 @@
       "set_duration": "70 min",
       "stage_count": "6",
       "touring_count": "8",
-      "lineup": "LIGHT international setup: 6 on stage (3 rappers, mezwed, machines, back-track), 8 touring total — 70 min set.",
+      "lineup": "LIGHT international setup (v1.4): 6 on stage (3 rappers: Vipa, Massi, Tiga Black’na; mezoued (Bagpipes): Montassar Jebali; machines / Nord Stage 2 or 3: Makrem Radhouani; back-track: Dawan), 7–8 touring (incl. Mohamed Seddik Kekli; sound engineer Steph optional +1) — 70 min set. Optional higher-cachet upgrade: +1 darbouka player (7 on stage / up to 9 touring).",
       "fee": "3,500 EUR net HT (excl. travel, visas, lodging & production)",
-      "tech": "Digital console 24 channels min., in-ear monitoring, stereo backing track.",
+      "tech": "Rider v1.4 (EN/FR, 24/12/2026): Digital console 24+ ch (X32/M32 min.), 3 WL SM58 + 1 wired SM58 (mezoued), Nord Stage 2/3, DJ table (Dawan PC) + small high table (Makrem PC), 4 WL IEM + 2 wired IEM (+6 backup wedges), click + Makrem TB in IEM only.",
       "active_since": "2018",
       "years_active": "8 years (active since 2018)",
       "played_last_12_months": "",
@@ -45,10 +46,13 @@
       "has_representation": "Yes",
       "accessibility": "No",
       "signed_to_label": "",
-      "bio_short": "Formed in Tunis in 2018, ERKEZ HIP-HOP fuses Tunisian rap with traditional mezwed bagpipes, darbouka, bendir, and electronic production. They sold out 10,000 seats at Carthage International Festival and performed at L'Olympia in Paris.",
-      "bio_long": "Formed in Tunis in 2018, ERKEZ HIP-HOP collides hard-hitting Tunisian rap with North African mezwed bagpipes, darbouka, bendir, and modern electronic production. Known for explosive, dance-driven live shows rooted in urban North African culture, the collective sold out 10,000 seats at the Carthage International Festival and performed at L'Olympia in Paris. For international festivals, ERKEZ tours a tight LIGHT configuration: 6 artists on stage (8 touring total) for a 70-minute live set.",
-      "bio_100": "Formed in Tunis in 2018, ERKEZ HIP-HOP fuses Tunisian rap with traditional North African mezwed bagpipes, darbouka, bendir, and modern electronic production. Known for explosive live energy rooted in urban North African culture, the collective sold out 10,000 seats at the Carthage International Festival (2023) and performed at L'Olympia in Paris. In 2024 they toured Montréal, Québec, Munich, Berlin, and Paris (La Bellevilloise). For international festivals, ERKEZ tours a compact LIGHT configuration: 6 artists on stage (8 touring total) delivering a 70-minute set.",
-      "epk_url": "https://debo-dashboard.vercel.app/epk/erkez-hiphop-epk.pdf",
+      "bio_short": "Formed in Tunis in 2018, ERKEZ HIP-HOP collides raw Tunisian rap with live mezoued (Bagpipes), darbouka, bendir, and electronic production. Fronted by three rappers — Vipa, Massi, and Tiga Black’na — alongside mezoued (Bagpipes) player Montassar Jebali, they sold out 10,000 seats at Carthage International Festival and performed at L'Olympia in Paris.",
+      "bio_long": "Formed in Tunis in 2018, ERKEZ HIP-HOP collides raw Tunisian rap with live mezoued (Bagpipes), North African percussion (darbouka, bendir), and contemporary electronic production. Fronted on stage by three rappers — Vipa, Massi, and Tiga Black’na — joined by mezoued (Bagpipes) player Montassar Jebali, live machines, and backing tracks, the collective delivers a high-impact, crowd-commanding live set. They sold out 10,000 seats at the Carthage International Festival, performed at L'Olympia in Paris, and toured Montréal, Québec, Munich, Berlin, and Paris. For international festivals, ERKEZ tours a tight LIGHT configuration: 6 artists on stage (7–8 touring total) for a 70-minute live set.",
+      "bio_100": "Formed in Tunis in 2018, ERKEZ HIP-HOP collides raw Tunisian rap with live mezoued (Bagpipes), darbouka, bendir, and contemporary electronic production. Fronted by three rappers — Vipa, Massi, and Tiga Black’na — alongside mezoued (Bagpipes) player Montassar Jebali, live machines, and backing tracks, the collective delivers a high-impact live show. They sold out 10,000 seats at Carthage International Festival (2023), performed at L'Olympia in Paris, and toured Montréal, Québec, Munich, Berlin, and Paris (La Bellevilloise) in 2024. International LIGHT configuration: 6 on stage (7–8 touring total), 70-minute set.",
+      "epk_url": "https://www.dropbox.com/scl/fi/cb151ohl9676cinvmfk5d/DEBO_GENERAL_EPK_FINAL_FR_EN.pdf?rlkey=vopsud7merfq6ex1xi2fpjfqm&dl=0",
+      "epk_general_url": "https://www.dropbox.com/scl/fi/cb151ohl9676cinvmfk5d/DEBO_GENERAL_EPK_FINAL_FR_EN.pdf?rlkey=vopsud7merfq6ex1xi2fpjfqm&dl=0",
+      "rider_url": "https://www.dropbox.com/scl/fi/mumilba6iyvu7m8kthltu/ERKEZ_HIP_HOP_TRAVELING_TEAM_RIDER_EN_2026.pdf?rlkey=cxzyzor0e9r9qsjxyeeo5xyfl&dl=0",
+      "rider_fr_url": "https://www.dropbox.com/scl/fi/wa8j9mm3izq96ffs2st3a/ERKEZ_HIP_HOP_TRAVELING_TEAM_RIDER_FR_2026.pdf?rlkey=fn5nmk2sufjerw1dtps3wwugr&dl=0",
       "video_1": "https://www.youtube.com/watch?v=g0c7WZAEOBw",
       "video_2": "https://www.youtube.com/watch?v=7J90CL-vRt8",
       "music_link_1": "https://open.spotify.com/artist/3mAyiiMsTekg4AH3OdVaVx",
@@ -56,17 +60,17 @@
       "spotify_url": "https://open.spotify.com/artist/3mAyiiMsTekg4AH3OdVaVx",
       "instagram_url": "https://www.instagram.com/erkez.hiphop/",
       "facebook_url": "https://www.facebook.com/erkezhiphop/",
-      "website_url": "https://debo-dashboard.vercel.app/epk/erkez-hiphop-epk.pdf",
+      "website_url": "https://www.dropbox.com/scl/fi/cb151ohl9676cinvmfk5d/DEBO_GENERAL_EPK_FINAL_FR_EN.pdf?rlkey=vopsud7merfq6ex1xi2fpjfqm&dl=0",
       "main_social": "https://www.instagram.com/erkez.hiphop/",
       "additional_social": "https://www.facebook.com/erkezhiphop/",
       "press_url": "https://www.tekiano.com/2024/03/28/erkez-hiphop-sapprete-a-faire-une-tournee-mondiale-de-montreal-a-paris-retenez-les-dates/",
-      "press_coverage": "Tekiano (28 Mar 2024): https://www.tekiano.com/2024/03/28/erkez-hiphop-sapprete-a-faire-une-tournee-mondiale-de-montreal-a-paris-retenez-les-dates/ | Music In Africa: https://musicinafrica.net/node/330099",
-      "recent_shows": "Festival International de Sfax (28 Jul 2025) · World Tour Spring 2024: Montréal (Les Nuits de Carthage, 19 Apr 2024), Québec (Univ. Laval, 20 Apr 2024), Munich (17 May 2024), Berlin (18 May 2024), Paris (La Bellevilloise, 25 May 2024) · Carthage International Festival (2023, 10,000 seats sold out) · L'Olympia Paris.",
-      "distinctive": "Collision of Tunisian rap with live North African mezwed bagpipes, darbouka, bendir, and electronic production.",
+      "press_coverage": "Tekiano (28 Mar 2024): https://www.tekiano.com/2024/03/28/erkez-hiphop-sapprete-a-faire-une-tournee-mondiale-de-montreal-a-paris-retenez-les-dates/ | Kapitalis (23 Aug 2023, Carthage & El Jem): https://kapitalis.com/tunisie/2023/08/23/apres-carthage-erkez-hip-hop-sur-la-scene-del-jem/ | L'Économiste Maghrébin (22 Jul 2023): https://www.leconomistemaghrebin.com/2023/07/22/erkez-hip-hop-une-performance-spectaculaire-et-inedite-au-festival-international-de-carthage/ | Music In Africa: https://musicinafrica.net/node/330099",
+      "recent_shows": "Festival International de Sfax (28 Jul 2025) · World Tour Spring 2024: Montréal (Les Nuits de Carthage, 19 Apr 2024), Québec (Univ. Laval, 20 Apr 2024), Munich (17 May 2024), Berlin (18 May 2024), Paris (La Bellevilloise, 25 May 2024) · El Jem (28 Aug 2023) · Carthage International Festival (12 Aug 2023, 10,000 seats sold out, 12-voice choir) · L'Olympia Paris · JMC 2019 & IFT Tunisia tour.",
+      "distinctive": "Raw Tunisian rap fronted by three rappers (Vipa, Massi, Tiga Black’na) colliding with live mezoued (Bagpipes) (Montassar Jebali), darbouka, bendir, and electronic production.",
       "milestone": "Sold out 10,000 seats at Carthage International Festival (2023), performed at L'Olympia Paris, and completed a 2024 North America / Europe tour.",
       "goals": "International festival bookings, North American and European touring partnerships, and agency/presenter connections.",
       "imbizo_goals": "Festival or venue bookings",
-      "additional_comments": "EPK PDF: https://debo-dashboard.vercel.app/epk/erkez-hiphop-epk.pdf — LIGHT international format (6 on stage / 8 touring total, 70 min set). Note: confirm family-friendly/clean lyric setlist directly if required.",
+      "additional_comments": "General EPK PDF (13 p.): https://www.dropbox.com/scl/fi/cb151ohl9676cinvmfk5d/DEBO_GENERAL_EPK_FINAL_FR_EN.pdf?rlkey=vopsud7merfq6ex1xi2fpjfqm&dl=0 | Rider EN v1.4: https://www.dropbox.com/scl/fi/mumilba6iyvu7m8kthltu/ERKEZ_HIP_HOP_TRAVELING_TEAM_RIDER_EN_2026.pdf?rlkey=cxzyzor0e9r9qsjxyeeo5xyfl&dl=0 | Rider FR v1.4: https://www.dropbox.com/scl/fi/wa8j9mm3izq96ffs2st3a/ERKEZ_HIP_HOP_TRAVELING_TEAM_RIDER_FR_2026.pdf?rlkey=fn5nmk2sufjerw1dtps3wwugr&dl=0 — LIGHT format (6 on stage / 7–8 touring, 70 min set; opt. +1 darbouka -> 7/9). Note: confirm family-friendly/clean lyric setlist directly if required.",
       "music_in_africa_url": "https://musicinafrica.net/node/330099",
       "mp3_folder_url": "https://drive.google.com/drive/folders/1yUBYytL1GTodgvxNVKtfX8XZQrjuLfQb",
       "mp3_files": [
@@ -164,7 +168,7 @@
       "set_duration": "90 min",
       "stage_count": "6",
       "touring_count": "8",
-      "lineup": "LIGHT international setup: 6 on stage (vocals, bass, keys, drums, sax, trombone), 8 touring total — 90 min set.",
+      "lineup": "LIGHT international setup: 6 on stage (vocals, bass, keys, drums, sax, trombone), 7–8 touring total — 90 min set.",
       "fee": "3,000 EUR net HT (excl. travel, visas, lodging & production)",
       "tech": "Full horn & rhythm backline; rider available on request.",
       "active_since": "2006",
@@ -177,8 +181,8 @@
       "accessibility": "No",
       "signed_to_label": "",
       "bio_short": "Founded in Tunis in 2006 around vocalist Halim Yousfi, Gultrah Sound System blends roots reggae, afrobeat, funk, and jazz horns. Following Revival (2024), their 2026 album Dub Revival was produced with UK producer Dub Caravan.",
-      "bio_long": "Founded in Tunis in 2006 around vocalist Halim Yousfi, Gultrah Sound System has built one of North Africa's most enduring live reputations by fusing roots reggae, afrobeat, funk, and jazz brass. Following their 2024 album Revival, they released Dub Revival in 2026 in collaboration with UK producer Dub Caravan. For international festivals, Gultrah tours a 6-piece LIGHT stage lineup (8 touring total) delivering a high-energy 90-minute set.",
-      "bio_100": "Founded in Tunis in 2006 around vocalist Halim Yousfi, Gultrah Sound System blends roots reggae, afrobeat, funk, and jazz brass into one of North Africa's most enduring live shows. Following their 2024 album Revival, they released the collaborative album Dub Revival in April 2026 with UK producer Dub Caravan (preceded by single Jazz fezzanga, Jan 2026). For international festivals, Gultrah tours a tight 6-piece LIGHT configuration (8 touring total) delivering a high-energy 90-minute performance.",
+      "bio_long": "Founded in Tunis in 2006 around vocalist Halim Yousfi, Gultrah Sound System has built one of North Africa's most enduring live reputations by fusing roots reggae, afrobeat, funk, and jazz brass. Following their 2024 album Revival, they released Dub Revival in 2026 in collaboration with UK producer Dub Caravan. For international festivals, Gultrah tours a 6-piece LIGHT stage lineup (7–8 touring total) delivering a high-energy 90-minute set.",
+      "bio_100": "Founded in Tunis in 2006 around vocalist Halim Yousfi, Gultrah Sound System blends roots reggae, afrobeat, funk, and jazz brass into one of North Africa's most enduring live shows. Following their 2024 album Revival, they released the collaborative album Dub Revival in April 2026 with UK producer Dub Caravan (preceded by single Jazz fezzanga, Jan 2026). For international festivals, Gultrah tours a tight 6-piece LIGHT configuration (7–8 touring total) delivering a high-energy 90-minute performance.",
       "epk_url": "https://debo-dashboard.vercel.app/epk/gultrah-press-kit-2026.pdf",
       "video_1": "https://www.youtube.com/watch?v=f4Z8HjyMWaQ",
       "video_2": "https://www.youtube.com/channel/UClnDsmzqa2nyyHfqwOs2Pzw",
@@ -193,13 +197,14 @@
       "main_social": "https://www.instagram.com/gultrah/",
       "additional_social": "https://www.facebook.com/Gultrah-Sound-System-63890809179/",
       "press_url": "https://www.lagrosseradio.com/webzine-reggae/p210473-dub-caravan-x-gultrah-sound-system-dub-revival/",
-      "press_coverage": "La Grosse Radio Reggae (2 Jun 2026) — Review of Dub Caravan x Gultrah Sound System 'Dub Revival': https://www.lagrosseradio.com/webzine-reggae/p210473-dub-caravan-x-gultrah-sound-system-dub-revival/",
-      "latest_release": "Dub Revival (album with UK producer Dub Caravan) — 21 April 2026 (Gultrah Music). Single: Jazz fezzanga (28 Jan 2026). Previous album: Revival (26 Apr 2024).",
+      "press_coverage": "La Grosse Radio Reggae (2 Jun 2026 — Dub Revival): https://www.lagrosseradio.com/webzine-reggae/p210473-dub-caravan-x-gultrah-sound-system-dub-revival/ | La Presse de Tunisie (31 Dec 2024 — Revival): https://lapresse.tn/2024/12/31/arts-et-culture-les-moments-forts-de-2024-la-scene-musicale-tunisienne-les-sonorites-qui-ont-marque-lannee/ | WMC (4 Aug 2022 — Carthage): https://www.webmanagercenter.com/2022/08/04/490701/carthage-cocktail-de-sonorites-au-concert-de-gultrah-sound-system-et-ckay/",
+      "latest_release": "Dub Revival (album with UK producer Dub Caravan / Felix Russell Aburdene) — 21 April 2026 (Gultrah Music, 10 tracks). Singles 2025–2026: Melk ezzine (23 Oct 2025), Jazz fezzanga (28 Jan 2026), Toul 3omri (2026), So Long (2026). Previous albums: Revival (26 Apr 2024, 9 tracks) · Prelude (2022, 14 tracks).",
       "distinctive": "Two decades fusing Tunisian roots reggae, afrobeat, funk, and jazz horns, with a 2026 UK dub collaboration (Dub Caravan).",
       "milestone": "Released Dub Revival (Apr 2026) with UK producer Dub Caravan, covered by La Grosse Radio Reggae (Jun 2026).",
       "goals": "International festival bookings across Europe, UK, and North America to tour Dub Revival (2026).",
       "imbizo_goals": "Festival or venue bookings",
-      "additional_comments": "EPK PDF: https://debo-dashboard.vercel.app/epk/gultrah-press-kit-2026.pdf — LIGHT international format (6 on stage / 8 touring total, 90 min set). Touring new 2026 album Dub Revival (with Dub Caravan).",
+      "additional_comments": "EPK PDF: https://debo-dashboard.vercel.app/epk/gultrah-press-kit-2026.pdf — LIGHT international format (6 on stage / 7–8 touring total, 90 min set). Touring new 2026 album Dub Revival (with Dub Caravan).",
+      "recent_shows": "Tunez Fest Barcelona (Nau Bostik, 9 May 2025) · Revival Release Show (Ibn Rachik, Tunis, 31 May 2024) · 56th Festival International de Carthage (3 Aug 2022, w/ CKay) · Rototom Sunsplash (Spain) · Boulevard Festival (Morocco) · JMC 2019.",
       "mp3_files": [],
       "missing_assets": [
         "MP3 audio uniquement si formulaire exige un upload .mp3 (Bandcamp/Spotify/Deezer déjà dispos)"
@@ -259,12 +264,13 @@
       "main_social": "https://www.instagram.com/amen_music_/",
       "additional_social": "https://www.facebook.com/Amine-Dhouibi-287305621911850",
       "latest_release": "Eternity Vol. 2 — April 2026 (cassette + digital, recorded Jan 2026 at Phare à Lucioles). Previous: Eternity Vol. 1 (2023), The Resurrection (2021).",
-      "recent_shows": "2026: Collision Points Festival (Sweden, 3 Jul), Vox Café Sousse (10 Jul), American Corner Sousse (11 Jul), I-Park Foundation CT residency & live (31 Oct), Arts Letters & Numbers NY (7 Nov). Upcoming: Albany NY (9 Jan 2027), Berlin Hošek Contemporary (13 Oct 2027).",
-      "distinctive": "Contemporary jazz guitar rooted in Tunisian and North African melodic phrasing, balancing composition and open improvisation; 3x Mzantsi Jazz nominee.",
+      "recent_shows": "2026: Collision Points Festival (Sweden, 3 Jul), Vox Café Sousse (10 Jul), American Corner Sousse (11 Jul), Burden Lake Market NY (18 Apr), I-Park Foundation CT residency & live (31 Oct), Arts Letters & Numbers NY (7 Nov). 2024: Art Omi Music residency (NY), Lenzburg residency (CH), FIMU Belfort (FR). Upcoming 2027: Albany NY (9 Jan), Berlin Hošek Contemporary Trio (13 Oct).",
+      "distinctive": "Simultaneous dual-line guitar technique rooted in Tunisian and North African melodic phrasing, balancing composition and open improvisation; 3x Mzantsi Jazz Awards nominee (2021 Best Newcomer, 2023 Best Contemporary Jazz Album, 2025 Best Jazz Song).",
       "milestone": "Released Eternity Vol. 2 (Apr 2026) and completed US residencies at I-Park Foundation (CT) and Arts Letters & Numbers (NY).",
       "goals": "Expand North American and European jazz festival bookings, connect with presenters, showcase curators, and touring partners.",
       "imbizo_goals": "Festival or venue bookings",
       "additional_comments": "EPK PDF: https://debo-dashboard.vercel.app/epk/amine-dhouibi-press-kit.pdf | Website: https://aminedhouibi.vercel.app/ — Trio (3 on stage, 4 touring) or solo guitar option.",
+      "press_coverage": "Official site: https://aminedhouibi.vercel.app/ | All About Jazz: https://www.allaboutjazz.com/album/the-resurrection-amine-dhouibi | artlink (CH): https://www.artlink.ch/directory/profiles/amine-dhouibi | Beyond Music: https://www.beyondmusic.org/artist/2001",
       "mp3_files": [],
       "missing_assets": [
         "3 MP3 reçus par email le 21/12 (Gravity_Void, The_Resurrection, Zuravan — fil 1a298f5a4dd7c039) : uploader sur Drive ou joindre manuellement",
@@ -323,7 +329,7 @@
       "set_duration": "60 min",
       "stage_count": "4",
       "touring_count": "5",
-      "lineup": "Quartet (4 on stage, 5 touring); Quintet or Sextet also available.",
+      "lineup": "Quartet (4 on stage, 5 touring); Quintet (Paris Jass Club Mar 2027: Julie Varlet tpt, Maxime Chauvin sax, Alaeddine Ben Fguira keys, Slim Abida bass, Léo Mercier drums) or Sextet also available.",
       "fee": "Upon request (depends on Quartet/Quintet/Sextet)",
       "tech": "Electric bass, keys, guitar, drums. Riders available per format.",
       "active_since": "2020",
@@ -360,6 +366,7 @@
       "imbizo_goals": "Festival or venue bookings",
       "additional_comments": "EPK PDF: https://debo-dashboard.vercel.app/epk/contrast-quartet-epk.pdf | Website: https://www.slimabida.fr — Quartet (4 on stage, 5 touring total); Quintet/Sextet available. | 6 press photos Drive (21/12, Gmail 1a299a6170be3db4): 19CLGHCpRQMzEC6fcsLLPPI4TKYC8xPO2, 1tM5lNpwZxYv14dYtY_wllDkg0K2TTlhW, 14YW2SGc_ftQVv9VXOTc0pHrreOh4emZ5, 19yohDNie67SQi6ijgPkbt4n-lfr0fhRg, 1yAuUGwh4R8SHwVFiZ_zTOjOGAAf-d3YK, 1FDlqCO7FahQ4TUlaX07Zv1GiyOSmOIE_ | 2 MP3 reçus (Gmail 1a299a6170be3db4): The Beginnings.mp3 (13.0 MB), Contrast (Softer).mp3 (12.9 MB) — 3e titre demandé.",
       "mp3_folder_url": "https://www.dropbox.com/scl/fo/jw4hugfd0xl1xmxe5eqrp/ANz-iWur7XCvyc0t14yDE5o?rlkey=e65iq5p5na2prqazf7pot8lf6&dl=0",
+      "press_coverage": "Maison de la Tunisie (18 Oct 2026 — Jazz à la Cité #16): https://maisondelatunisie.com/%C3%A9v%C3%A8nement/concert-slim-abida-festival-jazz-a-la-cite16eme-edition/ | Citescope / Saison Méditerranée 2026 (Institut français): https://www.citescope.fr/selection/saison-mediterranee/ | La Presse de Tunisie (29 Oct 2026 — Tuni-Jazz #2): https://www.lapresse.tn/2026/10/29/tuni-jazz-2026-le-jazz-retrouve-les-remparts-de-ghar-el-melh | Paris 24 Mar 2027 Quintet (Oazis): https://oazis.app/en/event/slim-abida-quintet-contrast-paris-2027-03-24-3",
       "mp3_files": [
         {
           "name": "The Beginnings.mp3",
@@ -401,31 +408,50 @@
       "fee": "Upon request",
       "tech": "Stage plot & exact lineup confirmed per venue.",
       "active_since": "2021",
-      "years_active": "5 years (formed 2021 at Carthage Music Days)",
+      "years_active": "5 years (formed 2021 at Rencontres de la musique tunisienne, CCIH Hammamet)",
+      "played_last_12_months": "Yes",
+      "released_last_12_months": "",
+      "cmw_departure_before": "No",
       "artsquest_before": "No",
       "has_representation": "Yes",
       "accessibility": "No",
-      "bio_short": "Born in 2021 at the Carthage Music Days, DENYA brings together vocalist Mohamed Ali 'Dali' Chebil and ney/kawala player Mohamed Ben Salha. Blending Sufi rhythms, Tunisian poetry, and contemporary arrangements, their 8-track debut DENYA (2023) premiered on stages including Hammamet.",
-      "bio_long": "Born in 2021 during the Carthage Music Days, DENYA unites vocalist Mohamed Ali 'Dali' Chebil and ney/kawala player Mohamed Ben Salha around Tunisian musical heritage, Sufi traditions, and contemporary arrangements. Rather than freezing traditional repertoire in place, they craft intimate, resonant performances where poetic vocals and wind instruments breathe freely. Their 8-track album DENYA (2023) has been presented on stages including the Hammamet International Festival.",
-      "bio_100": "Born in 2021 during the Carthage Music Days, DENYA unites vocalist Mohamed Ali 'Dali' Chebil and ney/kawala player Mohamed Ben Salha around Tunisian musical heritage, Sufi traditions, and contemporary arrangements. They craft intimate, resonant live performances where poetic Arabic vocals and wind instruments breathe freely. Their 8-track debut album DENYA (2023) was followed by the single Malla Raha (2025) and presented on stages including the Hammamet International Festival.",
+      "signed_to_label": "",
+      "stage_count": "2 (duo) up to 7–8 (full ensemble) — confirm format per venue",
+      "touring_count": "2–8 (duo or adaptable ensemble — confirm per date)",
+      "bio_short": "Formed in 2021 at CCIH Hammamet, DENYA unites vocalist Mohamed Ali 'Dali' Chebil (Al Ziara, La Rachidia) and nây/kawala player Mohamed Ben Salha (ISMT). Their debut album won the 2023 Micro d'Or (1st Prize, FCT) for 'Mreya'.",
+      "bio_long": "Formed in 2021 at the Rencontres de la musique tunisienne (CCIH Hammamet), DENYA unites vocalist Mohamed Ali 'Dali' Chebil (ISMT, La Rachidia, soloist with Al Ziara since 2015) and composer-arranger Mohamed Ben Salha (nây/kawala, ISMT professor). Blending Tunisian malouf, Sufi traditions, contemporary poetry (notably Syrine Chekili), and refined arrangements, their 8-track debut album DENYA (2023, recorded at Studio 8 — Radio Nationale Tunisienne, mixed by Sofiene Ayari) won 1st Prize 'Micro d'Or' (Nouveaux genres) at the 21st Festival de la Chanson Tunisienne for 'Mreya'. Highlights include the 57th Festival International de Hammamet (2023), Les Nuits du Musée de Sousse (2023), Théâtre Le 4e Art (2023), the single 'Malla Raha' (2025), and B7L9 Art Centre (Ramadan Nights, March 2026).",
+      "bio_100": "Formed in 2021 at CCIH Hammamet, DENYA unites vocalist Mohamed Ali 'Dali' Chebil (La Rachidia, Al Ziara) and composer-arranger Mohamed Ben Salha (nây/kawala, ISMT). Blending Tunisian malouf, Sufi heritage, Arabic poetry, and contemporary arrangements, their 8-track debut DENYA (2023, Studio 8 Radio Nationale Tunisienne) earned 1st Prize 'Micro d'Or' (Nouveaux genres) at the 21st Festival de la Chanson Tunisienne for 'Mreya'. Presented at Festival International de Hammamet (2023), Nuits du Musée de Sousse (2023), Le 4e Art (2023), and B7L9 Art Centre (March 2026), DENYA followed up with the 2025 single 'Malla Raha'.",
       "epk_url": "https://debo-dashboard.vercel.app/epk/denya-epk.pdf",
       "video_1": "https://www.youtube.com/watch?v=BR9M0wouxOk",
-      "music_link_1": "https://open.spotify.com/track/4cC3glt9uAoqRy14O8C1qT",
+      "video_2": "https://www.youtube.com/watch?v=JsBEnQfZ5s0",
+      "youtube_url": "https://www.youtube.com/channel/UCQNiZbKTta_k2iLPkSUK5RA",
+      "music_link_1": "https://open.spotify.com/intl-fr/artist/03BgaCpEKpepM1iykl4C5l",
       "music_link_2": "https://www.deezer.com/us/album/410901917",
-      "spotify_url": "https://open.spotify.com/track/4cC3glt9uAoqRy14O8C1qT",
-      "deezer_url": "https://www.deezer.com/us/album/410901917",
+      "spotify_url": "https://open.spotify.com/intl-fr/artist/03BgaCpEKpepM1iykl4C5l",
+      "apple_music_url": "https://music.apple.com/us/artist/dali-chebil/1208493227",
+      "deezer_url": "https://www.deezer.com/en/artist/12240142",
+      "instagram_url": "https://www.instagram.com/dali.chebil/",
+      "main_social": "https://www.instagram.com/dali.chebil/",
+      "additional_social": "https://www.youtube.com/channel/UCQNiZbKTta_k2iLPkSUK5RA",
       "facebook_url": "https://www.facebook.com/people/Dali-Chebil-%D9%85%D8%AD%D9%85%D8%AF-%D8%B9%D9%84%D9%8A-%D8%B4%D8%A8%D9%8A%D9%84/100089125561063/",
-      "press_url": "https://www.cmam.tn/activite/en/184/DENYA.html",
+      "press_url": "https://kapitalis.com/tunisie/2023/03/12/le-palmares-de-la-21e-edition-du-festival-de-la-chanson-tunisienne/",
       "website_url": "https://debo-dashboard.vercel.app/epk/denya-epk.pdf",
-      "latest_release": "DENYA (8-track album, 25 Feb 2023, 4975976 Records DK2) · Malla Raha (11 Mar 2025, Dali Chebil).",
+      "milestone": "1st Prize Micro d'Or (Golden Microphone, Nouveaux genres) for 'Mreya' at the 21st Festival de la Chanson Tunisienne (12 Mar 2023). ~4.4k monthly Spotify listeners.",
+      "latest_release": "Ija Nahkilek (single, 3 Aug 2025) · Malla Raha (DENYA single, 11 Mar 2025, comp. Mohamed Ben Salha, lyrics Syrine Chekili) · Rohmaka (1 Mar 2025) · Ana Nmout Alik (14 Feb 2024) · DENYA (8-track album, 25 Feb 2023, Studio 8 Radio Nationale Tunisienne).",
+      "recent_shows": "B7L9 Art Centre — Ramadan Nights (La Marsa, Tunis, 14 Mar 2026) · Festival International de Hammamet (4 Aug 2023, CCIH) · Les Nuits du Musée de Sousse (27 Aug 2023) · DENYA album release at Théâtre Le 4e Art (7 Apr 2023) & Place Halfaouine / TNT Illuminations (9 Apr 2023) · Institut Français de Tunisie — Layali Ramadan (15 Apr 2022) · CCIH Rencontres (8 Oct 2021) · Cité de la Culture · Ennejma Ezzahra.",
+      "press_coverage": "Kapitalis (12 Mar 2023 — Micro d'Or 1st Prize): https://kapitalis.com/tunisie/2023/03/12/le-palmares-de-la-21e-edition-du-festival-de-la-chanson-tunisienne/ | Tekiano (26 Feb 2026 — B7L9): https://www.tekiano.com/2026/02/26/soirees-ramadanesques-a-bhar-lazreg-ramadan-nights-at-b7l9/ | Festival de Hammamet: https://www.festivaldehammamet.com/fr/programme/dali_chebil_et_mohamed_ben_salha_denya | La Presse / Arab News (31 Mar 2023): https://www.arabnews.fr/mosaique/denya-de-dali-chebil-modernite-et-innovation-364491 | Univers News (6 Aug 2023): https://universnews.tn/la-pluie-na-pas-arrete-le-spectacle-denya-au-festival-dhammamet/ | WMC (7 Oct 2021): https://www.webmanagercenter.com/2021/10/07/473498/rencontres-de-la-musique-tunisienne-au-ccih-denya-de-dali-chebil-et-mohamed-ben-salha/",
+      "distinctive": "DENYA pairs classical Tunisian conservatory mastery (La Rachidia, ISMT nây and Arabic vocal tradition) with poetic contemporary songwriting by Syrine Chekili and dynamic live arrangements — moving fluidly from an intimate voice/nây duo to a full acoustic ensemble.",
+      "goals": "Bring Tunisia's award-winning contemporary Sufi and malouf repertoire to international festival stages, build touring partnerships, and connect with world-music programmers and labels.",
+      "imbizo_goals": "Connect DENYA with Southern African and pan-African festival programmers, showcase an intimate contemporary North African acoustic/Sufi set, and initiate cross-continental collaborations.",
+      "additional_comments": "2023 Micro d'Or (1st Prize, Nouveaux genres) winner at the 21st Festival de la Chanson Tunisienne for 'Mreya'. ~4.4k monthly Spotify listeners. Flexible touring configuration (duo or 7–8 pc ensemble; exact lineup & stage plot confirmed per venue). NOTE: legacy site denya-project.com returned HTTP 500 on 24/12/2026 — using live EPK URL instead.",
       "mp3_files": [],
       "missing_assets": [
-        "MP3 audio",
-        "Instagram / TikTok officiels DENYA",
-        "Photos presse HD >1 MB",
-        "Line-up exact en tournée"
+        "MP3 audio (si formulaire l'exige)",
+        "Instagram / Facebook dédiés au projet DENYA (@dali.chebil perso trouvé)",
+        "Line-up exact en tournée (duo vs 7–8 musiciens)",
+        "Vérifier denya-project.com (HTTP 500 le 24/12 — EPK utilisé en website_url)"
       ],
-      "warning": "Liens YT/Spotify/Deezer trouvés — MP3, Instagram DENYA et photos HD encore à recevoir."
+      "warning": "Enrichi le 24/12 : Micro d'Or 2023, Spotify (4,4k), Apple Music, Deezer, YT, @dali.chebil, B7L9 2026. Ne pas confondre avec l'homonyme DJ @dali_chebili. Site denya-project.com HTTP 500 → EPK PDF utilisé pour website_url."
     },
     "DENDRI": {
       "key": "DENDRI",
@@ -447,7 +473,7 @@
       "set_duration": "60 min",
       "stage_count": "7",
       "touring_count": "7",
-      "lineup": "Full band: 7 musicians (piano included in full band rider).",
+      "lineup": "Full band (7 musicians): Mohamed Khachnaoui (drums, founder), Belhassen Mihoub & Mohamed Jouini (gombri/gambra, vocals, chkachek), Aymen Ben Attia (guitar), Sahbi Ben Mustapha (bass), Hassen Mchaikhi (rare gougay & chkachek), Wajdi Riahi (piano).",
       "fee": "Upon request",
       "tech": "Full band rider 2025–2026 (reçu par email le 21/12/2026).",
       "artsquest_before": "No",
@@ -472,6 +498,9 @@
       "additional_social": "https://www.facebook.com/dendristambeli",
       "latest_release": "Singles via 3018549 Records DK: SIDI ABDELKADER (19 May 2022), Nana Aicha (11 Jul 2021), BORI album (MP3s reçus).",
       "mp3_folder_url": "https://drive.google.com/drive/folders/1GqkwQeXnWD6vXNx9RWhmz1O8xkZQdPUr",
+      "milestone": "BORI — Tunisia's first-ever stambeli album (recorded 2020, released 2021, 9 noubas). Showcases: ACCES 2021 (Johannesburg), Visa For Music (Rabat, laureates compilation), Carthage 2021 (opening for Gnawa Diffusion), TICAD 8 / Opéra de Tunis (2022).",
+      "recent_shows": "TICAD 8 — 'La Tunisie chante l'Afrique' (Théâtre de l'Opéra, Cité de la Culture, 23 Aug 2022) · ACCES 2021 Showcase (Constitution Hill, Johannesburg, 25 Nov 2021) · Festival International de Carthage (24 Jul 2021, opening for Gnawa Diffusion) · Visa For Music (Rabat).",
+      "press_coverage": "Music In Africa (ACCES 2021): https://musicinafrica.net/node/199079 | Tekiano (22 Jun 2021 — BORI): https://www.tekiano.com/2021/06/22/sortie-de-bori-1er-album-stambeli-dans-lhistoire-de-la-tunisie-par-dendri-stambeli-movement/ | La Presse / AllAfrica (12 Jul 2021): https://fr.allafrica.com/stories/202107120601.html | WMC (21 Aug 2022 — TICAD 8): https://www.webmanagercenter.com/2022/08/21/491280/ticad8-la-musique-tuniso-africaine-au-programme-de-la-tunisie-chante-lafrique/",
       "mp3_files": [
         {
           "name": "Baba-Bahri.mp3",
@@ -545,7 +574,7 @@
       "premiere_date": "1 February 2025",
       "premiere_location": "Tunis, Tunisia (Festival Les Premières Chorégraphiques de Tunis)",
       "produced_by": "Al Badil – L'Alternative Culturelle & Ministry of Cultural Affairs (Tunisia), with support from El Teatro Tunis, VIADANSE CCN de Bourgogne-Franche-Comté (Belfort), Grand Théâtre de Genève, Pro Helvetia Cairo, Institut Français de Tunisie, Collectif Debo",
-      "previously_showcased": "Yes — Avant-première: El Teatro Tunis (25 Dec 2024); studio presentation: CN D Journées Canal 2025 at Ballet National de Marseille, France (30 Jan 2025); official premiere: Festival Les Premières Chorégraphiques de Tunis (1 Feb 2025).",
+      "previously_showcased": "Yes — Avant-première: El Teatro Tunis (25 Dec 2024); CN D Journées Canal 2025 at Ballet National de Marseille (30 Jan 2025); official premiere: FPC Tunis / Le Central (1 Feb 2025); El Teatro (4 & 11 Mar 2025); Mare Nostrum — Museo Archeologico Nazionale di Pontecagnano, Italy (17 May 2025, Notte Europea dei Musei, Carte Blanche w/ Al Badil).",
       "lineup": "Solo dance & choreography: Marwen Errouine · Dramaturgy: Myriam Soufy · Live electronic music: Mohamed Seddik Kekli · Lighting design: Mohamed Zidane Mehrez (3 touring, min. 2 if local tech).",
       "fee": "1,500 EUR net HT (reference, excl. flights, visas, lodging & production; negotiable per festival)",
       "tech": "8m × 8m bare walls (adaptable to atypical spaces), 4m min. height, black dance floor, clothesline between 2 pillars/weighted stands; PA + subs, 2 monitors, mixer, stereo input for laptop; lighting plot in rider PDF.",
@@ -555,9 +584,9 @@
       "has_representation": "Yes",
       "accessibility": "No",
       "bio_short": "Tunisian choreographer and dancer Marwen Errouine trained at the Centre Chorégraphique Méditerranéen (CCM) alongside Imed Jemaa from 2009. Creator of Ras Nahj (2015, Best Choreography), El Bayeta (2016), Chawchra (2019), Illusion (Ballet de l'Opéra de Tunis), and the solo ITINERIS (2025).",
-      "bio_long": "Marwen Errouine is a Tunisian choreographer and dancer based in Tunis. He took his first steps in dance at age 11 in local youth centers (1999–2009) before joining the Centre Chorégraphique Méditerranéen (CCM) alongside Imed Jemaa, performing across major Tunisian venues including Mad'Art Carthage, the National Theatre, and El Teatro. Between 2011 and 2016 he created six works: Nafak (2011), Jeux de Silence (2012), Asthme (2013), Hasra (2014), Ras Nahj (2015, Best Choreography Prize at Tunis Capital of Dance Festival), and El Bayeta (2016, produced by Institut Français de Tunis). He collaborated with theatre directors Raja Ben Ammar, Taoufik Jebali (El Tebaa, Le Fou, 30 ans déjà), and Néjib Khalfallah (Fausse couche, TNT 2017). His recent creations include Bruissement (2018), Chawchra (2019, Carthage Danse with Sélim Ben Safia), Le Maestro (2020), Tanfissa (2020, with poet/dramaturg Myriam Soufy), Ala Fiki (2021, L'Art Rue), Coiffeuse and El Botinière (2022, Al Badil), and Illusion for the Ballet de l'Opéra de Tunis, before premiering ITINERIS in February 2025.",
-      "bio_100": "Marwen Errouine is a Tunisian choreographer and dancer based in Tunis. Trained at the Centre Chorégraphique Méditerranéen (CCM) alongside Imed Jemaa from 2009, he created six works between 2011 and 2016 including Ras Nahj (Best Choreography Prize, Tunis Capital of Dance 2015) and El Bayeta (Institut Français de Tunis, 2016). Recent works include Bruissement (2018), Chawchra (2019, Carthage Danse), Tanfissa (2020), Ala Fiki (2021, L'Art Rue), El Botinière (2022), Illusion (Ballet de l'Opéra de Tunis), and the solo ITINERIS (premiered February 2025).",
-      "previous_works": "ITINERIS (2025) · Illusion (Ballet de l'Opéra de Tunis) · El Botinière (2022, with Sélim Ben Safia) · Coiffeuse (2022) · Ala Fiki (2021, L'Art Rue, with Fetah El Khiari) · Tanfissa (2020, with Myriam Soufy) · Le Maestro (2020) · Chawchra (2019, Carthage Danse) · Bruissement (2018) · El Bayeta (2016, IFT) · Ras Nahj (2015, Best Choreography) · Hasra (2014) · Asthme (2013) · Jeux de Silence (2012) · Nafak (2011).",
+      "bio_long": "Marwen Errouine is a Tunisian choreographer and dancer based in Tunis. He took his first steps in dance at age 11 in local youth centers (1999–2009) before joining the Centre Chorégraphique Méditerranéen (CCM) alongside Imed Jemaa, performing across major Tunisian venues including Mad'Art Carthage, the National Theatre, and El Teatro. Between 2011 and 2016 he created six works: Nafak (2011), Jeux de Silence (2012), Asthme (2013), Hasra (2014), Ras Nahj (2015, Best Choreography Prize at Tunis Capital of Dance Festival), and El Bayeta (2016, produced by Institut Français de Tunis). He collaborated with theatre directors Raja Ben Ammar, Taoufik Jebali (El Tebaa, Le Fou, 30 ans déjà), and Néjib Khalfallah (Fausse couche, TNT 2017). His recent creations include Bruissement (2018), Chawchra (2019, Carthage Danse with Sélim Ben Safia), Le Maestro (2020), Tanfissa (2020, with poet/dramaturg Myriam Soufy), Ala Kifi (2021, L'Art Rue), Coiffeuse and El Botinière (2022, Al Badil), and Illusion for the Ballet de l'Opéra de Tunis, before premiering ITINERIS in February 2025.",
+      "bio_100": "Marwen Errouine is a Tunisian choreographer and dancer based in Tunis. Trained at the Centre Chorégraphique Méditerranéen (CCM) alongside Imed Jemaa from 2009, he created six works between 2011 and 2016 including Ras Nahj (Best Choreography Prize, Tunis Capital of Dance 2015) and El Bayeta (Institut Français de Tunis, 2016). Recent works include Bruissement (2018), Chawchra (2019, Carthage Danse), Tanfissa (2020), Ala Kifi (2021, L'Art Rue), El Botinière (2022), Illusion (Ballet de l'Opéra de Tunis), and the solo ITINERIS (premiered February 2025).",
+      "previous_works": "ITINERIS (2025) · Le Fou / المجنون revival (2026-10-30, TNT) · Cloche / جرس (2025–2026, TNT) · Illusion (Ballet de l'Opéra de Tunis) · El Botinière (2022, Quebec tour Mar–Apr 2025) · Coiffeuse (2022) · Ala Kifi (2021, L'Art Rue, with Fetah El Khiari) · Tanfissa (2020, with Myriam Soufy) · Le Maestro (2020) · Chawchra (2019, Carthage Danse) · Bruissement (2018) · El Bayeta (2016, IFT) · Ras Nahj (2015, Best Choreography) · Hasra (2014) · Asthme (2013) · Jeux de Silence (2012) · Nafak (2011).",
       "project_description_300": "What drives a dancer in a world weighed down by political, economic, and social precarity? ITINERIS is a 35-minute contemporary dance solo with live electronic music conceived as an intimate introspection of choreographer and performer Marwen Errouine's fifteen-year artistic journey. Moving between fragility and defiance, the piece grew out of injury, six months of forced stillness, and pandemic confinement—when dancing alone on a rooftop terrace, in a family home, and in empty streets became an act of survival and oxygen. Framed dramaturgically by Myriam Soufy, the non-linear autobiographical narrative unfolds across three poetic spaces: the terrace (escape, dreaming, creation), the childhood bedroom (a nostalgic chalk-and-clothespin football pitch where imagination first ignited), and the public street (evoked onstage through a clothesline connecting private memory to the collective world). On stage, Mohamed Seddik Kekli performs an original live electronic score woven from neighborhood voices, car horns, children's laughter, and the voice of the performer's mother, closing on a fragment of Schubert hummed live by Errouine. Designed for black-box stages and atypical venues alike, ITINERIS speaks without words about vulnerability, resilience, and the stubborn refusal to abandon creation.",
       "epk_url": "https://drive.google.com/file/d/126oqBF96iMNWewB9zOZrbBkI9RcAuLWo/view",
       "rider_url": "https://drive.google.com/file/d/1FeWb27rS4PWIphBC1YmWoUc7NnqHYbZ9/view",
@@ -566,13 +595,753 @@
       "photo_url": "https://drive.google.com/file/d/1XvM2ZwVP9mKC01poSZlH2v24gaFUQXGf/view",
       "website_url": "https://drive.google.com/file/d/126oqBF96iMNWewB9zOZrbBkI9RcAuLWo/view",
       "additional_comments": "Full video (33:11, unlisted): https://www.youtube.com/watch?v=LGD1XX_goZg | Teaser (0:34): https://www.youtube.com/watch?v=Ff-e-AXvwU0 | Dossier PDF: https://drive.google.com/file/d/126oqBF96iMNWewB9zOZrbBkI9RcAuLWo/view | Technical Rider PDF: https://drive.google.com/file/d/1FeWb27rS4PWIphBC1YmWoUc7NnqHYbZ9/view | Manager Tunisia: Myriam Soufy (+216 96 56 58 25, myriam.soufychebaane@yahoo.fr) | Artist: marwen.errouine@gmail.com | Tech: Mohamed Zidane Mehrez (mahrezzidan6@gmail.com).",
+      "press_coverage": "Culture Tunisie (5 Mar 2025 — El Teatro review): https://www.culturetunisie.com/single-post/marwen | CN D CANAL 2025: https://www.cnd.fr/en/canal-online-2025 | DanzaSi (May 2025 — Mare Nostrum, Italy): https://www.danzasi.it/festival-eventi/mare-nostrum-il-mediterraneo-che-danza-prende-il-via-sabato-17-dal-museo-di-pontecagnano-001657.php | La Rotonde (QC, bio 2025): https://www.larotonde.qc.ca/en/artists/marwen-errouine/ | Vimeo El Botinière: https://vimeo.com/752685503 | Vimeo Bruissement: https://vimeo.com/user23900850",
       "mp3_files": [],
       "missing_assets": [
-        "Extrait vidéo autonome 8–20 min (requis pour Kuopio Dance Festival Gala 2027, DL 15 janv.)"
+        "Extrait vidéo autonome 8–20 min (requis pour Kuopio Dance Festival Gala 2027, DL 15 janv.)",
+        "Binário 2027 : Marwen a 14+ créations (ne peut pas signer comme DA 1–4 œuvres ; collaborateur OK)"
       ]
+    },
+    "C9H13NO3": {
+      "key": "C9H13NO3",
+      "id": "DEBO-0005",
+      "name": "C9.H13.NO3 — Ali Elhajjej",
+      "shortLabel": "C9.H13.NO3",
+      "act_type": "Solo physical theatre performance",
+      "role_title": "Manager / Booking Agent",
+      "role_title_fr": "Manager / agent de booking",
+      "relationship_simple": "Manager",
+      "city": "Tunis",
+      "state_province": "Tunis",
+      "country": "Tunisia",
+      "nationality": "Tunisia",
+      "residence_country": "Tunisia",
+      "origin": "Tunisia",
+      "genre": "Physical Theatre / Movement / Sound",
+      "languages": "Arabic (with English translation)",
+      "set_duration": "55 min",
+      "stage_count": "1",
+      "touring_count": "1–2 (to be confirmed per venue)",
+      "lineup": "Solo performer: Ali Elhajjej (direction, production & performance).",
+      "fee": "Upon request",
+      "tech": "Unconventional / adaptable space; 2h load-in + 3× 1h on-site rehearsals (Technical Dossier PDF in Dropbox DEBO-0005).",
+      "active_since": "2026",
+      "years_active": "New creation (2026)",
+      "artsquest_before": "No",
+      "has_representation": "Yes",
+      "accessibility": "No",
+      "bio_short": "C9.H13.NO3 is a 55-minute solo physical theatre creation by Ali Elhajjej designed for close-proximity, unconventional spaces. Blending movement, sound, and experimental theatre, the piece transforms fear into an embodied presence.",
+      "bio_long": "C9.H13.NO3 is a 55-minute solo physical theatre creation conceived, produced, and performed by Tunisian artist Ali Elhajjej. Built as an intimate experience for unconventional spaces with non-interactive audience seating, the work explores fear as an embodied presence through movement, sound, and theatrical experimentation. Performed in Arabic with English translation; 2-hour load-in.",
+      "bio_100": "C9.H13.NO3 is a 55-minute solo physical theatre piece by Tunisian artist Ali Elhajjej, created for close-proximity, unconventional spaces. Performed in Arabic with English translation, it turns fear into an embodied presence through movement, sound, and experimental stage work. Flexible site-specific setup with a 2-hour load-in and adaptable seating without audience interaction.",
+      "distinctive": "Intimate 55-minute physical theatre solo turning fear into an embodied presence inside unconventional, non-black-box venues.",
+      "goals": "International physical theatre, fringe, and interdisciplinary performance festivals.",
+      "imbizo_goals": "Festival or venue bookings",
+      "additional_comments": "EPK PDF (Dropbox): /DEBO JumpOff System/02 Projets/DEBO-0005/C9.H13.NO3_EPK_FINAL.pdf — Technical Dossier F-078 available. Confirm exact premiere date/venue and rights before external submission.",
+      "mp3_files": [],
+      "missing_assets": [
+        "Date & lieu exacts de la première",
+        "Teaser / captation vidéo",
+        "Photos presse HD avec crédits & droits validés",
+        "Lien Dropbox public/vérifié EPK avant envoi externe"
+      ],
+      "warning": "Aucune présence web publique indexée ; confirmer première, vidéo et droits avant tout envoi externe."
+    },
+    "STREETMAN": {
+      "key": "STREETMAN",
+      "id": "DEBO-0008",
+      "name": "StreetMan",
+      "shortLabel": "STREETMAN",
+      "act_type": "Visual / Urban Street Artist",
+      "role_title": "Manager / Booking Agent",
+      "role_title_fr": "Manager / agent de booking",
+      "relationship_simple": "Manager",
+      "city": "Tunis",
+      "state_province": "Tunis",
+      "country": "Tunisia",
+      "nationality": "Tunisia",
+      "residence_country": "Tunisia",
+      "origin": "Tunis, Tunisia",
+      "genre": "Urban Visual Art / Street Art / Murals",
+      "languages": "Visual",
+      "set_duration": "Site-specific mural / exhibition / workshop",
+      "stage_count": "1",
+      "touring_count": "1",
+      "lineup": "Solo urban visual artist: StreetMan.",
+      "fee": "Upon request",
+      "tech": "Wall/surface & spray materials scoped per commission or mural festival.",
+      "active_since": "2016",
+      "years_active": "10 years (documented in Tunis since early 2016)",
+      "artsquest_before": "No",
+      "has_representation": "Yes",
+      "accessibility": "No",
+      "bio_short": "Tunis-based urban street artist active since 2016, known for a signature figure inspired by traditional Tunisian wrought-iron curls addressing social realities from unemployment to irregular migration. Featured by Al Jazeera (2023).",
+      "bio_long": "Active in Tunis since early 2016, StreetMan is a Tunisian urban visual artist whose signature character draws on traditional Tunisian wrought-iron curls to question everyday social realities, including unemployment and irregular migration. Featured by Al Jazeera (December 2023) with works documented near the TGM rail line in downtown Tunis, StreetMan works across street art, murals, and public-space interventions.",
+      "bio_100": "StreetMan is a Tunis-based urban visual artist active since early 2016. Using a signature figure inspired by traditional Tunisian wrought-iron curls, his street interventions address social realities from unemployment to irregular migration. Documented near Tunis's TGM rail line and featured in Al Jazeera (December 2023) and Lost in Tunis (2017).",
+      "press_url": "https://www.aljazeera.com/gallery/2023/12/27/photos-whos-in-charge-of-tunisias-streets-writings-on-the-wall",
+      "press_coverage": "Al Jazeera (27 Dec 2023): https://www.aljazeera.com/gallery/2023/12/27/photos-whos-in-charge-of-tunisias-streets-writings-on-the-wall | Lost in Tunis (19 Jan 2017): https://lostintunis.com/streetman-mysterious-tunisian-tagger/",
+      "distinctive": "Signature urban figure inspired by traditional Tunisian wrought-iron curls, featured by Al Jazeera (2023).",
+      "goals": "International mural festivals, urban art residencies, public-space commissions, and workshops.",
+      "additional_comments": "⛔ EMAIL BLOQUÉ (R-045) : valider la sélection d'œuvres, crédits et droits avec le propriétaire avant toute candidature. Utiliser uniquement le nom StreetMan.",
+      "mp3_files": [],
+      "missing_assets": [
+        "Sélection d'œuvres validée & attribuée à StreetMan (R-045)",
+        "Photos originales HD (extraits PDF P88/P97/P98/P100 uniquement pour l'instant)",
+        "Portfolio / Instagram public vérifié",
+        "EPK individuel validé (actuellement section interne EPK_ART_VISUEL_URBAIN_FR_EN.pdf)"
+      ],
+      "warning": "⛔ Email/candidature bloqué (R-045) jusqu'à validation propriétaire de l'attribution des œuvres, des visuels et des droits."
+    },
+    "TRANGIS": {
+      "key": "TRANGIS",
+      "id": "DEBO-0009",
+      "name": "TRANG STYLE (TRANGIS)",
+      "shortLabel": "TRANGIS",
+      "act_type": "Visual / Mural / Calligraffiti Artist",
+      "role_title": "Manager / Booking Agent",
+      "role_title_fr": "Manager / agent de booking",
+      "relationship_simple": "Manager",
+      "city": "Tunis",
+      "state_province": "Tunis",
+      "country": "Tunisia",
+      "nationality": "Tunisia",
+      "residence_country": "Tunisia",
+      "origin": "Tunis, Tunisia",
+      "genre": "Mural Art / Arabic Calligraphy / Wildstyle Graffiti",
+      "languages": "Visual",
+      "set_duration": "Mural / live painting / exhibition / workshop",
+      "stage_count": "1",
+      "touring_count": "1",
+      "lineup": "Solo muralist & graphic artist: Ilyes Souihi (TRANG / TRANGIS, Debo MOOV).",
+      "fee": "Upon request",
+      "tech": "Wall/surface dimensions, lift/scaffolding & paint specs scoped per festival or commission.",
+      "active_since": "2018",
+      "years_active": "8 years (active in graffiti since 2018)",
+      "artsquest_before": "No",
+      "has_representation": "Yes",
+      "accessibility": "No",
+      "bio_short": "Tunis-based muralist and Debo MOOV member Ilyes Souihi (TRANGIS / TRANG) blends portraiture, Arabic calligraphy, wildstyle graffiti, and Tunisian heritage. Featured in Nawaat (2025) and the archive book Heat Hit (2024).",
+      "bio_long": "Member of the Tunisian crew Debo MOOV, Ilyes Souihi (known as TRANG / TRANGIS / TRANG STYLE) began practicing graffiti in 2018 through stylized lettering. His visual work combines large-scale portraiture, Arabic calligraphy, wildstyle graffiti, and Tunisian heritage references — including the 30m × 4m mural 'Two Hands, One Wall / Beyond the TGM Wall' (Marsa–Sidi Bou Saïd–Carthage zone). Featured in a July 2025 Nawaat feature on Tunisian graffiti and archived in the book Heat Hit (2024).",
+      "bio_100": "Ilyes Souihi (TRANGIS / TRANG STYLE), member of the Tunis crew Debo MOOV, started graffiti in 2018 through stylized lettering. His mural practice bridges portraiture, Arabic calligraphy, wildstyle graffiti, and Tunisian heritage references, including the 30m × 4m 'Two Hands, One Wall / Beyond the TGM Wall' mural. Featured in Nawaat (July 2025), archived in Heat Hit (2024), and listed on Artify (Jubjoter, 2023).",
+      "press_url": "https://nawaat.org/2025/07/21/graffiti-in-tunisia-walls-no-space-for-resistance/",
+      "press_coverage": "Nawaat EN (21 Jul 2025): https://nawaat.org/2025/07/21/graffiti-in-tunisia-walls-no-space-for-resistance/ | Nawaat FR (7 Jul 2025): https://nawaat.org/2025/07/07/graffitis-en-tunisie-les-murs-se-bouchent-a-nouveau-les-oreilles/ | Artify: https://artify.tn/en/professional/6511a0616ee9df5f61959724",
+      "distinctive": "Large-scale Tunisian murals fusing wildstyle lettering, Arabic calligraphy, portraiture, and heritage motifs (Debo MOOV).",
+      "goals": "International mural festivals, live painting commissions, exhibitions, and graffiti workshops.",
+      "additional_comments": "Portfolio interne (F-422, 13 p.) & section EPK_ART_VISUEL_URBAIN_FR_EN.pdf (non validés pour diffusion externe). Confirmer nom public définitif (TRANG / TRANG STYLE / TRANGIS) et droits avant envoi.",
+      "mp3_files": [],
+      "missing_assets": [
+        "Confirmation du nom public définitif (TRANG / TRANG STYLE / TRANGIS)",
+        "Validation propriétaire texte, visuels HD, crédits & droits",
+        "Offre de booking (fresque / atelier / live painting) & URL Instagram vérifiée"
+      ],
+      "warning": "Nom public final, droits des visuels et EPK de discipline à valider avant toute diffusion externe."
+    },
+    "PHOSPHENES": {
+      "key": "PHOSPHENES",
+      "id": "DEBO-0011",
+      "name": "PHOSPHENES — Marwen Abouda (Marwen Blue)",
+      "shortLabel": "PHOSPHENES",
+      "act_type": "Solo immersive live act (guests / optional participatory choir)",
+      "role_title": "Manager / Booking Agent",
+      "role_title_fr": "Manager / agent de booking",
+      "relationship_simple": "Manager",
+      "city": "Tunis",
+      "state_province": "Tunis",
+      "country": "Tunisia",
+      "nationality": "Tunisia",
+      "residence_country": "Tunisia",
+      "origin": "Tunis, Tunisia",
+      "genre": "Immersive AV Live / Maqam Vocals / Electronics / Mapping / Lasers",
+      "languages": "Arabic / Visual / Electronic",
+      "set_duration": "50 min",
+      "stage_count": "1 (+ optional guests / 15–20 participatory choir)",
+      "touring_count": "To be confirmed",
+      "lineup": "Solo in-situ live act by Marwen Abouda (aka Marwen Blue / Mrwn Blue); optional guests & 15–20 person participatory choir.",
+      "fee": "Upon request (set by owner only)",
+      "tech": "Demanding rider: 8–10m × 8–10m × 6m H, total blackout, black dance floor, 6h load-in + 2h soundcheck; tri/quadraphonic PA + subs, 3× projectors (incl. ≥10,000 lm ANSI), 2× lasers + Hazer, 8× LED washes, 16× PAR RGBW, Resolume/TouchDesigner/Ableton.",
+      "active_since": "2021",
+      "years_active": "Phosphène cycle 2021–2026 (Akademie Schloss Solitude alumnus 2014)",
+      "artsquest_before": "No",
+      "has_representation": "Yes",
+      "accessibility": "No",
+      "bio_short": "PHOSPHENES ('What we see when we close our eyes') is a 50-minute multidisciplinary immersive stage work by Tunis-based scenographer, composer, and performer Marwen Abouda (aka Marwen Blue), combining maqam vocals, percussion, electronics, mapping, and lasers.",
+      "bio_long": "Created by Tunis-based scenographer, visual artist, composer, and performer Marwen Abouda (aka Marwen Blue / Mrwn Blue — distinct from Marwen Errouine / ITINERIS), PHOSPHENES is a 50-minute in-situ live act sitting between installation, performance, and concert. Blending maqam vocals and traditional percussion with electronics, video mapping, lasers, and sound-reactive lighting, it traces a sensory arc from perception to trance. Past international credits include Akademie Schloss Solitude (Stuttgart, 2014), Theater der Welt, Ruhrtriennale, Bipod, Shubbak, and Dream City 2019 (Sonic Totem, L'Art Rue).",
+      "bio_100": "PHOSPHENES ('What we see when we close our eyes') is a 50-minute immersive solo creation by Tunis-based scenographer, composer, and performer Marwen Abouda (Marwen Blue). Sitting between installation, performance, and concert, it weaves maqam vocals and traditional percussion with electronics, video mapping, lasers, and sound-reactive lighting. An alumnus of Akademie Schloss Solitude (2014), his credits span Theater der Welt, Ruhrtriennale, Bipod, Shubbak, and Dream City 2019 (L'Art Rue).",
+      "video_1": "https://www.youtube.com/channel/UC400CmS5AMFV1_m4znIRfcQ",
+      "website_url": "https://www.youtube.com/channel/UC400CmS5AMFV1_m4znIRfcQ",
+      "press_coverage": "INTERFERENCE / Dream City 2019 (Sonic Totem): https://2021.intunis.net/leglise-sainte-croix-de-tunis/ | Tasawar: https://tasawar.net/dream-city-review/",
+      "distinctive": "Site-specific 50-minute fusion of maqam vocals, traditional percussion, electronics, video mapping, lasers, and sound-reactive light.",
+      "goals": "Audiovisual, digital arts, immersive performance, and contemporary music festivals.",
+      "additional_comments": "⛔ Hors EPK général (intégration R-047 en cours). Ne jamais confondre Marwen Abouda (Marwen Blue) avec Marwen Errouine (ITINERIS).",
+      "mp3_files": [],
+      "missing_assets": [
+        "Intégration à l'EPK général FR/EN (R-047)",
+        "Photos presse HD séparées (> 1 MB, paysage + portrait)",
+        "Teaser vidéo & extraits audio dédiés à Phosphenes",
+        "Format léger modulable (sans lasers/chœur) ? Logistique tournée & calendrier 2027"
+      ],
+      "warning": "Onboarding initial (22/12/2026) — brouillon interne non approuvé (R-001) ; photos HD et teaser vidéo attendus."
     }
   },
   "opportunities": [
+    {
+      "id": "binario-2027",
+      "status": "todo",
+      "name": "Binário Open Call 2027 (art & tech)",
+      "location": "Braga / Faro, Portugal (gnration)",
+      "dates": "Résidence 31 mai–8 juin 2027 · 1re 9 oct. 2027 · Faro 17–20 janv. 2028",
+      "deadline": "2026-12-29",
+      "deadlineLabel": "29 déc. 2026",
+      "urgent": true,
+      "feeStatus": "free",
+      "feeNote": "PRIORITÉ #1 (5 jours) · 0 € · Financement confirmé · Formulaire 5 étapes (PT ou EN) · Clause 1–2 : artiste ou entité légale (DEBO) avec DA ayant 1–4 œuvres publiques (ITINERIS/Marwen a 14+ œuvres → collaborateur OK uniquement, pas DA). Sans régisseur fourni ; exclusivité de première ; pièces CCP Art. 81 post-sélection.",
+      "url": "https://easyticket.pt/f/ba1471",
+      "faqUrl": "https://www.gnration.pt/en/event/2026/binario-opencall/",
+      "artists": [
+        "PHOSPHENES",
+        "C9H13NO3",
+        "TRANGIS"
+      ],
+      "alreadySubmitted": [],
+      "formFields": [
+        {
+          "label": "Applicant / Legal Entity (DEBO or individual)",
+          "value": "Association DEBO (or selected artistic director)",
+          "required": true
+        },
+        {
+          "label": "Artistic Director / Project Name",
+          "field": "name",
+          "required": true
+        },
+        {
+          "label": "Eligibility: 1–4 publicly presented works?",
+          "required": true,
+          "note": "Vérifier le nombre exact d'œuvres publiques avec l'artiste (plafond 1–4)"
+        },
+        {
+          "label": "Biography / Artistic profile",
+          "field": "bio_long",
+          "required": true
+        },
+        {
+          "label": "Proposed NEW 2027 creation concept",
+          "field": "distinctive",
+          "required": true,
+          "note": "Exclusivité de première mondiale (9 oct. 2027 à Braga)"
+        },
+        {
+          "label": "Technical needs / Feasibility (no resident stage manager)",
+          "field": "tech",
+          "required": true
+        },
+        {
+          "label": "Team composition & roles",
+          "field": "lineup",
+          "required": true
+        },
+        {
+          "label": "Portfolio / Video / Press links",
+          "field": "video_1",
+          "required": true,
+          "note": "C9H13NO3 & PHOSPHENES : vidéos HD à collecter avant dépôt"
+        },
+        {
+          "label": "External co-funding (e.g. Wijhat if needed)",
+          "value": "Optional — Wijhat (DL 16/01/2027) allowed",
+          "note": "Hors fonds Braga / Faz Cultura / Faro"
+        },
+        {
+          "label": "Contact Name / Email / Phone",
+          "value": "Mohamed Seddik KEKLI · seddik.kekli@gmail.com · +33 6 75 87 17 96",
+          "required": true
+        },
+        {
+          "label": "Honour declaration & availability (31 May–8 Jun 2027, 9 Oct 2027, 17–20 Jan 2028)",
+          "required": true,
+          "note": "Validation manuelle obligatoire (R-001)"
+        }
+      ]
+    },
+    {
+      "id": "mophradat-buda-next-2027",
+      "status": "todo",
+      "name": "Mophradat × BUDA × NEXT Festival Residency 2027",
+      "location": "Kortrijk, Belgique",
+      "dates": "3 semaines BUDA + première NEXT Festival 2027",
+      "deadline": "2027-01-04",
+      "deadlineLabel": "4 janv. 2027",
+      "urgent": true,
+      "feeStatus": "free",
+      "feeNote": "PRIORITÉ #1 ITINERIS · 0 € · Forfait global 10 000 € · Formulaire en ligne UNIQUEMENT (aucun email accepté, concerts exclus). Dossier Marwen enrichi (docs/DEEP_RESEARCH_DEBO_0003_MARWEN_ERROUINE_2026-12-24.md).",
+      "url": "https://mophradat.org/program/art-time-residencies/performance/",
+      "faqUrl": "https://mophradat.org/program/art-time-residencies/performance/",
+      "artists": [
+        "ITINERIS"
+      ],
+      "alreadySubmitted": [],
+      "formFields": [
+        {
+          "label": "Lead Artist / Choreographer",
+          "field": "director_name",
+          "required": true
+        },
+        {
+          "label": "Project Title",
+          "value": "ITINERIS / New performance proposal (verify)",
+          "required": true
+        },
+        {
+          "label": "Artist Biography",
+          "field": "bio_long",
+          "required": true
+        },
+        {
+          "label": "Previous Works (verified 2011–2026)",
+          "field": "previous_works",
+          "required": true
+        },
+        {
+          "label": "Project Description & Residency Goals",
+          "field": "project_description_300",
+          "required": true
+        },
+        {
+          "label": "Video Samples (Vimeo / YouTube)",
+          "field": "video_1",
+          "required": true,
+          "note": "Teaser: https://www.youtube.com/watch?v=Ff-e-AXvwU0 | El Botinière: https://vimeo.com/752685503"
+        },
+        {
+          "label": "Press / Verified Credits (CANAL 2025, Quebec 2025, TNT 2025–26)",
+          "field": "press_coverage"
+        },
+        {
+          "label": "Dossier PDF / Rider PDF",
+          "field": "epk_url"
+        },
+        {
+          "label": "Contact Name / Email / Phone",
+          "value": "Mohamed Seddik KEKLI · seddik.kekli@gmail.com · +33 6 75 87 17 96",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "ligeti-center-2027",
+      "status": "todo",
+      "name": "ligeti center Residence 2027 (Where Sound Shapes Space)",
+      "location": "Hambourg, Allemagne",
+      "dates": "Printemps–été 2027 (notif. 31 janv. 2027)",
+      "deadline": "2027-01-10",
+      "deadlineLabel": "10 janv. 2027",
+      "urgent": true,
+      "feeStatus": "free",
+      "feeNote": "PDF officiel EN vérifié (24/12) · 0 € · Financé · INDIVIDUELS UNIQUEMENT (pas de collectifs/duos) · Choisir 1 seul des 4 axes : Healing Soundscapes (Max/DJster), Snappi (16 enceintes sans fil, PD/RNBO/SC), Sound Sculptures (gyroscope), Live 3D-Audio Effects (30 enceintes, Max/PD/SC + C/C++).",
+      "url": "https://ligeti-zentrum.de/wp-content/uploads/2026/11/Call-for-Applications-English.pdf",
+      "faqUrl": "https://ligeti-zentrum.de/residency-2027/",
+      "artists": [
+        "PHOSPHENES",
+        "C9H13NO3"
+      ],
+      "alreadySubmitted": [],
+      "formFields": [
+        {
+          "label": "Applicant (Individual only)",
+          "field": "name",
+          "required": true
+        },
+        {
+          "label": "Selected Sub-project (pick 1 of 4)",
+          "required": true,
+          "note": "PHOSPHENES → Snappi / Healing Soundscapes · C9H13NO3 → Live 3D-Audio / Snappi (vérifier stack Max/PD/SC/C++)"
+        },
+        {
+          "label": "Project description (max 4,000 chars)",
+          "field": "bio_long",
+          "required": true
+        },
+        {
+          "label": "Innovation statement (max 1,000 chars)",
+          "field": "distinctive",
+          "required": true
+        },
+        {
+          "label": "Motivation statement (max 4,000 chars)",
+          "field": "goals",
+          "required": true
+        },
+        {
+          "label": "Portfolio / Audio-Visual Links",
+          "field": "video_1",
+          "required": true
+        },
+        {
+          "label": "Workshop proposal",
+          "note": "À rédiger avec l'artiste selon l'axe choisi"
+        },
+        {
+          "label": "Travel/Availability (Apr–Jun 2027, pair w/ Wijhat if needed)",
+          "required": true,
+          "note": "Confirmer dispos avec l'artiste"
+        },
+        {
+          "label": "Contact Name / Email / Phone",
+          "value": "Mohamed Seddik KEKLI · seddik.kekli@gmail.com · +33 6 75 87 17 96",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "centro-canal-2027",
+      "status": "todo",
+      "name": "Centro Coreográfico Canal — 19th Dance Residencies 2027",
+      "location": "Madrid, Espagne",
+      "dates": "2 mois max (Création 60–75 min) ou 1 mois (Recherche)",
+      "deadline": "2027-01-11",
+      "deadlineLabel": "11 janv. 2027 (12h CET)",
+      "urgent": true,
+      "feeStatus": "free",
+      "feeNote": "Source primaire vérifiée (24/12) · 0 € · Asso DEBO OK · Priorité compagnies Madrid · NON pour Itinéris existant (35 min < 60–75 min + déjà créée), OUI pour NOUVELLE création 60–75 min ou Recherche 2 500 € · Pas de voyage/logement (coupler Wijhat DL 16/01).",
+      "url": "https://www.cdcm.madrid/ccc/convocatoria-residencias-2027",
+      "faqUrl": "https://www.cdcm.madrid/ccc/convocatoria-residencias-2027",
+      "artists": [
+        "ITINERIS"
+      ],
+      "alreadySubmitted": [],
+      "formFields": [
+        {
+          "label": "Legal entity / Applicant",
+          "value": "Association DEBO / Marwen Errouine",
+          "required": true
+        },
+        {
+          "label": "Track: Creation (60–75 min world premiere) OR Research (1 mo, €2,500)",
+          "required": true,
+          "note": "Choisir Recherche (2 500 €) ou Nouvelle Création — ne pas déposer Itinéris (35 min)"
+        },
+        {
+          "label": "Choreographer Bio & CV",
+          "field": "bio_long",
+          "required": true
+        },
+        {
+          "label": "Previous Works",
+          "field": "previous_works",
+          "required": true
+        },
+        {
+          "label": "Proposal Synopsis & Technical Team",
+          "field": "lineup",
+          "required": true
+        },
+        {
+          "label": "Video links",
+          "field": "video_1",
+          "required": true
+        },
+        {
+          "label": "Mobility co-funding (Wijhat DL 16/01/2027)",
+          "note": "Aucun voyage/logement couvert par Canal"
+        },
+        {
+          "label": "Contact Name / Email / Phone",
+          "value": "Mohamed Seddik KEKLI · seddik.kekli@gmail.com · +33 6 75 87 17 96",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "auteurs-despaces-2027",
+      "status": "todo",
+      "name": "Auteurs d'espaces 2027 (SACD)",
+      "location": "France (Chalon / Aurillac / ReNAR)",
+      "dates": "Édition 2027",
+      "deadline": "2027-01-11",
+      "deadlineLabel": "11 janv. 2027 (18h Paris)",
+      "urgent": true,
+      "feeStatus": "free",
+      "feeNote": "Portail SACD UNIQUEMENT · 0 € · Œuvres originales créées en 2026+ avec ≤ 5 dates jouées (vérifier éligibilité par projet avant dépôt).",
+      "url": "https://sacd-beaumarchais.fr/fr",
+      "faqUrl": "https://www.artcena.fr/fil-vie-pro/auteurs-despaces-appel-a-projets-2027",
+      "artists": [
+        "ITINERIS",
+        "STREETMAN",
+        "TRANGIS"
+      ],
+      "alreadySubmitted": [],
+      "formFields": [
+        {
+          "label": "Nom du projet / auteur",
+          "field": "name",
+          "required": true
+        },
+        {
+          "label": "Création originale 2026+ et ≤ 5 dates ?",
+          "required": true,
+          "note": "Vérifier date de création & nombre de représentations"
+        },
+        {
+          "label": "Note d'intention / Bio",
+          "field": "bio_long",
+          "required": true
+        },
+        {
+          "label": "Espace public / dispositif technique",
+          "field": "tech",
+          "required": true
+        },
+        {
+          "label": "Équipe / partenaires",
+          "field": "lineup",
+          "required": true
+        },
+        {
+          "label": "Visuels / vidéos / presse",
+          "field": "press_coverage",
+          "note": "STREETMAN : R-045 validation propriétaire obligatoire avant envoi"
+        },
+        {
+          "label": "Contact",
+          "value": "Mohamed Seddik KEKLI · seddik.kekli@gmail.com · +33 6 75 87 17 96",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "latitude-50-2027",
+      "status": "todo",
+      "name": "Latitude 50 — Résidence cirque & arts de la rue 2027/28",
+      "location": "Marchin, Belgique",
+      "dates": "Saison 2027/2028",
+      "deadline": "2027-01-12",
+      "deadlineLabel": "12 janv. 2027 (minuit)",
+      "urgent": true,
+      "feeStatus": "free",
+      "feeNote": "Formulaire en ligne UNIQUEMENT · 0 € · Studio + logement + repas midi couverts ; voyage/cachet à la charge de l'artiste (coupler avec Wijhat DL 16/01).",
+      "url": "https://latitude50.be/residence/venir-en-residence/appels-et-candidatures/",
+      "faqUrl": "https://callopen.art/open-calls/medium/performance/residencies",
+      "artists": [
+        "ITINERIS",
+        "STREETMAN",
+        "TRANGIS"
+      ],
+      "alreadySubmitted": [],
+      "formFields": [
+        {
+          "label": "Nom de la compagnie / projet",
+          "field": "name",
+          "required": true
+        },
+        {
+          "label": "Présentation / bio",
+          "field": "bio_long",
+          "required": true
+        },
+        {
+          "label": "Besoins plateau / espace public",
+          "field": "tech",
+          "required": true
+        },
+        {
+          "label": "Équipe en résidence",
+          "field": "lineup",
+          "required": true
+        },
+        {
+          "label": "Dossier / vidéos / presse",
+          "field": "epk_url",
+          "note": "STREETMAN : R-045 validation propriétaire requise"
+        },
+        {
+          "label": "Financement voyage (ex. Wijhat)",
+          "note": "Voyage non couvert par Latitude 50"
+        },
+        {
+          "label": "Contact",
+          "value": "Mohamed Seddik KEKLI · seddik.kekli@gmail.com · +33 6 75 87 17 96",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "wijhat-2027",
+      "status": "todo",
+      "name": "Wijhat — International Mobility Grants (Culture Resource)",
+      "location": "Multi-pays (MENA → International)",
+      "dates": "Résultats 28 fév. 2027 · Mobilité 2027",
+      "deadline": "2027-01-16",
+      "deadlineLabel": "16 janv. 2027 (16h Beyrouth)",
+      "urgent": false,
+      "feeStatus": "free",
+      "feeNote": "TRANSVERSAL — TOUS LES 11 PROJETS · 0 € · Jusqu'à 7 000 € de mobilité pro (parfait pour cofinancer Binário, ligeti, Canal, Latitude 50, Nástupište ou tournées internationales) · Portail Culture Resource.",
+      "url": "https://mawred.org/artistic-creativity/wijhat/?lang=en",
+      "faqUrl": "https://mawred.org/artistic-creativity/wijhat/?lang=en",
+      "artists": [
+        "ERKEZ",
+        "GULTRAH",
+        "ITINERIS",
+        "AMINE",
+        "C9H13NO3",
+        "CONTRAST",
+        "DENYA",
+        "STREETMAN",
+        "TRANGIS",
+        "DENDRI",
+        "PHOSPHENES"
+      ],
+      "alreadySubmitted": [],
+      "formFields": [
+        {
+          "label": "Applicant / Project Name",
+          "field": "name",
+          "required": true
+        },
+        {
+          "label": "Nationality / Country of Residence",
+          "field": "origin",
+          "required": true
+        },
+        {
+          "label": "Discipline / Genre",
+          "field": "genre",
+          "required": true
+        },
+        {
+          "label": "Artist / Collective Biography",
+          "field": "bio_long",
+          "required": true
+        },
+        {
+          "label": "Host Event / Invitation Letter (outside Tunisia — R-057)",
+          "required": true,
+          "note": "Joindre lettre d'invitation de l'événement / résidence hôte"
+        },
+        {
+          "label": "Number of travellers & travel route",
+          "field": "touring_count",
+          "required": true
+        },
+        {
+          "label": "Mobility budget (up to €7,000)",
+          "note": "Montant exact à valider avec le propriétaire (vols/visas/logement)"
+        },
+        {
+          "label": "Work samples / EPK / Videos / Press",
+          "field": "epk_url",
+          "note": "EPK général 13 p. dispo pour DEBO-0000/0001 ; vérifier droits R-045 pour STREETMAN"
+        },
+        {
+          "label": "Contact Name / Email / Phone",
+          "value": "Mohamed Seddik KEKLI · seddik.kekli@gmail.com · +33 6 75 87 17 96",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "fontevraud-murmures-2027",
+      "status": "todo",
+      "name": "Fontevraud × Trempo « Murmures » 2027",
+      "location": "Abbaye royale de Fontevraud / Nantes, France",
+      "dates": "Création sonore de Noël 2027",
+      "deadline": "2027-01-22",
+      "deadlineLabel": "22 janv. 2027 (minuit)",
+      "urgent": false,
+      "feeStatus": "free",
+      "feeNote": "EMAIL UNIQUEMENT (2 adresses officielles) · 0 € · 3 000 € création + 500 € per diem + 2 000 € tech · Thème obligatoire : œuvre sonore de Noël autour des cloches. Respecter R-001 (brouillon approuvé avant envoi).",
+      "url": "https://philharmoniedeparis.fr/fr/petites-annonces/appels-candidatures/9708-appel-projet-murmures-residence-fontevraud-trempo-2027",
+      "faqUrl": "https://philharmoniedeparis.fr/fr/petites-annonces/appels-candidatures/9708-appel-projet-murmures-residence-fontevraud-trempo-2027",
+      "artists": [
+        "PHOSPHENES",
+        "C9H13NO3"
+      ],
+      "alreadySubmitted": [],
+      "formFields": [
+        {
+          "label": "Artiste / projet",
+          "field": "name",
+          "required": true
+        },
+        {
+          "label": "Note d'intention (œuvre sonore sur les cloches)",
+          "field": "distinctive",
+          "required": true,
+          "note": "Adapter spécifiquement au thème Noël / cloches"
+        },
+        {
+          "label": "Bio & parcours",
+          "field": "bio_long",
+          "required": true
+        },
+        {
+          "label": "Écoutes / vidéos / portfolio",
+          "field": "video_1",
+          "required": true,
+          "note": "Extraits audio/vidéo HD à joindre"
+        },
+        {
+          "label": "Besoins techniques (enveloppe 2 000 €)",
+          "field": "tech"
+        },
+        {
+          "label": "Contact",
+          "value": "Mohamed Seddik KEKLI · seddik.kekli@gmail.com · +33 6 75 87 17 96",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "nastupiste-2027",
+      "status": "todo",
+      "name": "Nástupište 1-12 Open Call 2027 (KVANTUM Festival)",
+      "location": "Topoľčany, Slovaquie",
+      "dates": "Festival KVANTUM 18–20 juin 2027",
+      "deadline": "2027-02-15",
+      "deadlineLabel": "15 fév. 2027",
+      "urgent": false,
+      "feeStatus": "free",
+      "feeNote": "EMAIL (objet : OPEN CALL 2027) · 0 € · PDF : portfolio + CV + description max 300 mots · EN ATTENTE de réponse à notre email du 24/12 (Gmail 1a2a587daa0c18ab : éligibilité Tunisie, lettre soutien, voyage / Wijhat) avant dépôt.",
+      "url": "https://www.nastupiste.sk/open-call-2027-vyzva-na-projekty/",
+      "faqUrl": "https://www.nastupiste.sk/open-call-2027-vyzva-na-projekty/",
+      "artists": [
+        "STREETMAN",
+        "TRANGIS",
+        "PHOSPHENES",
+        "ITINERIS"
+      ],
+      "alreadySubmitted": [],
+      "formFields": [
+        {
+          "label": "Email Subject",
+          "value": "OPEN CALL 2027",
+          "required": true
+        },
+        {
+          "label": "Artist / Project Name",
+          "field": "name",
+          "required": true
+        },
+        {
+          "label": "Description (max 300 words)",
+          "field": "bio_long",
+          "required": true
+        },
+        {
+          "label": "PDF Portfolio + CV",
+          "field": "epk_url",
+          "required": true,
+          "note": "STREETMAN : R-045 validation requise · PHOSPHENES : photos/teaser attendus"
+        },
+        {
+          "label": "Technical / Site requirements",
+          "field": "tech"
+        },
+        {
+          "label": "Contact",
+          "value": "Mohamed Seddik KEKLI · seddik.kekli@gmail.com · +33 6 75 87 17 96",
+          "required": true
+        }
+      ]
+    },
     {
       "id": "tu-jazz-2027",
       "status": "todo",
@@ -923,7 +1692,8 @@
         "ERKEZ",
         "GULTRAH",
         "AMINE",
-        "CONTRAST"
+        "CONTRAST",
+        "DENYA"
       ],
       "alreadySubmitted": [],
       "formFields": [
@@ -1058,7 +1828,8 @@
         "ERKEZ",
         "GULTRAH",
         "AMINE",
-        "CONTRAST"
+        "CONTRAST",
+        "DENYA"
       ],
       "alreadySubmitted": [],
       "formFields": [
@@ -1099,7 +1870,7 @@
           "label": "Played live shows in last 12 months?",
           "field": "played_last_12_months",
           "required": true,
-          "note": "AMINE = Yes · Autres : à confirmer"
+          "note": "AMINE & DENYA (B7L9 14/03/2026) = Yes · Autres : à confirmer"
         },
         {
           "label": "Recent & upcoming live performances",
@@ -1109,7 +1880,7 @@
           "label": "Released music in last 12 months?",
           "field": "released_last_12_months",
           "required": true,
-          "note": "GULTRAH & AMINE = Yes · ERKEZ/CONTRAST : à confirmer"
+          "note": "GULTRAH & AMINE = Yes · DENYA : dernier vérifié = Ija Nahkilek (août 2025), confirmer si sortie 2026 · ERKEZ/CONTRAST : à confirmer"
         },
         {
           "label": "Most recent release(s) (Max 100 words)",
@@ -1155,12 +1926,13 @@
       "deadlineLabel": "28 fév. 2027",
       "urgent": false,
       "feeStatus": "free",
-      "feeNote": "SCAN 21/12 : Google Form direct trouvé ! 0 € · Hébergement + transport local + stipend R12,000 (~€600), PAS DE BILLETS D'AVION (vérifier R-022) · Max 5 sur scène (AMINE=3, CONTRAST=4 OK)",
+      "feeNote": "SCAN 21/12 : Google Form direct trouvé ! 0 € · Hébergement + transport local + stipend R12,000 (~€600), PAS DE BILLETS D'AVION (vérifier R-022) · Max 5 sur scène (AMINE=3, CONTRAST=4, DENYA duo=2 OK)",
       "url": "https://www.themusicimbizo.co.za/perform-at-the-music-imbizo-2027/",
       "faqUrl": "https://www.themusicimbizo.co.za/the-music-imbizo-2027-opens-calls-for-musicians-speakers-and-films/",
       "artists": [
         "AMINE",
-        "CONTRAST"
+        "CONTRAST",
+        "DENYA"
       ],
       "alreadySubmitted": [],
       "formFields": [
@@ -1510,6 +2282,8 @@
     }
   ],
   "excluded": [
+    "ARMC 2027 (Afrique du Sud) — exclu R-022 (0 cachet / 0 voyage international), passé D_EXCLUE dans Supabase le 24/12/2026",
+    "ELLES 2027 (Belgique, DL 15/01/2027) — réservé aux femmes cis/trans & personnes non binaires (Marwen Errouine / ITINERIS non éligible)",
     "PRISMA 16.2027 (Panama) — vérifié FERMÉ le 21/12/2026 sur festivalprisma.com/open-calls-2027 (quota 400 atteint)",
     "5th Dancing Routes Komotini (Grèce) — ITINERIS déposé par email le 21/12/2026 (1a29956af4714dc4)",
     "Festival d5 2027 (France) — ITINERIS déposé par email le 21/12/2026 (1a29956c8ee25c6a)",

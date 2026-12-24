@@ -1,5 +1,5 @@
 {
-  "audit_date": "2026-12-21",
+  "audit_date": "2026-12-24",
   "rules": [
     "Small fee rule (2026-12-21): when a festival pays a small fee (e.g., Departure $100/$150 CAD), submit ONLY Amine Dhouibi in SOLO format (drop bands).",
     "External mandate rule (2026-12-21): asking to submit a group that already sent its dossier confirms the DEBO booking mandate.",
@@ -101,7 +101,8 @@
         "ERKEZ",
         "GULTRAH",
         "AMINE",
-        "CONTRAST"
+        "CONTRAST",
+        "DENYA"
       ],
       "already_submitted": []
     },
@@ -137,7 +138,8 @@
         "ERKEZ",
         "GULTRAH",
         "AMINE",
-        "CONTRAST"
+        "CONTRAST",
+        "DENYA"
       ],
       "already_submitted": []
     },
@@ -156,7 +158,8 @@
       "faq_url": "https://www.themusicimbizo.co.za/the-music-imbizo-2027-opens-calls-for-musicians-speakers-and-films/",
       "artists": [
         "AMINE",
-        "CONTRAST"
+        "CONTRAST",
+        "DENYA"
       ],
       "already_submitted": []
     },

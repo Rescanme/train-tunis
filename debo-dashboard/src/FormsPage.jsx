@@ -86,17 +86,27 @@ function buildRows(artist) {
     { key: "rider_en", label: "Fiche technique / Rider EN", value: artist.rider_url },
     { key: "rider_fr", label: "Fiche technique / Rider FR", value: artist.rider_fr_url },
     { key: "video_1", label: "Vidéo live 1", value: artist.video_1 },
-    { key: "video_2", label: "Vidéo live 2", value: artist.video_2 },
+    { key: "video_2", label: "Vidéo live / clip 2", value: artist.video_2 },
+    { key: "youtube", label: "YouTube (chaîne)", value: artist.youtube_url },
     { key: "spotify", label: "Spotify", value: artist.spotify_url },
     { key: "apple_music", label: "Apple Music", value: artist.apple_music_url },
     { key: "deezer", label: "Deezer", value: artist.deezer_url },
     { key: "bandcamp", label: "Bandcamp", value: artist.bandcamp_url },
     { key: "mp3_folder", label: "Dossier MP3 (Drive)", value: artist.mp3_folder_url },
     { key: "instagram", label: "Instagram", value: artist.instagram_url },
+    { key: "additional_social", label: "Réseau secondaire", value: artist.additional_social },
     { key: "facebook", label: "Facebook", value: artist.facebook_url },
     { key: "photo", label: "Photo presse HD", value: artist.photo_url },
-    { key: "press", label: "Presse", value: artist.press_url },
+    { key: "press", label: "Presse (lien principal)", value: artist.press_url },
+    { key: "press_coverage", label: "Presse / revues", value: artist.press_coverage, multiline: true },
     { key: "website", label: "Site web", value: artist.website_url },
+    { key: "milestone", label: "Prix / distinction / jalon", value: artist.milestone, multiline: true },
+    { key: "latest_release", label: "Dernières sorties", value: artist.latest_release, multiline: true },
+    { key: "recent_shows", label: "Scènes récentes / à venir", value: artist.recent_shows, multiline: true },
+    { key: "distinctive", label: "Ce qui distingue le projet", value: artist.distinctive, multiline: true },
+    { key: "goals", label: "Objectifs 2027", value: artist.goals, multiline: true },
+    { key: "imbizo_goals", label: "Objectifs Music Imbizo", value: artist.imbizo_goals, multiline: true },
+    { key: "additional_comments", label: "Commentaires additionnels", value: artist.additional_comments, multiline: true },
     { key: "contact_name", label: "Contact (nom complet)", value: FORMS_CONTACT.full_name },
     { key: "role_title", label: "Titre / rôle (R-040)", value: artist.role_title },
     { key: "email", label: "Email booking", value: FORMS_CONTACT.email },
@@ -279,13 +289,13 @@ export default function FormsPage() {
       <main className="forms-list">
         <section className="forms-ext-banner">
           <div>
-            <strong>Extension Brave / Chrome v1.2.0 — Tous les champs scannés (21/12)</strong>
+            <strong>Extension Brave / Chrome v1.2.1 — 11 projets · 22 opportunités · 50 packs (24/12)</strong>
             <p>
-              Remplit Musikfest, Departure (<strong>SOLO</strong>), Great Escape, Music Imbizo, Winnipeg &amp; T.U. Jazz (radios factuels, bios 100 mots, Confirm Email, relations). 0 auto-submit (R-001).
+              Synchronisée avec <code>forms-data.json</code> (DENYA enrichi : Micro d&apos;Or 2023, Musikfest, Great Escape, Music Imbizo, Wijhat). 0 auto-submit (R-001).
             </p>
           </div>
           <a href="/debo-autofill-ext.zip" download className="forms-open-btn">
-            Télécharger v1.2.0
+            Télécharger v1.2.1
           </a>
         </section>
 
@@ -409,12 +419,6 @@ export default function FormsPage() {
                   );
                 })}
               </div>
-
-              {artist?.warning && (
-                <div className="forms-mp3-missing" style={{ marginBottom: 10 }}>
-                  <AlertTriangle size={14} /> <span>{artist.warning}</span>
-                </div>
-              )}
 
               <div className="forms-actions-row">
                 <button
