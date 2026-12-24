@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.0.1",
   "updated_at": "2026-12-24",
   "contact": {
     "full_name": "Mohamed Seddik KEKLI",
@@ -417,24 +417,29 @@
       "bio_100": "Born in 2021 during the Carthage Music Days, DENYA unites vocalist Mohamed Ali 'Dali' Chebil and ney/kawala player Mohamed Ben Salha around Tunisian musical heritage, Sufi traditions, and contemporary arrangements. They craft intimate, resonant live performances where poetic Arabic vocals and wind instruments breathe freely. Their 8-track debut album DENYA (2023) was followed by the single Malla Raha (2025) and presented on stages including the Hammamet International Festival.",
       "epk_url": "https://debo-dashboard.vercel.app/epk/denya-epk.pdf",
       "video_1": "https://www.youtube.com/watch?v=BR9M0wouxOk",
-      "music_link_1": "https://open.spotify.com/track/4cC3glt9uAoqRy14O8C1qT",
+      "video_2": "https://www.youtube.com/watch?v=JsBEnQfZ5s0",
+      "music_link_1": "https://open.spotify.com/intl-fr/artist/03BgaCpEKpepM1iykl4C5l",
       "music_link_2": "https://www.deezer.com/us/album/410901917",
-      "spotify_url": "https://open.spotify.com/track/4cC3glt9uAoqRy14O8C1qT",
-      "deezer_url": "https://www.deezer.com/us/album/410901917",
+      "spotify_url": "https://open.spotify.com/intl-fr/artist/03BgaCpEKpepM1iykl4C5l",
+      "apple_music_url": "https://music.apple.com/us/artist/dali-chebil/1208493227",
+      "deezer_url": "https://www.deezer.com/en/artist/12240142",
+      "instagram_url": "https://www.instagram.com/dali.chebil/",
+      "main_social": "https://www.instagram.com/dali.chebil/",
       "facebook_url": "https://www.facebook.com/people/Dali-Chebil-%D9%85%D8%AD%D9%85%D8%AF-%D8%B9%D9%84%D9%8A-%D8%B4%D8%A8%D9%8A%D9%84/100089125561063/",
-      "press_url": "https://www.cmam.tn/activite/en/184/DENYA.html",
-      "website_url": "https://debo-dashboard.vercel.app/epk/denya-epk.pdf",
-      "latest_release": "DENYA (8-track album, 25 Feb 2023, 4975976 Records DK2) · Malla Raha (11 Mar 2025, Dali Chebil).",
-      "recent_shows": "Festival International de Hammamet (4 Aug 2023, CCIH) · Les Nuits du Musée de Sousse (27 Aug 2023) · DENYA album release at Théâtre Le 4e Art (7 Apr 2023) & Place Halfaouine / TNT Illuminations (9 Apr 2023) · Institut Français de Tunisie — Layali Ramadan (15 Apr 2022) · Cité de la Culture · Ennejma Ezzahra.",
-      "press_coverage": "Festival de Hammamet: https://www.festivaldehammamet.com/fr/programme/dali_chebil_et_mohamed_ben_salha_denya | La Presse / Arab News (31 Mar 2023): https://www.arabnews.fr/mosaique/denya-de-dali-chebil-modernite-et-innovation-364491 | Tekiano (24 Aug 2023 — Sousse): https://www.tekiano.com/2023/08/24/la-manifestation-les-nuits-du-musee-a-sousse-de-retour-du-26-au-31-aout-2023-programme/",
+      "press_url": "https://kapitalis.com/tunisie/2023/03/12/le-palmares-de-la-21e-edition-du-festival-de-la-chanson-tunisienne/",
+      "website_url": "https://denya-project.com/",
+      "milestone": "1st Prize Micro d'Or (Golden Microphone, Nouveaux genres) for 'Mreya' at the 21st Festival de la Chanson Tunisienne (12 Mar 2023). ~4.4k monthly Spotify listeners.",
+      "latest_release": "Ija Nahkilek (single, 3 Aug 2025) · Malla Raha (DENYA single, 11 Mar 2025, comp. Mohamed Ben Salha, lyrics Syrine Chekili) · Rohmaka (1 Mar 2025) · Ana Nmout Alik (14 Feb 2024) · DENYA (8-track album, 25 Feb 2023, Studio 8 Radio Nationale Tunisienne).",
+      "recent_shows": "B7L9 Art Centre — Ramadan Nights (La Marsa, Tunis, 14 Mar 2026) · Festival International de Hammamet (4 Aug 2023, CCIH) · Les Nuits du Musée de Sousse (27 Aug 2023) · DENYA album release at Théâtre Le 4e Art (7 Apr 2023) & Place Halfaouine / TNT Illuminations (9 Apr 2023) · Institut Français de Tunisie — Layali Ramadan (15 Apr 2022) · CCIH Rencontres (8 Oct 2021) · Cité de la Culture · Ennejma Ezzahra.",
+      "press_coverage": "Kapitalis (12 Mar 2023 — Micro d'Or 1st Prize): https://kapitalis.com/tunisie/2023/03/12/le-palmares-de-la-21e-edition-du-festival-de-la-chanson-tunisienne/ | Tekiano (26 Feb 2026 — B7L9): https://www.tekiano.com/2026/02/26/soirees-ramadanesques-a-bhar-lazreg-ramadan-nights-at-b7l9/ | Festival de Hammamet: https://www.festivaldehammamet.com/fr/programme/dali_chebil_et_mohamed_ben_salha_denya | La Presse / Arab News (31 Mar 2023): https://www.arabnews.fr/mosaique/denya-de-dali-chebil-modernite-et-innovation-364491 | Univers News (6 Aug 2023): https://universnews.tn/la-pluie-na-pas-arrete-le-spectacle-denya-au-festival-dhammamet/ | WMC (7 Oct 2021): https://www.webmanagercenter.com/2021/10/07/473498/rencontres-de-la-musique-tunisienne-au-ccih-denya-de-dali-chebil-et-mohamed-ben-salha/",
       "mp3_files": [],
       "missing_assets": [
-        "MP3 audio",
-        "Instagram / TikTok officiels DENYA",
-        "Photos presse HD >1 MB",
-        "Line-up exact en tournée"
+        "MP3 audio (si formulaire l'exige)",
+        "Instagram / Facebook dédiés au projet DENYA (@dali.chebil perso trouvé)",
+        "Line-up exact en tournée (duo vs 7–8 musiciens)",
+        "Vérifier denya-project.com (HTTP 500 le 24/12)"
       ],
-      "warning": "Liens YT/Spotify/Deezer trouvés — MP3, Instagram DENYA et photos HD encore à recevoir."
+      "warning": "Enrichi le 24/12 : Micro d'Or 2023, Spotify (4,4k), Apple Music, Deezer, YT, @dali.chebil, B7L9 2026. Ne pas confondre avec l'homonyme DJ @dali_chebili. Vérifier denya-project.com (HTTP 500) avant envoi."
     },
     "DENDRI": {
       "key": "DENDRI",

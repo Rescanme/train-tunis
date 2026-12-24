@@ -81,15 +81,34 @@ Sources publiques vérifiées uniquement. Respect strict des règles internes : 
   - https://oazis.app/en/event/slim-abida-quintet-contrast-paris-2027-03-24-3
   - https://www.lapresse.tn/2026/10/29/tuni-jazz-2026-le-jazz-retrouve-les-remparts-de-ghar-el-melh
 
-## 7. DEBO-0007 — DENYA (Dali Chebil & Mohamed Ben Salha)
-- **Album *Denya*** : sorti numériquement et en live au **4e Art (Tunis)** le **7 avril 2023**, puis **Place Halfaouine** (*Illuminations*, TNT, 9 avril 2023).
-- **Parcours scènes majeures** : **Festival International de Hammamet** (4 août 2023, CCIH), **Les Nuits du Musée de Sousse** (11e éd., 27 août 2023), **IFT Tunis — Layali Ramadan** (15 avril 2022), Cité de la Culture, Ennejma Ezzahra.
-- **Crédits confirmés** : **Dali (Mohamed Ali) Chebil** (composition, voix), **Mohamed Ben Salha** (composition, arrangements, nây/kawala), textes de **Syrine Chekili** (aussi orthographié Chebil dans une fiche festival), **Raoudha Abdallah**, **Kamel Taghouti**. Formation élargie sur scène : **Hedi Fahem** (guitare), **Outail Maouia** (violon), **Ali Ben Khalifa** (basse), **Ala Ben Fguira / Chokri Daii** (clavier/piano), **Kais Bourguiba** (percussions), **Mohamed Khachnaoui** (batterie).
+## 7. DEBO-0007 — DENYA (Dali Chebil & Mohamed Ben Salha) *(enrichi le 24/12/2026)*
+- **Distinction majeure vérifiée** : **1er Prix « Micro d'Or » (Golden Microphone)** — compétition *Nouveaux genres* — au **21e Festival de la Chanson Tunisienne (12 mars 2023)** pour ***Mreya*** (voix : Mohamed Ali *Dali* Chebil, paroles : **Syrine Chekili** / *Cyrine Chkili*, musique & arrangements : Mohamed Ben Salha).
+- **Discographie vérifiée (2023–2025)** :
+  - **Album *DENYA*** (25 fév. 2023, 8 titres, 33:26, `4975976 Records DK2`, enregistré au **Studio 8 — Radio Nationale Tunisienne**, mixé par **Sofiene Ayari** & Ibrahim Gafsia, masterisé par Atef Dhrira) : *Intro*, *Denya*, *Jaret*, *Mreya*, *Kothrou*, *Hbiba* (paroles Kamel Taghouti), *Mek Soltan*, *Zanqa*. Live sortie au **4e Art** (7 avril 2023) & **Place Halfaouine** (*Illuminations*, TNT, 9 avril 2023).
+  - **Singles récents** : *Ana Tmanit* (25 fév. 2023, texte Raoudha Abdallah), *El Hob eli Kweni* feat. Eya Daghnouj (OST, 20 nov. 2023), *Ana Nmout Alik* (14 fév. 2024, texte Syrine Chekili, comp. Amine Bouhafa), ***Rohmaka*** (1er mars 2025), ***Malla Raha*** (11 mars 2025, **DENYA**, texte Syrine Chekili, comp. Mohamed Ben Salha), ***Ija Nahkilek*** (3 août 2025).
+- **Parcours scènes vérifiées** : **Rencontres de la musique tunisienne — CCIH** (création *Denya*, 8 oct. 2021), **IFT Tunis — Layali Ramadan** (15 avril 2022), **57e Festival International de Hammamet** (4 août 2023), **Les Nuits du Musée de Sousse** (11e éd., 27 août 2023), **B7L9 Art Centre — Ramadan Nights** (La Marsa, **14 mars 2026**), Cité de la Culture, Ennejma Ezzahra (CMAM).
+- **Résolution des doutes de crédits** :
+  - **Parolière** : **Syrine Chekili** (aussi *Cyrine Chkili*) — confirmée sur Deezer, CMAM, WMC, Teskerti, Kapitalis, Mosaïque FM, Tekiano et YouTube (*« Syrine Chebil »* sur la fiche Hammamet = simple coquille).
+  - **Claviers / piano** : **les deux ont joué** — **Ala Ben Fguira** (album *DENYA* + Hammamet 4 août 2023) **et** **Chokri Daii** (sortie d'album 4e Art 7 avril 2023 + piano à Hammamet 4 août 2023).
+  - **Autres musiciens** : Hedi Fahem / Wacim Ghadhab (guitare), Outail Maouia (violon), Ali Ben Khalifa (basse), Kais Bourguiba / Bechir Neffati (percussions), Mohamed Khachnaoui (batterie).
+- **Liens officiels vérifiés** :
+  - Spotify : https://open.spotify.com/intl-fr/artist/03BgaCpEKpepM1iykl4C5l *(~4,4k auditeurs mensuels)*
+  - Apple Music : https://music.apple.com/us/artist/dali-chebil/1208493227 · Mohamed Ben Salha : https://music.apple.com/fr/artist/mohamed-ben-salha/592174103
+  - Deezer : https://www.deezer.com/en/artist/12240142 · Album *DENYA* : https://www.deezer.com/us/album/410901917
+  - YouTube : https://www.youtube.com/channel/UCQNiZbKTta_k2iLPkSUK5RA · *Mreya* : https://www.youtube.com/watch?v=JsBEnQfZ5s0 · *Malla Raha* : https://www.youtube.com/watch?v=BR9M0wouxOk
+  - Instagram Dali : https://www.instagram.com/dali.chebil/ *(⚠️ ne pas confondre avec l'homonyme DJ `@dali_chebili`)*
+  - Site officiel indexé : https://denya-project.com/ *(⚠️ HTTP 500 lors du fetch direct le 24/12/2026 — vérifier avant envoi externe)*
 - **Sources** :
+  - https://kapitalis.com/tunisie/2023/03/12/le-palmares-de-la-21e-edition-du-festival-de-la-chanson-tunisienne/
+  - https://www.mosaiquefm.net/fr/musique-tunisie-monde/1143596/palmares-de-la-21eme-edition-du-festival-de-la-chanson-tunisienne
+  - https://www.tekiano.com/2026/02/26/soirees-ramadanesques-a-bhar-lazreg-ramadan-nights-at-b7l9/
+  - https://www.webmanagercenter.com/2021/10/07/473498/rencontres-de-la-musique-tunisienne-au-ccih-denya-de-dali-chebil-et-mohamed-ben-salha/
+  - https://universnews.tn/la-pluie-na-pas-arrete-le-spectacle-denya-au-festival-dhammamet/
   - https://www.festivaldehammamet.com/fr/programme/dali_chebil_et_mohamed_ben_salha_denya
   - https://www.arabnews.fr/mosaique/denya-de-dali-chebil-modernite-et-innovation-364491
   - https://www.teskerti.tn/evenement/denya-concert-de-sortie-dalbum-07-avril/
   - https://www.tekiano.com/2023/08/24/la-manifestation-les-nuits-du-musee-a-sousse-de-retour-du-26-au-31-aout-2023-programme/
+  - https://www.cmam.tn/activite/en/184/DENYA.html
 
 ## 8. DEBO-0008 — STREETMAN
 - **Couverture presse internationale majeure** :
