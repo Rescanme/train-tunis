@@ -69,6 +69,12 @@ Canonical machine-readable rules live in Supabase `public.debo_agent_skills` (`p
    python3 tools/check_drift.py --brief /tmp/brief.json --skills /tmp/skills.json --dropbox-agents /tmp/dbx_AGENTS.md
    ```
    Flags `openrouter-proxy` context overflow (`> MAX_CONTEXT_CHARS`), missing projects, `bucket_drift` alerts, urgent unverified primary sources, stale skill markers, and Dropbox mirror hash mismatch.
+4. **Spreadsheet snapshot export (read-only replacement for manual `PILOTAGE.xlsx` syncing):**
+   ```bash
+   /tmp/debo_venv/bin/python tools/export_pilotage_xlsx.py \
+     --projects /tmp/projects.json --opportunities /tmp/opportunities.json \
+     --decisions /tmp/decisions.json --out /tmp/DEBO_PILOTAGE_EXPORT.xlsx
+   ```
 
 ## 4. Quick Environment Facts
 - **Supabase:** `debo-social`, `project_ref: mkgchdikgoqsignweogp` (`eu-west-3`). Always pass `project_ref` to `execute_query`.
