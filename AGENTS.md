@@ -1,5 +1,7 @@
 # DEBO JumpOff System — Agent Operating Rules (`AGENTS.md`)
 
+> **#0 BIGGEST RULE — Communication style (`R-062`, 2026-12-24):** Always answer the owner **directly, briefly, and in plain language**. Skip heavy technical detail unless explicitly asked.
+
 **Read this file first before touching emails, EPKs/PDFs, opportunities, or project statuses.**
 Canonical machine-readable rules live in Supabase `public.debo_agent_skills` (`project_ref: mkgchdikgoqsignweogp`, EU-west-3). Human mirrors live in `docs/` and Dropbox `/DEBO JumpOff System/01 Pilotage/`.
 
