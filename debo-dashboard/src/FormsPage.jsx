@@ -82,6 +82,9 @@ function buildRows(artist) {
     { key: "fee", label: "Cachet indicatif", value: artist.fee },
     { key: "tech", label: "Technique / backline", value: artist.tech },
     { key: "epk", label: "EPK PDF (URL)", value: artist.epk_url },
+    { key: "epk_general", label: "EPK général DEBO (FR/EN, 13 p.)", value: artist.epk_general_url },
+    { key: "rider_en", label: "Fiche technique / Rider EN", value: artist.rider_url },
+    { key: "rider_fr", label: "Fiche technique / Rider FR", value: artist.rider_fr_url },
     { key: "video_1", label: "Vidéo live 1", value: artist.video_1 },
     { key: "video_2", label: "Vidéo live 2", value: artist.video_2 },
     { key: "spotify", label: "Spotify", value: artist.spotify_url },
@@ -220,7 +223,7 @@ export default function FormsPage() {
             <img src="/debo-logo.png" alt="DEBO" className="forms-logo" />
             <div>
               <h1>Formulaires 2027</h1>
-              <p className="forms-sub">Copier 1-clic sur mobile ou PC · 0 script · Audit Gmail 21/12</p>
+              <p className="forms-sub">Copier 1-clic sur mobile ou PC · 11 projets · Audit Supabase &amp; Gmail 24/12</p>
             </div>
           </div>
           <a href="/" className="forms-back-btn">
@@ -260,14 +263,14 @@ export default function FormsPage() {
         </div>
 
         <div className="forms-filters artists">
-          {["ALL", "ERKEZ", "GULTRAH", "AMINE", "CONTRAST", "ITINERIS"].map((ak) => (
+          {["ALL", "ERKEZ", "GULTRAH", "ITINERIS", "AMINE", "C9H13NO3", "CONTRAST", "DENYA", "STREETMAN", "TRANGIS", "DENDRI", "PHOSPHENES"].map((ak) => (
             <button
               key={ak}
               type="button"
               className={`f-chip ${artistFilter === ak ? "active" : ""}`}
               onClick={() => setArtistFilter(ak)}
             >
-              {ak === "ALL" ? "Tous les projets" : ak}
+              {ak === "ALL" ? "Tous les projets (11)" : ak}
             </button>
           ))}
         </div>
@@ -406,6 +409,12 @@ export default function FormsPage() {
                   );
                 })}
               </div>
+
+              {artist?.warning && (
+                <div className="forms-mp3-missing" style={{ marginBottom: 10 }}>
+                  <AlertTriangle size={14} /> <span>{artist.warning}</span>
+                </div>
+              )}
 
               <div className="forms-actions-row">
                 <button

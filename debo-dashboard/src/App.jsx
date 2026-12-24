@@ -867,7 +867,7 @@ export default function App() {
       {tab === "search" && (
         <div className="stack">
           <section className="card">
-            <h2 className="card-title"><Search size={18} /> Recherche web gratuite v10 (`web-search`)</h2>
+            <h2 className="card-title"><Search size={18} /> Recherche web gratuite (web-search v13)</h2>
             <p className="card-desc">
               Mode <strong>Deep (Fusion 3 moteurs)</strong> : interroge <strong>Exa + Tavily + Firecrawl v2 en parallèle</strong> avec déduplication URL & classement consensus. Cache Supabase <strong>24h</strong> pour économiser les quotas.
             </p>
@@ -1077,7 +1077,7 @@ export default function App() {
       {tab === "graphisme" && (
         <div className="grid-2">
           <section className="card">
-            <h2 className="card-title"><ImageIcon size={18} /> Studio Graphisme (`generate-image`)</h2>
+            <h2 className="card-title"><ImageIcon size={18} /> Studio Graphisme (generate-image v11)</h2>
             <p className="card-desc">
               Génération d’image finale gratuite via <strong>Cloudflare Workers AI (`FLUX.1 [schnell]`)</strong> — 10 000 Neurons/jour.
             </p>
@@ -1178,17 +1178,17 @@ export default function App() {
         <div className="stack">
           <div className="stats-grid">
             <div className="stat-card">
-              <div className="stat-label">Texte / Agents (`openrouter-proxy` v25 + brain)</div>
+              <div className="stat-label">Texte / Agents (openrouter-proxy v25 + brain)</div>
               <div className="stat-value">6 fournisseurs</div>
               <div className="stat-sub">OpenRouter → NVIDIA NIM → Groq×2 → Gemini×3 → Cloudflare → Mistral</div>
             </div>
             <div className="stat-card">
-              <div className="stat-label">Images (`generate-image` v11)</div>
+              <div className="stat-label">Images (generate-image v11)</div>
               <div className="stat-value">10 000 Neurons / j</div>
               <div className="stat-sub">Cloudflare FLUX.1 [schnell] (~170 images 1024²)</div>
             </div>
             <div className="stat-card">
-              <div className="stat-label">Recherche (`web-search` v13)</div>
+              <div className="stat-label">Recherche (web-search v13)</div>
               <div className="stat-value">Fusion + Scrape</div>
               <div className="stat-sub">Exa + Tavily + Firecrawl v2 + r.jina.ai + cache 24h</div>
             </div>
@@ -1267,8 +1267,8 @@ export default function App() {
               <table>
                 <thead>
                   <tr>
-                    <th>Agent (`role_id`)</th>
-                    <th>Modèle principal (`:free`)</th>
+                    <th>Agent (role_id)</th>
+                    <th>Modèle principal (:free)</th>
                     <th>Secours</th>
                     <th>Temp. / Max</th>
                   </tr>

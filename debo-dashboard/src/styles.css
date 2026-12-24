@@ -309,15 +309,19 @@ textarea {
 
 .tabs {
   display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 6px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
   margin: 18px 0;
+  padding-bottom: 2px;
 }
 
 .tab-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
   background: var(--bg-elev);
   border: 1px solid var(--border);
   color: var(--text-muted);
