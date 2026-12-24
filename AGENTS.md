@@ -4,6 +4,12 @@
 Canonical machine-readable rules live in Supabase `public.debo_agent_skills` (`project_ref: mkgchdikgoqsignweogp`, EU-west-3). Human mirrors live in `docs/` and Dropbox `/DEBO JumpOff System/01 Pilotage/`.
 
 ## 1. Mandatory Pre-Flight Read Order
+0. **Single live brain boot (2026-12-24 — run FIRST in every session):**
+   ```sql
+   SELECT * FROM public.v_debo_context_brief;
+   ```
+   Returns all 12 verified project records (`public.debo_projects`: `DEBO-0000`..`DEBO-0011`), all active owner decisions (`public.debo_decisions_log`), live opportunity bucket counts, top upcoming deadlines, and automatic drift alerts (e.g. excluded-in-notes vs. DB bucket mismatch) in **one query**.
+   - **Rule for recording new facts/decisions:** always insert/update `public.debo_projects` or `public.debo_decisions_log` (single live source of truth) — never rely on Markdown uploads alone.
 1. **Before writing or updating ANY email draft:**
    - Query Supabase `public.debo_agent_skills` for `skill_id = 'booking-email-debo'` (and `humanizer` for external outreach).
    - Read the relevant verified project dossier in `docs/` (e.g. `docs/DEEP_RESEARCH_DEBO_0000_2026-12-23.md`, `docs/DEEP_RESEARCH_11_PROJETS_2026-12-23.md`, `docs/DEEP_RESEARCH_DEBO_0003_MARWEN_ERROUINE_2026-12-24.md`) to understand context — **do NOT dump internal history/bios into the email**.
