@@ -62,6 +62,13 @@ Canonical machine-readable rules live in Supabase `public.debo_agent_skills` (`p
    # Add extra stale strings with: --forbid "old phrase 1" --forbid "old phrase 2"
    ```
    Also render changed pages to PNG with PyMuPDF and inspect them visually.
+3. **After syncing rules, projects, or opportunities across Supabase / Git / Dropbox:**
+   ```bash
+   python3 tools/check_drift.py
+   # With live Supabase JSON exports & downloaded Dropbox AGENTS.md:
+   python3 tools/check_drift.py --brief /tmp/brief.json --skills /tmp/skills.json --dropbox-agents /tmp/dbx_AGENTS.md
+   ```
+   Flags `openrouter-proxy` context overflow (`> MAX_CONTEXT_CHARS`), missing projects, `bucket_drift` alerts, urgent unverified primary sources, stale skill markers, and Dropbox mirror hash mismatch.
 
 ## 4. Quick Environment Facts
 - **Supabase:** `debo-social`, `project_ref: mkgchdikgoqsignweogp` (`eu-west-3`). Always pass `project_ref` to `execute_query`.
