@@ -1,4 +1,4 @@
-// Supabase Edge Function: openrouter-proxy (v25 — ZERO-DEPENDENCY, ES256-safe auth, FREE-ONLY 6-PROVIDER FAILOVER, DEBO SKILLS + LIVE BRAIN)
+// Supabase Edge Function: openrouter-proxy (v26 — ZERO-DEPENDENCY, ES256-safe auth, FREE-ONLY 6-PROVIDER FAILOVER, DEBO SKILLS + LIVE BRAIN, MAX_CONTEXT_CHARS=8000)
 // No external imports (fixes Supabase BOOT_ERROR completely).
 // Validates user JWT directly via GoTrue GET /auth/v1/user.
 // Automatically injects:
@@ -37,7 +37,7 @@ const CONTEXT_TIMEOUT_MS = 3_000;
 const MAX_SKILLS_DEFAULT = 2;
 const MAX_SKILLS_EXPLICIT = 3;
 const MAX_SKILLS_CHARS = 2600;
-const MAX_CONTEXT_CHARS = 6000;
+const MAX_CONTEXT_CHARS = 8000;
 const ALLOWED_ROLES = new Set(["system", "user", "assistant"]);
 const ALLOWED_PROVIDERS = new Set(["openrouter", "nvidia", "groq", "gemini", "cloudflare", "mistral"]);
 

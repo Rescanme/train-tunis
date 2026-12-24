@@ -1,14 +1,17 @@
 # DEBO JumpOff System — Agent Operating Rules (`AGENTS.md`)
 
 > **#0 BIGGEST RULE — Communication style (`R-062`, 2026-12-24):** Always answer the owner **directly, briefly, and in plain language**. Skip heavy technical detail unless explicitly asked.
+> **#0b Deletion safety (`R-063`, 2026-12-24):** **Never delete any file in Dropbox (or legacy master files such as `LIRE_EN_PREMIER.md` / `PILOTAGE.xlsx`) without explicit owner approval**, and always inspect & preserve any unique content first.
 
-**Read this file first before touching emails, EPKs/PDFs, opportunities, or project statuses.**
+**Read `START_HERE.md` (repo root / Dropbox `/DEBO JumpOff System/START_HERE.md`) and this file first before touching emails, EPKs/PDFs, opportunities, or project statuses.**
 Canonical machine-readable rules live in Supabase `public.debo_agent_skills` (`project_ref: mkgchdikgoqsignweogp`, EU-west-3). Human mirrors live in `docs/` and Dropbox `/DEBO JumpOff System/01 Pilotage/`.
 
 ## 1. Mandatory Pre-Flight Read Order
 0. **Single live brain boot (2026-12-24 — run FIRST in every session):**
    ```sql
    SELECT * FROM public.v_debo_context_brief;
+   -- Full counts & system snapshot (service_role only):
+   SELECT public.get_system_bootstrap();
    ```
    Returns all 12 verified project records (`public.debo_projects`: `DEBO-0000`..`DEBO-0011`), all active owner decisions (`public.debo_decisions_log`), live opportunity bucket counts, top upcoming deadlines, and automatic drift alerts (e.g. excluded-in-notes vs. DB bucket mismatch) in **one query**.
    - **Rule for recording new facts/decisions:** always insert/update `public.debo_projects` or `public.debo_decisions_log` (single live source of truth) — never rely on Markdown uploads alone.
@@ -80,7 +83,7 @@ Canonical machine-readable rules live in Supabase `public.debo_agent_skills` (`p
 
 ## 4. Quick Environment Facts
 - **Supabase:** `debo-social`, `project_ref: mkgchdikgoqsignweogp` (`eu-west-3`). Always pass `project_ref` to `execute_query`.
-- **Live brain edge function:** `supabase/functions/openrouter-proxy/index.ts` (deployed `v25`, auto-injects `public.v_debo_context_brief` + `public.debo_agent_skills`; opt out with `use_live_context: false`).
+- **Live brain edge function:** `supabase/functions/openrouter-proxy/index.ts` (live `v25`, `MAX_CONTEXT_CHARS=6000`; raised locally to `v26` / `8000`, pending deploy; auto-injects `public.v_debo_context_brief` + `public.debo_agent_skills`; opt out with `use_live_context: false`).
 - **Official logo asset:** `debo-dashboard/public/debo-logo.png` (`1647×881` RGBA transparent red stencil).
 - **Python PDF tooling:** `/tmp/debo_venv/bin/python` has `pymupdf` (`fitz`) and `openpyxl`. No `weasyprint`, `playwright`, or `PIL`.
 - **Git hygiene:** Stay on the assigned session branch. Never commit secrets, generated temp PDFs, or unrelated untracked assets.
