@@ -27,9 +27,22 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_CATALOG = REPO_ROOT / "tools" / "data" / "opportunities-catalog.json"
+DEFAULT_CATALOG = REPO_ROOT / "tools" / "data" / "opportunities-dedupe.json"
+DEFAULT_FALLBACK_CATALOG = REPO_ROOT / "tools" / "data" / "opportunities-catalog.json"
 DEFAULT_OUT_DIR = REPO_ROOT / "tools" / "out"
 DEFAULT_SEARCH_URL = "https://mkgchdikgoqsignweogp.supabase.co/functions/v1/web-search"
+DEFAULT_LLM_URL = "https://mkgchdikgoqsignweogp.supabase.co/functions/v1/openrouter-proxy"
+
+# #1 Country targeting (Serper Google gl/hl) per language — prioritizes FR/BE, EU, MENA, LATAM
+LANG_LOCALES: dict[str, list[tuple[str, str]]] = {
+    "en": [("gb", "en"), ("be", "en")],
+    "fr": [("fr", "fr"), ("be", "fr")],
+    "es": [("es", "es"), ("co", "es")],
+    "de": [("de", "de")],
+    "pt": [("br", "pt"), ("pt", "pt")],
+    "it": [("it", "it")],
+    "ar": [("ma", "ar"), ("lb", "ar"), ("eg", "ar")],
+}
 
 HUB_DOMAINS: dict[str, list[str]] = {
     "global": [
@@ -359,19 +372,64 @@ def normalize_name(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", (name or "").lower()).strip()
 
 
-def load_dedupe_index(catalog_path: Path) -> tuple[set[str], set[str]]:
+def load_dedupe_index(catalog_path: Path) -> tuple[set[str], set[str], dict[str, str]]:
+    """Loads full DB dedupe index (157+ rows incl. closed & D_EXCLUE)."""
     urls: set[str] = set()
     names: set[str] = set()
-    if not catalog_path.exists():
-        return urls, names
-    data = json.loads(catalog_path.read_text(encoding="utf-8"))
-    for opp in data.get("opportunities", []):
-        if opp.get("url_apply"):
-            urls.add(normalize_url(opp["url_apply"]))
-        opp_name = opp.get("opportunity_name") or opp.get("nom")
-        if opp_name:
-            names.add(normalize_name(opp_name))
-    return urls, names
+    meta: dict[str, str] = {}
+    paths = [catalog_path]
+    if catalog_path == DEFAULT_CATALOG and DEFAULT_FALLBACK_CATALOG.exists():
+        paths.append(DEFAULT_FALLBACK_CATALOG)
+    for p in paths:
+        if not p.exists():
+            continue
+        data = json.loads(p.read_text(encoding="utf-8"))
+        for opp in data.get("opportunities", []):
+            bucket = opp.get("bucket") or "UNKNOWN"
+            if opp.get("url_apply"):
+                nu = normalize_url(opp["url_apply"])
+                urls.add(nu)
+                meta[nu] = bucket
+            opp_name = opp.get("opportunity_name") or opp.get("nom")
+            if opp_name:
+                nn = normalize_name(opp_name)
+                names.add(nn)
+                meta[nn] = bucket
+            dk = opp.get("dedupe_key", "")
+            if dk:
+                slug = normalize_name(dk.split("|")[0])
+                if len(slug) >= 6:
+                    names.add(slug)
+                    meta[slug] = bucket
+    return urls, names, meta
+
+
+STOP_WORDS = {"the", "and", "for", "les", "des", "del", "de", "la", "le", "du", "et", "of", "in", "on", "open", "call", "festival", "fest", "residency", "residence", "residences", "residencias", "international", "intl", "art", "arts", "music", "musique", "2025", "2026", "2027", "2028"}
+
+
+def _sig_tokens(norm_str: str) -> set[str]:
+    return {w for w in norm_str.split() if len(w) >= 4 and w not in STOP_WORDS}
+
+
+def is_known_dupe(title: str, url: str, known_urls: set[str], known_names: set[str]) -> bool:
+    nu = normalize_url(url)
+    if nu and nu in known_urls:
+        return True
+    nn = normalize_name(title)
+    if not nn:
+        return False
+    if nn in known_names:
+        return True
+    for kn in known_names:
+        if len(kn) >= 10 and kn in nn:
+            return True
+    tt = _sig_tokens(nn)
+    if len(tt) >= 2:
+        for kn in known_names:
+            kt = _sig_tokens(kn)
+            if len(kt) >= 2 and len(tt & kt) / min(len(tt), len(kt)) >= 0.65 and len(tt & kt) >= 2:
+                return True
+    return False
 
 
 def build_queries(
@@ -399,11 +457,15 @@ def build_queries(
                 else:
                     intent = intents[0] if stage_num == 1 else (intents[1] if len(intents) > 1 else intents[0])
                 q = f"{term} {intent}".strip()
+                locales = LANG_LOCALES.get(lang, [("us", "en")])
+                gl, hl = locales[0]
                 out.append({
                     "track": track.slug,
                     "stage": stage_num,
                     "stage_label": stage_label,
                     "lang": lang,
+                    "gl": gl,
+                    "hl": hl,
                     "query": q,
                     "include_domains": [],
                 })
@@ -415,6 +477,8 @@ def build_queries(
                     "stage": stage_num,
                     "stage_label": stage_label,
                     "lang": "en-hubs",
+                    "gl": "fr",
+                    "hl": "en",
                     "query": f"{seed} open call residency 2027",
                     "include_domains": hubs,
                 })
@@ -471,6 +535,42 @@ def call_web_search(endpoint: str, token: str, payload: dict[str, Any]) -> dict[
         return {"error": str(e)}
 
 
+def ai_extract_call(llm_url: str, token: str, lead: dict[str, Any], markdown: str) -> dict[str, Any] | None:
+    """#3 Structured JSON extractor via Supabase openrouter-proxy."""
+    prompt = (
+        "Extract factual open-call metadata from the scraped page below. Return ONLY valid JSON with keys:\n"
+        '{"opportunity_name":"","organisateur":"","zone":"FR_BE|EUROPE|MONDE_ARABE|AFRIQUE|AMERIQUE_DU_SUD|AMERIQUE_DU_NORD|ASIE_OCEANIE|UNKNOWN",'
+        '"pays":"","ville":"","echeance":"YYYY-MM-DD|null","application_fee_status":"FREE|PAID|UNKNOWN",'
+        '"cachet_travel_status":"CONFIRMED|PARTIAL|NONE|UNKNOWN","tunisia_eligible":"YES|NO|UNKNOWN",'
+        '"disciplines":[],"confidence":"HIGH|MED|LOW","summary":""}\n\n'
+        f"TITLE: {lead.get('title','')}\nURL: {lead.get('url','')}\nPAGE:\n{markdown[:7000]}"
+    )
+    res = call_web_search(
+        llm_url,
+        token,
+        {
+            "role": "recherche",
+            "max_tokens": 500,
+            "temperature": 0,
+            "messages": [{"role": "user", "content": prompt}],
+        },
+    )
+    if res.get("error"):
+        return None
+    raw = ""
+    if isinstance(res.get("choices"), list) and res["choices"]:
+        raw = str(res["choices"][0].get("message", {}).get("content", ""))
+    elif res.get("content"):
+        raw = str(res["content"])
+    m = re.search(r"\{.*\}", raw, re.S)
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(0))
+    except Exception:
+        return None
+
+
 def run_track(
     track: DisciplineTrack,
     stages: list[int],
@@ -482,6 +582,8 @@ def run_track(
     max_results: int,
     scrape_top: int,
     mode: str,
+    ai_extract: bool = False,
+    llm_url: str = DEFAULT_LLM_URL,
 ) -> dict[str, Any]:
     queries = build_queries(track, stages, langs)
     seen_urls: set[str] = set()
@@ -496,6 +598,8 @@ def run_track(
             "query": q["query"],
             "max_results": max_results,
             "days": 365,
+            "gl": q["gl"],
+            "hl": q["hl"],
         }
         if q["include_domains"]:
             body["include_domains"] = q["include_domains"]
@@ -505,11 +609,10 @@ def run_track(
             continue
         for item in res.get("results", []):
             nu = normalize_url(item.get("url", ""))
-            nn = normalize_name(item.get("title", ""))
             if not nu or nu in seen_urls:
                 continue
             seen_urls.add(nu)
-            if nu in known_urls or (nn and nn in known_names):
+            if is_known_dupe(item.get("title", ""), item.get("url", ""), known_urls, known_names):
                 skipped_dupes += 1
                 continue
             leads.append({
@@ -517,6 +620,8 @@ def run_track(
                 "stage": q["stage"],
                 "stage_label": q["stage_label"],
                 "lang": q["lang"],
+                "gl": q["gl"],
+                "hl": q["hl"],
                 "query": q["query"],
                 "title": item.get("title", ""),
                 "url": item.get("url", ""),
@@ -526,12 +631,17 @@ def run_track(
                 "gates": extract_gates(f"{item.get('title', '')} {item.get('snippet', '')}"),
             })
 
-    # Optional hard-gate scrape on top new leads
+    # Optional hard-gate scrape (+ AI structured extraction) on top new leads
     for lead in leads[:scrape_top]:
         sc = call_web_search(endpoint, token, {"action": "scrape", "url": lead["url"]})
         if not sc.get("error") and sc.get("markdown"):
-            lead["gates"] = extract_gates(sc["markdown"][:12000])
+            md = sc["markdown"][:12000]
+            lead["gates"] = extract_gates(md)
             lead["scraped"] = True
+            if ai_extract:
+                extracted = ai_extract_call(llm_url, token, lead, md)
+                if extracted:
+                    lead["ai_extracted"] = extracted
         else:
             lead["scraped"] = False
 
@@ -571,10 +681,16 @@ def self_test() -> int:
     assert g["travel_cachet_hint"] == "CONFIRMED_OR_MENTIONED"
     assert g["eligibility_hint"] == "LIKELY_ELIGIBLE"
     assert "2027-02-15" in g["deadline_hints"]
-    # Verify dedupe loader
-    urls, names = load_dedupe_index(DEFAULT_CATALOG)
+    # Verify full-DB dedupe loader (incl. closed & D_EXCLUE)
+    urls, names, meta = load_dedupe_index(DEFAULT_CATALOG)
+    assert len(names) >= 150, f"Expected >=150 dedupe names, got {len(names)}"
+    assert is_known_dupe("Africa Rising Music Conference (ARMC) 2027", "https://example.org", urls, names)
+    assert is_known_dupe("PRISMA Festival Intl Danza Contemporánea", "https://example.org", urls, names)
+    assert not is_known_dupe("Brand New Fictional Sound Fest 2028", "https://brandnewfest.example", urls, names)
+    assert all(q.get("gl") and q.get("hl") for q in q_dance), "Every query must carry gl/hl locale hints"
     assert normalize_url("https://www.Example.org/apply/?utm_source=x#top") == "https://example.org/apply"
-    print(f"SELF-TEST OK: 7 tracks, {len(q_dance)} dance queries (EN/FR/AR), catalog dedupe=({len(urls)} urls, {len(names)} names)")
+    d_excl = sum(1 for v in meta.values() if v == "D_EXCLUE")
+    print(f"SELF-TEST OK: 7 tracks, {len(q_dance)} dance queries (EN/FR/AR w/ gl/hl), full-DB dedupe=({len(urls)} urls, {len(names)} names/slugs, {d_excl} D_EXCLUE)")
     return 0
 
 
@@ -586,6 +702,7 @@ def main() -> int:
     ap.add_argument("--mode", default="deep", choices=["auto", "deep"], help="web-search mode")
     ap.add_argument("--max-results", type=int, default=12)
     ap.add_argument("--scrape-top", type=int, default=5, help="Top new leads per track to scrape for hard gates")
+    ap.add_argument("--ai-extract", action="store_true", help="Run AI structured JSON extractor via openrouter-proxy on scraped leads")
     ap.add_argument("--catalog", type=Path, default=DEFAULT_CATALOG)
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--plan", action="store_true", help="Print the full broad->specific query plan (offline)")
@@ -626,12 +743,14 @@ def main() -> int:
         print("Set DEBO_SEARCH_JWT (authenticated Supabase user JWT) to execute --run.", file=sys.stderr)
         return 2
     endpoint = os.environ.get("DEBO_SEARCH_URL", DEFAULT_SEARCH_URL).strip()
-    known_urls, known_names = load_dedupe_index(args.catalog)
+    llm_url = os.environ.get("DEBO_LLM_URL", DEFAULT_LLM_URL).strip()
+    known_urls, known_names, _ = load_dedupe_index(args.catalog)
 
     report: dict[str, Any] = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "command": "/find",
         "mode": args.mode,
+        "ai_extract": args.ai_extract,
         "langs": langs,
         "stages": stages,
         "tracks": [],
@@ -641,6 +760,7 @@ def main() -> int:
         res = run_track(
             t, stages, langs, endpoint, token,
             known_urls, known_names, args.max_results, args.scrape_top, args.mode,
+            ai_extract=args.ai_extract, llm_url=llm_url,
         )
         report["tracks"].append(res)
         print(f"  -> {res['new_leads_count']} new leads, {res['skipped_existing_dupes']} dupes skipped, {res['errors_count']} errors")

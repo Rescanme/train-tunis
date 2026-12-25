@@ -1,0 +1,1105 @@
+{
+  "generated_at": "2026-12-25",
+  "total": 157,
+  "opportunities": [
+    {
+      "dedupe_key": "aion-digital-art-prize|japon|2027",
+      "nom": "2nd Aion Digital Art Prize 2026–2027",
+      "url_apply": null,
+      "bucket": "D_EXCLUE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "acces-music-in-africa|afrique|2027",
+      "nom": "ACCES Conference & Showcase Festival",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "afac-creative-caravans|monde_arabe|2027",
+      "nom": "AFAC — Creative Caravans (tournées/festivals)",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "FERME"
+    },
+    {
+      "dedupe_key": "afac-visual-arts-2027|monde_arabe|2027",
+      "nom": "AFAC — Visual Arts Grant 2027",
+      "url_apply": null,
+      "bucket": "A_QUALIFIEE",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "armc-2027|afrique_du_sud|2027",
+      "nom": "Africa Rising Music Conference (ARMC) 2027",
+      "url_apply": "https://docs.google.com/forms/d/e/1FAIpQLScA1AtURvI1PF6r98BecRM-dkcQCWFwcLGl28U2U66H07tbVA/viewform",
+      "bucket": "D_EXCLUE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "africamuseum-residency|belgique|2027",
+      "nom": "AfricaMuseum Artist Residency 2027",
+      "url_apply": null,
+      "bucket": "D_EXCLUE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "afrofuture-accra|ghana|2027",
+      "nom": "AfroFuture",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "al-quoz-arts-fest|eau|2027",
+      "nom": "Al Quoz Arts Fest (Alserkal Avenue)",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "af-montevideo-mural|uruguay|2027",
+      "nom": "Alianza Francesa Montevideo — Mural 2027",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "FERME"
+    },
+    {
+      "dedupe_key": "alula-arts-festival|arabie_saoudite|2027",
+      "nom": "AlUla Arts Festival",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "antilliaanse-feesten|belgique|2027",
+      "nom": "Antilliaanse Feesten 2027",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "arab-arts-focus|egypte|2027",
+      "nom": "Arab Arts Focus 2027 (10e édition — D-CAF)",
+      "url_apply": "https://docs.google.com/forms/d/e/1FAIpQLSeVnURRrDy8Htu3qGCdrRQS4tbIuCxDhqjamAHzZkG8JlLVlQ/viewform",
+      "bucket": "A_QUALIFIEE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "aria-africa-residencies|senegal|2027",
+      "nom": "ARiA Artistic Residencies (Senegal/Kenya)",
+      "url_apply": null,
+      "bucket": "D_EXCLUE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "sacd-auteurs-despaces|france|2027",
+      "nom": "Auteurs d'espaces 2027 (SACD)",
+      "url_apply": "https://sacd-beaumarchais.fr/fr",
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "azgo-maputo|mozambique|2027",
+      "nom": "Azgo Festival",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "baalbeck-festival|liban|2027",
+      "nom": "Baalbeck International Festival",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "babel-music-xp|france|2027",
+      "nom": "Babel Music XP",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "banlieues-bleues|france|2027",
+      "nom": "Banlieues Bleues",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "bwmn-2027|belgique|2027",
+      "nom": "Belgian Worldwide Music Night",
+      "url_apply": null,
+      "bucket": "D_EXCLUE",
+      "etat_appel": "FERME"
+    },
+    {
+      "dedupe_key": "bime-bogota|colombie|2027",
+      "nom": "BIME Bogotá (showcase & marché LATAM)",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "binario-gnration|portugal|2027",
+      "nom": "Binário Open Call 2027 (art & tech)",
+      "url_apply": "https://easyticket.pt/f/ba1471",
+      "bucket": "A_QUALIFIEE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "bomm-bogota|colombie|2027",
+      "nom": "BOmm — Bogotá Music Market",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "boomtown-gent|belgique|2027",
+      "nom": "Boomtown Festival (Gentse Feesten)",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "brosella|belgique|2027",
+      "nom": "Brosella Folk & Jazz Festival",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "brussels-jazz-festival|belgique|2027",
+      "nom": "Brussels Jazz Festival (Flagey)",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "FERME"
+    },
+    {
+      "dedupe_key": "cabaret-vert|france|2027",
+      "nom": "Cabaret Vert 2027",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "cairo-jazz-festival|egypte|2027",
+      "nom": "Cairo Jazz Festival",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "calais-street-art|france|2027",
+      "nom": "Calais Street Art Festival",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "cape-town-jazz|afrique_du_sud|2027",
+      "nom": "Cape Town International Jazz Festival",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "centquatre-paris-essai|france|PERMANENT",
+      "nom": "CENTQUATRE-Paris — Résidences d'essai",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "PERMANENT"
+    },
+    {
+      "dedupe_key": "canal-dance-residencies|espagne|2027",
+      "nom": "Centro Coreográfico Canal — 19th Dance Residencies 2027",
+      "url_apply": "https://www.cdcm.madrid/ccc/convocatoria-residencias-2027",
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "chalon-dans-la-rue|france|2027",
+      "nom": "Chalon dans la rue",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "charlie-jazz|france|2027",
+      "nom": "Charlie Jazz Festival",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "chc-santa-casa-br|bresil|2027",
+      "nom": "CHC Santa Casa New Shows Incentive 2027",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "chill-oposite-dahab|egypte|2027",
+      "nom": "Chill O'posite Festival",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "circulart|colombie|2027",
+      "nom": "Circulart (Mercado de la Música)",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "connect-and-create-eu-af|afrique|2027",
+      "nom": "Connect & Create — Live Performance & Music Circulation",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "FERME"
+    },
+    {
+      "dedupe_key": "couleur-cafe|belgique|2027",
+      "nom": "Couleur Café 2027",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "dcaf-cairo|egypte|2027",
+      "nom": "D-CAF (Downtown Contemporary Arts Festival)",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "decazeville-street-art|france|2027",
+      "nom": "Decazeville Street Art Festival",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "departure-festival|canada|2027",
+      "nom": "Departure Festival 2027",
+      "url_apply": "https://departure2027.vfairs.com/en/speaker-registration-form",
+      "bucket": "A_QUALIFIEE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "dimajazz-constantine|algerie|2027",
+      "nom": "DIMAZ / Dimajazz — Festival Intl de Jazz",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "dinant-jazz|belgique|2027",
+      "nom": "Dinant Jazz",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "doha-film-music|qatar|2027",
+      "nom": "Doha Film Festival 2027 — Volet musical",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "dour-festival|belgique|2027",
+      "nom": "Dour Festival 2027",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "dub-camp-festival|france|2027",
+      "nom": "Dub Camp Festival",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "elles-2027-narcisse|belgique|2027",
+      "nom": "ELLES 2027 — Festival international de danse solo",
+      "url_apply": null,
+      "bucket": "D_EXCLUE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "erva-festival|france|2027",
+      "nom": "ERVA Festival",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "esperanzah|belgique|2027",
+      "nom": "Esperanzah! 2027",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "eurockeennes-belfort|france|2027",
+      "nom": "Eurockéennes de Belfort",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "fanak-fund|monde_arabe|2027",
+      "nom": "Fanak Fund (صندوق فنك) — Mobilité culturelle",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "felabration-lagos|nigeria|2027",
+      "nom": "Felabration",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "fes-sacred-music|maroc|2027",
+      "nom": "Festival de Fès des Musiques Sacrées",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "saint-louis-jazz|senegal|2027",
+      "nom": "Festival de Jazz de Saint-Louis",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "chassepierre-residences|belgique|2027",
+      "nom": "Festival des Arts de la rue Chassepierre — Résidences",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "PERMANENT"
+    },
+    {
+      "dedupe_key": "festival-arts-rue-huy|belgique|2027",
+      "nom": "Festival des Arts de la Rue de Huy",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "django-reinhardt-samois|france|2027",
+      "nom": "Festival Django Reinhardt",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "dranouter|belgique|2027",
+      "nom": "Festival Dranouter 2027",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "estereo-picnic|colombie|2027",
+      "nom": "Festival Estéreo Picnic",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "festival-europeen-alger|algerie|2027",
+      "nom": "Festival Européen de Musique d'Alger",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "gnaoua-essaouira|maroc|2027",
+      "nom": "Festival Gnaoua et Musiques du Monde",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "carthage-festival|tunisie|2027",
+      "nom": "Festival International de Carthage",
+      "url_apply": null,
+      "bucket": "D_EXCLUE",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "aurillac-theatre-rue|france|2027",
+      "nom": "Festival International de Théâtre de rue d'Aurillac",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "jazz-au-chellah-rabat|maroc|2027",
+      "nom": "Festival Jazz au Chellah / Jazz à Rabat",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "festival-art-de-rien|france|2027",
+      "nom": "Festival L'Art de Rien 2027",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "festival-la-7eme-vague|france|2027",
+      "nom": "Festival La 7ème Vague 2027",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "sorties-de-bain-granville|france|2027",
+      "nom": "Festival Sorties de Bain (Granville)",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "boulogne-street-art|france|2027",
+      "nom": "Festival Street Art Boulogne-sur-Mer",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "festival-sur-le-niger|mali|2027",
+      "nom": "Festival sur le Niger (Ségou'Art)",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "viva-cite-sotteville|france|2027",
+      "nom": "Festival Viva Cité",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "festivales-al-parque|colombie|2027",
+      "nom": "Festivales al Parque (Idartes)",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "PERMANENT"
+    },
+    {
+      "dedupe_key": "fiesta-chamame|argentine|2027",
+      "nom": "Fiesta Nacional del Chamamé (cycle 2028)",
+      "url_apply": null,
+      "bucket": "D_EXCLUE",
+      "etat_appel": "FERME"
+    },
+    {
+      "dedupe_key": "fimu-belfort|france|2027",
+      "nom": "FIMU 2027 (40e éd.)",
+      "url_apply": null,
+      "bucket": "D_EXCLUE",
+      "etat_appel": "FERME"
+    },
+    {
+      "dedupe_key": "fontevraud-trempo-murmures|france|2027",
+      "nom": "Fontevraud x Trempo « Murmures » 2027",
+      "url_apply": null,
+      "bucket": "A_QUALIFIEE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "francofolies-la-rochelle|france|2027",
+      "nom": "Francofolies de La Rochelle",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "gaume-jazz|belgique|2027",
+      "nom": "Gaume Jazz Festival",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "gent-jazz|belgique|2027",
+      "nom": "Gent Jazz Festival 2027",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "golden-coast|france|2027",
+      "nom": "Golden Coast",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "iberescena-2027|amerique_du_sud|2027",
+      "nom": "IBERESCENA — Création, Copro & Showcases",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "FERME"
+    },
+    {
+      "dedupe_key": "jazz-a-juan|france|2027",
+      "nom": "Jazz à Juan",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "jazz-a-la-villette|france|2027",
+      "nom": "Jazz à la Villette",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "jazz-a-sete|france|2027",
+      "nom": "Jazz à Sète",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "jazz-a-vienne|france|2027",
+      "nom": "Jazz à Vienne",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "jazz-middelheim|belgique|2027",
+      "nom": "Jazz Middelheim",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "jazzablanca|maroc|2027",
+      "nom": "Jazzablanca",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "jerash-festival|jordanie|2027",
+      "nom": "Jerash Festival of Culture and Arts",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "jordan-fest-wofa|jordanie|2027",
+      "nom": "Jordan Fest 2027 (WOFA)",
+      "url_apply": null,
+      "bucket": "D_EXCLUE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "kriol-jazz|cap_vert|2027",
+      "nom": "Kriol Jazz Festival",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "kuopio-dance-festival-gala|finlande|2027",
+      "nom": "Kuopio Dance Festival Gala 2027",
+      "url_apply": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=LyFT0qqBOEuOUt5Wuat073ySb5BQIAZEi_4QaRvTsOFUM0ZMN0VNUjRJU0dRSVZJRkpWMUwzMElGTi4u",
+      "bucket": "A_QUALIFIEE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "la-scenotheque-3|belgique|2027",
+      "nom": "La Scénothèque (Édition 3) — Carte Blanche danse",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "lake-of-stars|malawi|2027",
+      "nom": "Lake of Stars",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "lasemo|belgique|2027",
+      "nom": "LaSemo Festival 2027",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "latitude-50-residency|belgique|2027",
+      "nom": "Latitude 50 — Résidence cirque & arts de la rue 2027/28",
+      "url_apply": "https://latitude50.be/residence/venir-en-residence/appels-et-candidatures/",
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "les-ardentes|belgique|2027",
+      "nom": "Les Ardentes 2027",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "les-nuits-botanique|belgique|2027",
+      "nom": "Les Nuits Botanique 2027",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "les-vibrations-casablanca|maroc|2027",
+      "nom": "Les Vibrations 2027 (concours piano)",
+      "url_apply": null,
+      "bucket": "D_EXCLUE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "vieilles-charrues|france|2027",
+      "nom": "Les Vieilles Charrues 2027",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "ligeti-center-residency|allemagne|2027",
+      "nom": "ligeti center Residence 2027",
+      "url_apply": "https://ligeti-zentrum.de/wp-content/uploads/2026/11/Call-for-Applications-English.pdf",
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "lollapalooza-ar-cl-br|amerique_du_sud|2027",
+      "nom": "Lollapalooza AR / CL / BR 2027",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "FERME"
+    },
+    {
+      "dedupe_key": "brussels-jazz-weekend|belgique|2027",
+      "nom": "Lotto Brussels Jazz Weekend",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "maqam-gabes-residency|tunisie|2027",
+      "nom": "MAQAM Residency (Gabès)",
+      "url_apply": null,
+      "bucket": "D_EXCLUE",
+      "etat_appel": "FERME"
+    },
+    {
+      "dedupe_key": "marsatac|france|2027",
+      "nom": "Marsatac",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "masa-abidjan|cote_divoire|2027",
+      "nom": "MASA Abidjan",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "mawazine|maroc|2027",
+      "nom": "Mawazine — Rythmes du Monde",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "meeting-of-styles-be|belgique|2027",
+      "nom": "Meeting of Styles Belgium",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "moga-essaouira|maroc|2027",
+      "nom": "MOGA Festival Essaouira",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "mophradat-buda-next|belgique|2027",
+      "nom": "Mophradat x BUDA x NEXT Festival Residency 2027",
+      "url_apply": null,
+      "bucket": "A_QUALIFIEE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "mtn-bushfire|eswatini|2027",
+      "nom": "MTN Bushfire Festival 2027",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "musikfest-artsquest|usa|2027",
+      "nom": "Musikfest 2027 (ArtsQuest)",
+      "url_apply": "https://fest.formstack.com/forms/musikfest_performing_arts_submission_2027",
+      "bucket": "A_QUALIFIEE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "nancy-jazz-pulsations|france|2027",
+      "nom": "Nancy Jazz Pulsations (NJP)",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "nastupiste-1-12|slovaquie|2027",
+      "nom": "Nástupište 1-12 Open Call 2027 (KVANTUM Festival)",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "nayad-ixelles|belgique|2027",
+      "nom": "Nayad — Festival d'arts de rue (Ixelles)",
+      "url_apply": null,
+      "bucket": "A_QUALIFIEE",
+      "etat_appel": "FERME"
+    },
+    {
+      "dedupe_key": "nice-jazz-festival|france|2027",
+      "nom": "Nice Jazz Festival",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "no-logo-bzh|france|2027",
+      "nom": "No Logo BZH",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "notes-en-vert-robitaille|france|2027",
+      "nom": "Notes en Vert / Tremplin Scène Robitaille",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "nuits-de-fourviere|france|2027",
+      "nom": "Nuits de Fourvière",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "nuits-du-sud|france|2027",
+      "nom": "Nuits du Sud",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "nuits-sonores|france|2027",
+      "nom": "Nuits Sonores",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "nyege-nyege|ouganda|2027",
+      "nom": "Nyege Nyege Festival 2027",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "paris-jazz-festival|france|2027",
+      "nom": "Paris Jazz Festival",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "prisma-panama-2027|amerique_du_sud|2027",
+      "nom": "PRISMA 16e éd. — Festival Intl Danza Contemporánea",
+      "url_apply": "https://freight.cargo.site/m/R3162891580689822697206769725524/PRISMA_2027_International_Open_Call.pdf",
+      "bucket": "D_EXCLUE",
+      "etat_appel": "FERME"
+    },
+    {
+      "dedupe_key": "propulse-be|belgique|2027",
+      "nom": "ProPulse 2027 (vitrine FWB)",
+      "url_apply": null,
+      "bucket": "D_EXCLUE",
+      "etat_appel": "FERME"
+    },
+    {
+      "dedupe_key": "ras-al-khaimah-art|eau|2027",
+      "nom": "Ras Al Khaimah Art Festival",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "FERME"
+    },
+    {
+      "dedupe_key": "rawabit-cncm-voce|france|2026",
+      "nom": "Rawabit (روابط) — Résidences CNCM VOCE",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "FERME"
+    },
+    {
+      "dedupe_key": "reggae-geel|belgique|2027",
+      "nom": "Reggae Geel 2027",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "thionville-fensch-residency|france|2027",
+      "nom": "Résidence de territoire Thionville Fensch",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "FERME"
+    },
+    {
+      "dedupe_key": "freyming-merlebach-residency|france|2027",
+      "nom": "Résidence intercommunale Freyming-Merlebach 2027",
+      "url_apply": null,
+      "bucket": "D_EXCLUE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "rio-loco|france|2027",
+      "nom": "Rio Loco (Toulouse)",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "rosas-residency|belgique|2026-2027",
+      "nom": "Rosas Artist Residency",
+      "url_apply": null,
+      "bucket": "D_EXCLUE",
+      "etat_appel": "FERME"
+    },
+    {
+      "dedupe_key": "starts-buen-tek|amerique_du_sud|2025",
+      "nom": "S+T+ARTS Buen-TEK Residencies",
+      "url_apply": null,
+      "bucket": "D_EXCLUE",
+      "etat_appel": "FERME"
+    },
+    {
+      "dedupe_key": "sauti-za-busara|tanzanie|2027",
+      "nom": "Sauti za Busara (cycle 2028)",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "FERME"
+    },
+    {
+      "dedupe_key": "sfinks-mixed|belgique|2027",
+      "nom": "Sfinks Mixed 2027",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "sim-sao-paulo|bresil|2027",
+      "nom": "SIM São Paulo",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "solanas-art-experience|uruguay|2027",
+      "nom": "Solanas Art Experience 2027",
+      "url_apply": null,
+      "bucket": "D_EXCLUE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "sons-dhiver|france|2027",
+      "nom": "Sons d'Hiver",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "stand-for-art|monde_arabe|PERMANENT",
+      "nom": "Stand for Art — Emergency Support",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "PERMANENT"
+    },
+    {
+      "dedupe_key": "strasbourg-music-week|france|2027",
+      "nom": "Strasbourg Music Week 2027",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "FERME"
+    },
+    {
+      "dedupe_key": "street-art-fest-grenoble|france|2027",
+      "nom": "Street Art Fest Grenoble-Alpes",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "PERMANENT"
+    },
+    {
+      "dedupe_key": "sunska-festival|france|2027",
+      "nom": "Sunska Festival",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "tu-jazz-fest|canada|2027",
+      "nom": "T.U. Jazz Fest 2027",
+      "url_apply": "https://forms.gle/9LV4mXQphNSPfoKy6",
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "tanjazz|maroc|2027",
+      "nom": "Tanjazz",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "tc-brussels-open-call|belgique|2027",
+      "nom": "TC Transdisciplinary Choreography",
+      "url_apply": null,
+      "bucket": "D_EXCLUE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "the-crystal-ship|belgique|2027",
+      "nom": "The Crystal Ship 2027",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "the-great-escape|royaume-uni|2027",
+      "nom": "The Great Escape 2027",
+      "url_apply": "https://ems.greatescapefestival.com/artist-application/",
+      "bucket": "A_QUALIFIEE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "the-music-imbizo|afrique-du-sud|2027",
+      "nom": "The Music Imbizo 2027",
+      "url_apply": "https://www.themusicimbizo.co.za/perform-at-the-music-imbizo-2027/",
+      "bucket": "A_QUALIFIEE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "the-town-brasil|bresil|2027",
+      "nom": "The Town 2027",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "tournai-jazz|belgique|2027",
+      "nom": "Tournai Jazz Festival",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "tsonami-arte-sonoro|chili|2027",
+      "nom": "Tsonami Arte Sonoro — Residencias 2027",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "FERME"
+    },
+    {
+      "dedupe_key": "uhoda-jazz-liege|belgique|2027",
+      "nom": "Uhoda Jazz / Jazz à Liège",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "villes-des-musiques-du-monde|france|2027",
+      "nom": "Villes des musiques du monde",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "visa-for-music|maroc|2027",
+      "nom": "Visa For Music",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "wijhat-culture-resource|monde_arabe|2027",
+      "nom": "Wijhat — International Mobility Grants",
+      "url_apply": null,
+      "bucket": "A_QUALIFIEE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "winnipeg-jazz-festival|canada|2027",
+      "nom": "Winnipeg International Jazz Festival 2027",
+      "url_apply": "https://forms.fillout.com/t/jD47B9fbNAus",
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "worldwide-festival-sete|france|2027",
+      "nom": "Worldwide Festival (Sète)",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "wpzimmer-collective|belgique|2027",
+      "nom": "wpZimmer Open Call 2027 (collectifs >=3)",
+      "url_apply": null,
+      "bucket": "B_A_VERIFIER",
+      "etat_appel": "FERME"
+    },
+    {
+      "dedupe_key": "xp-music-futures|arabie_saoudite|2027",
+      "nom": "XP Music Futures (MDLBEAST)",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "yardland-paris|france|2027",
+      "nom": "Yardland",
+      "url_apply": null,
+      "bucket": "C_BOOKING_DIRECT",
+      "etat_appel": "INCONNU"
+    }
+  ]
+}
