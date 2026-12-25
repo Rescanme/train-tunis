@@ -37,7 +37,7 @@ KEYWORD_TO_TAGS: list[tuple[str, list[str]]] = [
     (r"\b(fusion|crossover|groove|afro[\s_-]?jazz)\b", ["fusion", "musique"]),
     (r"\b(stambeli|gnawa|gmbri|chqacheq)\b", ["stambeli", "musiques_du_monde", "traditionnel", "musique"]),
     (r"\b(sufi|soufi|malouf|maâlouf|tarab|dhikr|mysti)\b", ["sufi", "musiques_du_monde", "traditionnel", "musique"]),
-    (r"\b(world[\s_-]?music|musiques?[\s_-]?du[\s_-]?monde|oriental|maghreb|arab|tunis|mena|mediterran|folk|folklore)\b", ["musiques_du_monde", "musique"]),
+    (r"\b(world[\s_-]?music|musiques?[\s_-]?du[\s_-]?monde|folk|folklore)\b", ["musiques_du_monde", "musique"]),
     (r"\b(traditionnel|traditional|heritage|patrimoine|mezoued|oud|qanun|darbouka)\b", ["traditionnel", "musique"]),
     (r"\b(electro|electronique|electronic|techno|house|synth|modular|ambient|live[\s_-]?set|dj)\b", ["electronique", "musique"]),
     (r"\b(experimental|expérimental|avant[\s_-]?garde|noise|acousmat|electroacoust)\b", ["musique_experimentale", "art_sonore"]),
