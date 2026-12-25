@@ -605,14 +605,15 @@ export const FORMS_ARTISTS = {
     "bio_100": "StreetMan (M'hamed Khanteche) is a Tunis-based urban artist, interior decorator, and streetwear designer active since 2012. Trained in architecture (UIK, ENAU 2014–2016) and film/audiovisual (ESAC 2016–2017), his work spans large-scale murals, graffiti, interior walls, and hand-painted streetwear. His signature series bridge Tunisian wrought-iron geometry and organic forms. Featured by Al Jazeera (2023) and Lost in Tunis (2017).",
     "press_url": "https://www.aljazeera.com/gallery/2023/12/27/photos-whos-in-charge-of-tunisias-streets-writings-on-the-wall",
     "epk_url": "https://debo-dashboard.vercel.app/epk/streetman-epk.pdf",
-    "press_coverage": "Al Jazeera (27 Dec 2023): https://www.aljazeera.com/gallery/2023/12/27/photos-whos-in-charge-of-tunisias-streets-writings-on-the-wall | Lost in Tunis (19 Jan 2017): https://lostintunis.com/streetman-mysterious-tunisian-tagger/",
+    "instagram_url": "https://www.instagram.com/spiral.found/",
+    "main_social": "https://www.instagram.com/spiral.found/",
+    "press_coverage": "Al Jazeera (27 Dec 2023): https://www.aljazeera.com/gallery/2023/12/27/photos-whos-in-charge-of-tunisias-streets-writings-on-the-wall | Lost in Tunis (19 Jan 2017): https://lostintunis.com/streetman-mysterious-tunisian-tagger/ | Instagram post: https://www.instagram.com/p/DTL5CC3DPai/",
     "distinctive": "Signature urban figure and geometric-to-organic series inspired by traditional Tunisian wrought iron; featured by Al Jazeera (2023).",
     "goals": "International mural festivals, urban art residencies, public-space commissions, and workshops.",
-    "additional_comments": "Artist contact: M'hamed Khanteche — mhamed.khanteche@gmail.com | +216 23 719 122 | Web EPK (17 p., 3.42 MB): https://debo-dashboard.vercel.app/epk/streetman-epk.pdf | Dropbox archive: /DEBO JumpOff System/02 Projets/DEBO-0008/Khanteche M'hamed.pdf (18.3 MB master) & STREETMAN_EPK_WEB_2026.pdf (3.42 MB). Authorized public name: StreetMan (no public IG/video URL verified — homonyms excluded).",
+    "additional_comments": "Artist contact: M'hamed Khanteche — mhamed.khanteche@gmail.com | +216 23 719 122 | Instagram: https://www.instagram.com/spiral.found/ (@spiral.found, featured post: https://www.instagram.com/p/DTL5CC3DPai/) | Web EPK (17 p., 3.42 MB): https://debo-dashboard.vercel.app/epk/streetman-epk.pdf | Dropbox archive: /DEBO JumpOff System/02 Projets/DEBO-0008/Khanteche M'hamed.pdf (18.3 MB master) & STREETMAN_EPK_WEB_2026.pdf (3.42 MB). Primary public name: StreetMan (R-067).",
     "mp3_files": [],
     "missing_assets": [
-      "Instagram / public portfolio URL (not embedded in PDF; online homonyms excluded)",
-      "Public video / teaser link (for calls requiring video)"
+      "Confirm if IG post DTL5CC3DPai is a video/reel (for calls requiring video)"
     ]
   },
   TRANGIS: {

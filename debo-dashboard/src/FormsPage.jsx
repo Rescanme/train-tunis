@@ -312,7 +312,7 @@ export default function FormsPage() {
             </p>
           </div>
           <a href="/debo-autofill-ext.zip" download className="forms-open-btn">
-            Télécharger v1.2.2
+            Télécharger v1.2.3
           </a>
         </section>
 
