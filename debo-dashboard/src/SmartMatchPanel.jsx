@@ -206,7 +206,7 @@ export default function SmartMatchPanel({ session }) {
               Smart Match Engine — Layer 1 (SQL) + Feedback Loop
             </h2>
             <p className="card-desc" style={{ margin: "4px 0 0" }}>
-              Score déterministe 0–100 (Discipline /35 · Éco /25 · Préparation /20 · Zone /10 · Urgence /10) + barrières dures (R-060, R-022, R-045, line-up, genre). Source :{" "}
+              Score déterministe 0–100 (Discipline /35 · Éco /25 · Préparation /20 · Zone /10 · Urgence /10) + barrières dures (R-060, R-022, line-up, genre). Source :{" "}
               <strong>{source === "live" ? "Supabase live" : "snapshot"}</strong>
               {generatedAt ? ` · ${String(generatedAt).slice(0, 16).replace("T", " ")} UTC` : ""}.
             </p>
@@ -246,7 +246,7 @@ export default function SmartMatchPanel({ session }) {
           <div className="stat-card" onClick={() => setTierFilter("BLOCKED")} style={{ cursor: "pointer" }}>
             <div className="stat-label">Bloqués (gates)</div>
             <div className="stat-value" style={{ color: "#f87171" }}>{counts.blocked ?? 0}</div>
-            <div className="stat-sub">R-060 / R-022 / R-045 / genre</div>
+            <div className="stat-sub">R-060 / R-022 / line-up / genre</div>
           </div>
         </div>
       </section>
