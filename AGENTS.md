@@ -2,7 +2,7 @@
 
 > **#0 BIGGEST RULE — Communication style (`R-062`, 2026-12-24):** Always answer the owner **directly, briefly, and in plain language**. Skip heavy technical detail unless explicitly asked.
 > **#0b Deletion safety (`R-063`, 2026-12-24):** **Never delete any file in Dropbox (or legacy master files such as `LIRE_EN_PREMIER.md` / `PILOTAGE.xlsx`) without explicit owner approval**, and always inspect & preserve any unique content first.
-> **#0c Discipline-split research (`R-068`, 2026-12-25):** **Split all searching and data collection by discipline — one by one.** Within each discipline, go **broad → specific** (e.g. *Dance → Contemporary dance → Street performance*).
+> **#0c Discipline-split research & `/find` (`R-068` / `R-069`, 2026-12-25):** **`/find`** runs all 6 discipline tracks (+ `DEBO-0000` collective) in one cycle — **one discipline at a time, broad → specific** (e.g. *Dance → Contemporary dance → Street performance*). Canonical spec: `debo_agent_skills` (`skill_id = 'find'`).
 > **#0d No unilateral blocking (`R-066`, 2026-12-25):** **Never set `app_blocked = true` or block a project/submission without asking the owner first.**
 
 **Read `START_HERE.md` (repo root / Dropbox `/DEBO JumpOff System/START_HERE.md`) and this file first before touching emails, EPKs/PDFs, opportunities, or project statuses.**
