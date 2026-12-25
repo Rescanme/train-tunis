@@ -165,6 +165,23 @@ export default function FormsPage() {
   const [artistFilter, setArtistFilter] = useState("ALL");
   const [selectedArtistByOpp, setSelectedArtistByOpp] = useState({});
   const [copiedId, setCopiedId] = useState(null);
+  const [smartIndex, setSmartIndex] = useState({});
+
+  useEffect(() => {
+    fetch("/smart-matches.json", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data?.matches) return;
+        const idx = {};
+        for (const m of data.matches) {
+          if (m.forms_slug && m.project_id) {
+            idx[`${m.forms_slug}__${m.project_id}`] = m;
+          }
+        }
+        setSmartIndex(idx);
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     try {
@@ -403,6 +420,7 @@ export default function FormsPage() {
               <div className="forms-artist-tabs">
                 {opp.artists.map((ak) => {
                   const st = statusMap[`${opp.id}__${ak}`]?.status;
+                  const sm = smartIndex[`${opp.id}__${FORMS_ARTISTS[ak]?.id}`];
                   return (
                     <button
                       key={ak}
@@ -415,10 +433,37 @@ export default function FormsPage() {
                       {st === "done" && <Check size={13} />}
                       {st === "excluded" && <XCircle size={13} />}
                       {opp.formatOverride === "SOLO" && FORMS_ARTISTS[ak]?.solo_override ? `${ak} (Solo)` : ak}
+                      {sm && (
+                        <span style={{ marginLeft: 5, fontSize: 10, opacity: 0.9, fontWeight: 700, color: sm.tier === "PRIORITY" ? "#34d399" : sm.tier === "UNLOCKABLE" ? "#fbbf24" : sm.tier === "BLOCKED" ? "#f87171" : "#93c5fd" }}>
+                          {sm.total_score}
+                        </span>
+                      )}
                     </button>
                   );
                 })}
               </div>
+
+              {(() => {
+                const sm = smartIndex[`${opp.id}__${artist?.id}`];
+                if (!sm) return null;
+                return (
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 8, fontSize: 11, alignItems: "center" }}>
+                    <span className={`f-badge ${sm.tier === "PRIORITY" ? "ok" : sm.tier === "BLOCKED" ? "danger" : "warn"}`}>
+                      Smart Match {sm.total_score}/100 · {sm.tier}
+                    </span>
+                    <span style={{ color: "#9ca3af" }}>
+                      Disc {sm.sd}/35 · Éco {sm.se}/25 · Ready {sm.sr}/20 · Zone {sm.sg}/10 · Urg {sm.su}/10
+                    </span>
+                    {sm.co_fund_pair && <span className="f-badge warn">Pair w/ {sm.co_fund_pair}</span>}
+                    {Array.isArray(sm.missing_assets) && sm.missing_assets.length > 0 && (
+                      <span style={{ color: "#fde68a" }}>Manque : {sm.missing_assets.join(", ")}</span>
+                    )}
+                    {Array.isArray(sm.blocked_reasons) && sm.blocked_reasons.length > 0 && (
+                      <span style={{ color: "#fca5a5" }}>{sm.blocked_reasons.join(" | ")}</span>
+                    )}
+                  </div>
+                );
+              })()}
 
               <div className="forms-actions-row">
                 <button

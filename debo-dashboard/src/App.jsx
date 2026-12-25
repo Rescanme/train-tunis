@@ -27,6 +27,7 @@ import {
 } from "./lib/supabase.js";
 import LinkedInPanel from "./LinkedInPanel.jsx";
 import OpportunitiesPanel from "./OpportunitiesPanel.jsx";
+import SmartMatchPanel from "./SmartMatchPanel.jsx";
 
 const IMAGE_PRESETS = [
   {
@@ -689,6 +690,13 @@ export default function App() {
           <Bot size={16} /> Agents DEBO ({roles.length})
         </button>
         <button
+          className={`tab-btn ${tab === "smartmatch" ? "active" : ""}`}
+          onClick={() => setTab("smartmatch")}
+          type="button"
+        >
+          <Sparkles size={16} /> Smart Match
+        </button>
+        <button
           className={`tab-btn ${tab === "opportunities" ? "active" : ""}`}
           onClick={() => setTab("opportunities")}
           type="button"
@@ -727,6 +735,8 @@ export default function App() {
           <Copy size={16} /> Formulaires 2027
         </a>
       </nav>
+
+      {tab === "smartmatch" && <SmartMatchPanel session={session} />}
 
       {tab === "opportunities" && (
         <OpportunitiesPanel

@@ -243,6 +243,33 @@ def main() -> int:
                         warnings.append(f"Skill {skill_id} missing expected marker: {needle!r}")
             infos.append(f"Checked {len(expected_markers)} core Supabase skills")
 
+    # 5. Smart Match snapshot check
+    smart_path = REPO_ROOT / "debo-dashboard" / "public" / "smart-matches.json"
+    if smart_path.exists():
+        try:
+            sm = json.loads(smart_path.read_text(encoding="utf-8"))
+            matches = sm.get("matches", [])
+            roi = sm.get("asset_unlock_roi", [])
+            summary = sm.get("summary", {})
+            if not matches:
+                errors.append("smart-matches.json has 0 matches")
+            for m in matches:
+                sc = m.get("total_score")
+                if not isinstance(sc, (int, float)) or sc < 0 or sc > 100:
+                    errors.append(f"Invalid score {sc!r} for {m.get('project_id')} × {m.get('opportunity_name')}")
+                    break
+            if summary.get("priority", 0) == 0:
+                warnings.append("smart-matches.json reports 0 PRIORITY matches")
+            infos.append(
+                f"smart-matches.json OK ({len(matches)} snapshot rows, "
+                f"PRIORITY={summary.get('priority', '?')}, UNLOCKABLE={summary.get('unlockable', '?')}, "
+                f"READY={summary.get('ready', '?')}, ROI={len(roi)})"
+            )
+        except Exception as exc:
+            errors.append(f"smart-matches.json invalid JSON: {exc}")
+    else:
+        warnings.append("debo-dashboard/public/smart-matches.json missing")
+
     # Report
     print("=== DEBO Drift Check ===")
     for msg in infos:
