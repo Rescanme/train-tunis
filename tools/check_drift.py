@@ -270,6 +270,21 @@ def main() -> int:
     else:
         warnings.append("debo-dashboard/public/smart-matches.json missing")
 
+    # 6. Onboarding opportunity catalog check
+    cat_path = REPO_ROOT / "tools" / "data" / "opportunities-catalog.json"
+    if cat_path.exists():
+        try:
+            cat = json.loads(cat_path.read_text(encoding="utf-8"))
+            c_opps = cat.get("opportunities", [])
+            c_tags = cat.get("controlled_disciplines", [])
+            if not c_opps or not c_tags:
+                errors.append("opportunities-catalog.json is missing opportunities or controlled_disciplines")
+            infos.append(f"opportunities-catalog.json OK ({len(c_opps)} open/permanent calls, {len(c_tags)} controlled tags)")
+        except Exception as exc:
+            errors.append(f"opportunities-catalog.json invalid JSON: {exc}")
+    else:
+        warnings.append("tools/data/opportunities-catalog.json missing")
+
     # Report
     print("=== DEBO Drift Check ===")
     for msg in infos:
