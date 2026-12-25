@@ -306,13 +306,13 @@ export default function FormsPage() {
       <main className="forms-list">
         <section className="forms-ext-banner">
           <div>
-            <strong>Extension Brave / Chrome v1.2.1 — 11 projets · 22 opportunités · 50 packs (24/12)</strong>
+            <strong>Extension Brave / Chrome v1.2.2 — 11 projets · 22 opportunités · 50 packs (25/12)</strong>
             <p>
               Synchronisée avec <code>forms-data.json</code> (DENYA enrichi : Micro d&apos;Or 2023, Musikfest, Great Escape, Music Imbizo, Wijhat). 0 auto-submit (R-001).
             </p>
           </div>
           <a href="/debo-autofill-ext.zip" download className="forms-open-btn">
-            Télécharger v1.2.1
+            Télécharger v1.2.2
           </a>
         </section>
 

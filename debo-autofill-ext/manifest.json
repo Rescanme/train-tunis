@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "DEBO 1-Click Form Autofill",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Remplit tous les champs réels scannés (Musikfest, Departure SOLO, Great Escape, Music Imbizo, Winnipeg, T.U. Jazz). 0 auto-submit (R-001).",
   "permissions": ["activeTab", "scripting", "storage"],
   "host_permissions": ["https://debo-dashboard.vercel.app/*"],

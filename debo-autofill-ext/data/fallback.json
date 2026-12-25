@@ -1,5 +1,5 @@
 {
-  "version": "2.2.0",
+  "version": "2.2.1",
   "updated_at": "2026-12-25",
   "contact": {
     "full_name": "Mohamed Seddik KEKLI",
@@ -678,14 +678,14 @@
       "bio_long": "Active since 2012, StreetMan (M'hamed Khanteche) is a Tunisian urban visual artist, interior decorator, and mixed-media streetwear designer based in Tunis. Trained in architecture and urban planning (UIK; ENAU 2014–2016) and audiovisual studies (ESAC 2016–2017), his signature visual language moves from traditional Tunisian wrought-iron geometric rhythms (I – Patterns) into fluid organic forms (II – Organic), spanning large-scale murals, football banners, interior wall staging, and hand-painted streetwear. Featured by Al Jazeera (December 2023) and Lost in Tunis (2017).",
       "bio_100": "StreetMan (M'hamed Khanteche) is a Tunis-based urban artist, interior decorator, and streetwear designer active since 2012. Trained in architecture (UIK, ENAU 2014–2016) and film/audiovisual (ESAC 2016–2017), his work spans large-scale murals, graffiti, interior walls, and hand-painted streetwear. His signature series bridge Tunisian wrought-iron geometry and organic forms. Featured by Al Jazeera (2023) and Lost in Tunis (2017).",
       "press_url": "https://www.aljazeera.com/gallery/2023/12/27/photos-whos-in-charge-of-tunisias-streets-writings-on-the-wall",
+      "epk_url": "https://debo-dashboard.vercel.app/epk/streetman-epk.pdf",
       "press_coverage": "Al Jazeera (27 Dec 2023): https://www.aljazeera.com/gallery/2023/12/27/photos-whos-in-charge-of-tunisias-streets-writings-on-the-wall | Lost in Tunis (19 Jan 2017): https://lostintunis.com/streetman-mysterious-tunisian-tagger/",
       "distinctive": "Signature urban figure and geometric-to-organic series inspired by traditional Tunisian wrought iron; featured by Al Jazeera (2023).",
       "goals": "International mural festivals, urban art residencies, public-space commissions, and workshops.",
-      "additional_comments": "Artist contact: M'hamed Khanteche — mhamed.khanteche@gmail.com | +216 23 719 122 | Dropbox EPK/CV (17 p.): /DEBO JumpOff System/02 Projets/DEBO-0008/Khanteche M'hamed.pdf. Authorized public name: StreetMan.",
+      "additional_comments": "Artist contact: M'hamed Khanteche — mhamed.khanteche@gmail.com | +216 23 719 122 | Web EPK (17 p., 3.42 MB): https://debo-dashboard.vercel.app/epk/streetman-epk.pdf | Dropbox archive: /DEBO JumpOff System/02 Projets/DEBO-0008/Khanteche M'hamed.pdf (18.3 MB master) & STREETMAN_EPK_WEB_2026.pdf (3.42 MB). Authorized public name: StreetMan (no public IG/video URL verified — homonyms excluded).",
       "mp3_files": [],
       "missing_assets": [
-        "Instagram / public portfolio URL (not embedded in PDF)",
-        "Lighter web-ready EPK (<5 MB) for portal uploads (source PDF is 18.3 MB)",
+        "Instagram / public portfolio URL (not embedded in PDF; online homonyms excluded)",
         "Public video / teaser link (for calls requiring video)"
       ]
     },
@@ -1096,7 +1096,7 @@
         {
           "label": "Visuels / vidéos / presse",
           "field": "press_coverage",
-          "note": "STREETMAN : portfolio/CV 17 p. validé (Khanteche M'hamed.pdf)"
+          "note": "STREETMAN : EPK web 3.42 MB prêt (streetman-epk.pdf)"
         },
         {
           "label": "Contact",
@@ -1148,7 +1148,7 @@
         {
           "label": "Dossier / vidéos / presse",
           "field": "epk_url",
-          "note": "STREETMAN : portfolio/CV 17 p. validé (Khanteche M'hamed.pdf)"
+          "note": "STREETMAN : EPK web 3.42 MB prêt (streetman-epk.pdf)"
         },
         {
           "label": "Financement voyage (ex. Wijhat)",
@@ -1226,7 +1226,7 @@
         {
           "label": "Work samples / EPK / Videos / Press",
           "field": "epk_url",
-          "note": "EPK général 13 p. dispo pour DEBO-0000/0001 ; portfolio 17 p. validé pour STREETMAN"
+          "note": "EPK général 13 p. dispo pour DEBO-0000/0001 ; EPK web 3.42 MB prêt pour STREETMAN"
         },
         {
           "label": "Contact Name / Email / Phone",
@@ -1327,7 +1327,7 @@
           "label": "PDF Portfolio + CV",
           "field": "epk_url",
           "required": true,
-          "note": "STREETMAN : Khanteche M'hamed.pdf (17 p., validé) · PHOSPHENES : photos/teaser attendus"
+          "note": "STREETMAN : streetman-epk.pdf (17 p., 3.42 MB web) · PHOSPHENES : photos/teaser attendus"
         },
         {
           "label": "Technical / Site requirements",
