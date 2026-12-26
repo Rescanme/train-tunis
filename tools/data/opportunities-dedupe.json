@@ -1100,6 +1100,77 @@
       "url_apply": null,
       "bucket": "C_BOOKING_DIRECT",
       "etat_appel": "INCONNU"
+    },
+    {
+      "dedupe_key": "prince-claus-seed-awards|netherlands|2027",
+      "nom": "Prince Claus Seed Awards 2027",
+      "url_apply": "https://princeclausfund.nl/awards-and-programmes/seed-award",
+      "bucket": "A_QUALIFIEE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "villa-albertine-recanati-kaplan|usa|2027",
+      "nom": "Villa Albertine Recanati-Kaplan Prize 2027-2028",
+      "url_apply": "https://tanitxr.org/opportunities/",
+      "bucket": "A_QUALIFIEE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "folkest-showcase-upbeat|italy|2027",
+      "nom": "Folkest Showcase (UPBEAT) 2027",
+      "url_apply": "https://www.folkest.com/en/folkest-world-music-showcase/",
+      "bucket": "A_QUALIFIEE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "univ-lorraine-fresque-brabois|france|2027",
+      "nom": "Université de Lorraine — Fresque murale Campus Brabois Santé",
+      "url_apply": "https://www.alternatif-art.com/appel-a-candidature/commande-artistique-pour-la-realisation-dune-fresque-murale-au-campus-brabois-sante-de-nancy/",
+      "bucket": "A_QUALIFIEE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "audioblast-festival-apo33|france|2027",
+      "nom": "AUDIOBLAST Festival 2027 (APO33 — 30 ans)",
+      "url_apply": "https://apo33.frama.space/apps/forms/s/dx3okjmPxkiPmC2R6CXfTRYy",
+      "bucket": "A_QUALIFIEE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "nawat-fes-residency|morocco|2027",
+      "nom": "Nawat Fes Artist Residencies 2027-2028",
+      "url_apply": "https://nawatfes.org/",
+      "bucket": "A_QUALIFIEE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "421-residency-wana|uae|2027",
+      "nom": "421 Residency Programme 2027 (WANA & South Asia)",
+      "url_apply": "https://on-the-move.org/news/421-residency-artists-west-asia-north-africa-and-south-asia-2027-uae",
+      "bucket": "A_QUALIFIEE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "eu-com-e-open-arts|europe|2027",
+      "nom": "EU-COM-E — Open Arts Participatory Art Projects 2027",
+      "url_apply": "https://circularmuseum.eu",
+      "bucket": "A_QUALIFIEE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "culture-moves-europe-individual|europe|2027",
+      "nom": "Culture Moves Europe — Individual Mobility 2026-2027",
+      "url_apply": "https://portal.gap.goethe.de/en-US/",
+      "bucket": "A_QUALIFIEE",
+      "etat_appel": "OUVERT"
+    },
+    {
+      "dedupe_key": "culture-moves-europe-hosts|europe|2027",
+      "nom": "Culture Moves Europe — Call for Residency Hosts 2026-2027",
+      "url_apply": "https://portal.gap.goethe.de/en-US/",
+      "bucket": "A_QUALIFIEE",
+      "etat_appel": "OUVERT"
     }
-  ]
+  ],
+  "count": 167
 }
