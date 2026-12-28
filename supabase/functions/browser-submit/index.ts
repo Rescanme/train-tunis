@@ -1,4 +1,4 @@
-// Supabase Edge Function: browser-submit (v1 — ZERO-DEPENDENCY, ES256-safe auth, Steel.dev + Browserbase CDP runner)
+// Supabase Edge Function: browser-submit (v2 — ZERO-DEPENDENCY, ES256-safe auth, Steel.dev + Browserbase CDP runner)
 // Uses Supabase secrets: steel_api_key / STEEL_API_KEY and Browserbase_api_key / BROWSERBASE_API_KEY (+ optional BROWSERBASE_PROJECT_ID).
 //
 // Actions (POST JSON):
@@ -147,10 +147,12 @@ function getBrowserbaseKey(): string | undefined {
 async function createSteelSession(): Promise<SessionInfo> {
   const key = getSteelKey();
   if (!key) throw new Error("Secret steel_api_key absent.");
+  const projectId = readEnvAny(["STEEL_PROJECT_ID", "steel_project_id"]);
+  const bodyObj: Record<string, unknown> = projectId ? { projectId } : {};
   const res = await fetchWithTimeout(`${STEEL_API}/sessions`, {
     method: "POST",
     headers: { "Steel-Api-Key": key, "Content-Type": "application/json" },
-    body: JSON.stringify({ useProxy: false, solveCaptcha: false, timeout: 600_000 }),
+    body: JSON.stringify(bodyObj),
   });
   const text = await res.text();
   if (!res.ok) throw new Error(`Steel session HTTP ${res.status}: ${text.slice(0, 300)}`);
@@ -196,31 +198,47 @@ async function releaseSteelSession(sessionId: string): Promise<void> {
   }).catch(() => {});
 }
 
-async function resolveBrowserbaseProjectId(key: string): Promise<string> {
+async function resolveBrowserbaseProjectId(key: string): Promise<string | undefined> {
   const configured = readEnvAny(["BROWSERBASE_PROJECT_ID", "Browserbase_project_id"]);
   if (configured) return configured;
-  const res = await fetchWithTimeout(`${BROWSERBASE_API}/projects`, {
-    headers: { "X-BB-API-Key": key },
-  });
-  const text = await res.text();
-  if (!res.ok) throw new Error(`Browserbase projects HTTP ${res.status}: ${text.slice(0, 200)}`);
-  const data = JSON.parse(text) as Array<{ id: string }>;
-  if (!Array.isArray(data) || !data[0]?.id) throw new Error("Aucun projet Browserbase trouvé pour cette clé.");
-  return data[0].id;
+  try {
+    const res = await fetchWithTimeout(`${BROWSERBASE_API}/projects`, {
+      headers: { "X-BB-API-Key": key },
+    });
+    if (!res.ok) return undefined;
+    const data = (await res.json().catch(() => [])) as Array<{ id: string }>;
+    return Array.isArray(data) && data[0]?.id ? data[0].id : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 async function createBrowserbaseSession(): Promise<SessionInfo> {
   const key = getBrowserbaseKey();
   if (!key) throw new Error("Secret Browserbase_api_key absent.");
   const projectId = await resolveBrowserbaseProjectId(key);
-  const res = await fetchWithTimeout(`${BROWSERBASE_API}/sessions`, {
-    method: "POST",
-    headers: { "X-BB-API-Key": key, "Content-Type": "application/json" },
-    body: JSON.stringify({ projectId }),
-  });
-  const text = await res.text();
-  if (!res.ok) throw new Error(`Browserbase session HTTP ${res.status}: ${text.slice(0, 300)}`);
-  const data = JSON.parse(text) as { id: string; connectUrl?: string };
+  const attempts: Array<Record<string, unknown>> = projectId
+    ? [{ projectId, keepAlive: true }, { projectId }, {}]
+    : [{ keepAlive: true }, {}];
+  let data: { id: string; connectUrl?: string } | null = null;
+  let lastErr = "";
+  for (const body of attempts) {
+    const res = await fetchWithTimeout(`${BROWSERBASE_API}/sessions`, {
+      method: "POST",
+      headers: { "X-BB-API-Key": key, "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const text = await res.text();
+    if (res.ok) {
+      data = JSON.parse(text) as { id: string; connectUrl?: string };
+      break;
+    }
+    lastErr = `Browserbase session HTTP ${res.status}: ${text.slice(0, 300)}`;
+    if (res.status !== 400 && res.status !== 402 && res.status !== 403 && res.status !== 422) {
+      throw new Error(lastErr);
+    }
+  }
+  if (!data) throw new Error(lastErr || "Browserbase session failed.");
   let liveViewerUrl: string | null = null;
   try {
     const dbg = await fetchWithTimeout(`${BROWSERBASE_API}/sessions/${encodeURIComponent(data.id)}/debug`, {
@@ -275,6 +293,61 @@ async function releaseBrowserbaseSession(sessionId: string): Promise<void> {
     headers: { "X-BB-API-Key": key, "Content-Type": "application/json" },
     body: JSON.stringify({ status: "REQUEST_RELEASE", ...(projectId ? { projectId } : {}) }),
   }).catch(() => {});
+}
+
+async function releaseSession(s: SessionInfo | null): Promise<void> {
+  if (!s?.sessionId) return;
+  if (s.provider === "steel") await releaseSteelSession(s.sessionId);
+  else await releaseBrowserbaseSession(s.sessionId);
+}
+
+async function acquireConnectedSession(
+  pref: "auto" | Provider,
+  existingId?: string,
+): Promise<{ session: SessionInfo; cdp: CdpClient; sid: string }> {
+  if (existingId) {
+    const s = await acquireSession(pref, existingId);
+    try {
+      const cdp = await CdpClient.connect(s.wsUrl);
+      const sid = await cdp.attachToPage();
+      return { session: s, cdp, sid };
+    } catch (e) {
+      throw new Error(`cdp_connect (${s.provider}): ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+  const errors: string[] = [];
+  const order: Provider[] = pref === "browserbase"
+    ? ["browserbase"]
+    : pref === "steel"
+      ? ["steel"]
+      : ["steel", "browserbase"];
+  for (const p of order) {
+    let created: SessionInfo | null = null;
+    try {
+      created = p === "steel" ? await createSteelSession() : await createBrowserbaseSession();
+      const cdp = await CdpClient.connect(created.wsUrl);
+      const sid = await cdp.attachToPage();
+      return { session: created, cdp, sid };
+    } catch (e) {
+      if (created) await releaseSession(created);
+      errors.push(`${p}: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+  throw new Error(`Impossible de créer/connecter une session cloud (${errors.join(" | ")})`);
+}
+
+async function waitForPageReady(cdp: CdpClient, sid: string, maxWaitMs = 8000): Promise<void> {
+  const start = Date.now();
+  while (Date.now() - start < maxWaitMs) {
+    try {
+      const state = await cdp.evalJson<string>(sid, "document.readyState");
+      if (state === "complete" || state === "interactive") {
+        await sleep(1200);
+        return;
+      }
+    } catch { /* navigating */ }
+    await sleep(500);
+  }
 }
 
 async function acquireSession(pref: "auto" | Provider, existingId?: string): Promise<SessionInfo> {
@@ -495,19 +568,24 @@ Deno.serve(async (req: Request) => {
 
   let session: SessionInfo | null = null;
   let cdp: CdpClient | null = null;
+  let step = "acquire_session";
+  const createdFresh = !payload.sessionId;
   try {
     const existingSessionId = payload.sessionId ? String(payload.sessionId).trim() : undefined;
-    session = await acquireSession(providerPref, existingSessionId);
-    cdp = await CdpClient.connect(session.wsUrl);
-    const sid = await cdp.attachToPage();
+    const conn = await acquireConnectedSession(providerPref, existingSessionId);
+    session = conn.session;
+    cdp = conn.cdp;
+    const sid = conn.sid;
+    step = "cdp_enable";
     await cdp.send("Page.enable", {}, sid);
     await cdp.send("Runtime.enable", {}, sid);
 
     if (payload.url) {
       const safe = isSafeHttpUrl(String(payload.url));
       if (!safe) return jsonResponse({ error: "URL invalide ou bloquée (SSRF guard)." }, 400, ch);
+      step = "page_navigate";
       await cdp.send("Page.navigate", { url: safe.toString() }, sid);
-      await sleep(Math.min(Math.max(Number(payload.waitMs || 4500), 1000), 15000));
+      await waitForPageReady(cdp, sid, Math.min(Math.max(Number(payload.waitMs || 7000), 1500), 15000));
     }
 
     if (action === "open") {
@@ -582,9 +660,16 @@ Deno.serve(async (req: Request) => {
         });
       })(${JSON.stringify(fields)})`);
 
+      step = "file_upload";
       const fileReport: Array<Record<string, unknown>> = [];
       for (const f of files) {
         try {
+          const sel = f.selector || 'input[type="file"]';
+          const hasInput = await cdp.evalJson<boolean>(sid, `!!document.querySelector(${JSON.stringify(sel)})`);
+          if (!hasInput) {
+            fileReport.push({ filename: f.filename, ok: false, reason: "no_file_input_on_page", selector: sel });
+            continue;
+          }
           let b64 = f.base64 || "";
           if (!b64 && f.url) {
             const safeFileUrl = isSafeHttpUrl(f.url);
@@ -592,7 +677,7 @@ Deno.serve(async (req: Request) => {
               fileReport.push({ filename: f.filename, ok: false, reason: "blocked_file_url" });
               continue;
             }
-            const fr = await fetchWithTimeout(safeFileUrl.toString(), {}, 20_000);
+            const fr = await fetchWithTimeout(safeFileUrl.toString(), {}, 15_000);
             if (!fr.ok) {
               fileReport.push({ filename: f.filename, ok: false, reason: `fetch_http_${fr.status}` });
               continue;
@@ -608,12 +693,18 @@ Deno.serve(async (req: Request) => {
             fileReport.push({ filename: f.filename, ok: false, reason: "empty_file" });
             continue;
           }
-          const sel = f.selector || 'input[type="file"]';
           const mime = f.mimeType || "application/pdf";
+          await cdp.evalJson<boolean>(sid, `(() => { window.__deboUploadB64 = ""; return true; })()`);
+          const CHUNK = 180_000;
+          for (let i = 0; i < b64.length; i += CHUNK) {
+            const part = b64.slice(i, i + CHUNK);
+            await cdp.evalJson<boolean>(sid, `(() => { window.__deboUploadB64 += ${JSON.stringify(part)}; return true; })()`);
+          }
           const ok = await cdp.evalJson<boolean>(sid, `(() => {
             const inp = document.querySelector(${JSON.stringify(sel)});
             if (!inp) return false;
-            const bin = atob(${JSON.stringify(b64)});
+            const bin = atob(window.__deboUploadB64 || "");
+            delete window.__deboUploadB64;
             const arr = new Uint8Array(bin.length);
             for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
             const file = new File([arr], ${JSON.stringify(f.filename)}, { type: ${JSON.stringify(mime)} });
@@ -683,8 +774,12 @@ Deno.serve(async (req: Request) => {
 
     return jsonResponse({ error: `Action inconnue : ${action}` }, 400, ch);
   } catch (err) {
+    if (createdFresh && session) {
+      await releaseSession(session);
+    }
     return jsonResponse({
       error: err instanceof Error ? err.message : String(err),
+      step,
       provider: session?.provider ?? null,
       sessionId: session?.sessionId ?? null,
       liveViewerUrl: session?.liveViewerUrl ?? null,

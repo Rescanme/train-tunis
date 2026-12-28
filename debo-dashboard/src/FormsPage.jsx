@@ -18,7 +18,7 @@ import {
   FORMS_CONTACT,
   FORMS_OPPORTUNITIES,
 } from "./data/formsData.js";
-import { callEdgeFunction } from "./lib/supabase.js";
+import { callEdgeFunction, supabase } from "./lib/supabase.js";
 
 const STORAGE_KEY = "debo_forms_status_v1";
 
@@ -170,6 +170,39 @@ export default function FormsPage() {
   const [copiedId, setCopiedId] = useState(null);
   const [smartIndex, setSmartIndex] = useState({});
   const [cloudByPair, setCloudByPair] = useState({});
+  const [authUser, setAuthUser] = useState(undefined);
+  const [healthState, setHealthState] = useState({ loading: false, data: null, error: null });
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      setAuthUser(data?.session?.user || null);
+    }).catch(() => setAuthUser(null));
+    const { data: sub } = supabase.auth.onAuthStateChange((_ev, session) => {
+      setAuthUser(session?.user || null);
+    });
+    return () => sub?.subscription?.unsubscribe?.();
+  }, []);
+
+  const handleCloudHealth = async () => {
+    setHealthState({ loading: true, data: null, error: null });
+    try {
+      const res = await callEdgeFunction("browser-submit", { action: "health" });
+      if (!res.ok) {
+        setHealthState({
+          loading: false,
+          data: null,
+          error:
+            res.status === 401
+              ? "Non connecté : ouvre le Dashboard (/) pour te connecter une fois."
+              : res.data?.error || `HTTP ${res.status}`,
+        });
+        return;
+      }
+      setHealthState({ loading: false, data: res.data?.status || res.data, error: null });
+    } catch (err) {
+      setHealthState({ loading: false, data: null, error: err instanceof Error ? err.message : String(err) });
+    }
+  };
 
   const handleCloudFill = async (pairKey, opp, artist, scannedRows) => {
     if (!opp?.url) return;
@@ -193,10 +226,11 @@ export default function FormsPage() {
         ...(action === "fill" ? { fields, files } : {}),
       });
       if (!res.ok) {
+        const stepTag = res.data?.step ? ` [étape: ${res.data.step}]` : "";
         const msg =
           res.status === 401
-            ? "Connecte-toi d'abord sur le Dashboard (/) pour lancer Steel / Browserbase."
-            : res.data?.error || `HTTP ${res.status}`;
+            ? "Non connecté : clique sur « Dashboard » en haut à droite pour te connecter puis reviens ici."
+            : `${res.data?.error || `HTTP ${res.status}`}${stepTag}`;
         setCloudByPair((prev) => ({ ...prev, [pairKey]: { error: msg } }));
         return;
       }
@@ -359,16 +393,47 @@ export default function FormsPage() {
       </header>
 
       <main className="forms-list">
-        <section className="forms-ext-banner">
+        <section className="forms-ext-banner" style={{ flexWrap: "wrap", gap: "10px" }}>
           <div>
-            <strong>Extension Brave / Chrome v1.2.2 — 11 projets · 22 opportunités · 50 packs (25/12)</strong>
+            <strong>Cloud Browser (Steel.dev + Browserbase) — Extension v1.2.3</strong>
             <p>
-              Synchronisée avec <code>forms-data.json</code> (DENYA enrichi : Micro d&apos;Or 2023, Musikfest, Great Escape, Music Imbizo, Wijhat). 0 auto-submit (R-001).
+              {authUser === null ? (
+                <span style={{ color: "#fde68a" }}>
+                  Session Supabase non connectée — <a href="/" style={{ color: "#fbbf24", textDecoration: "underline" }}>connecte-toi ici</a> pour activer <code>Remplir en cloud</code>.
+                </span>
+              ) : authUser ? (
+                <span>
+                  Connecté ({authUser.email || "session OK"}) · 0 auto-submit (R-001) · Vérifie les champs dans le navigateur live avant Submit.
+                </span>
+              ) : (
+                <span>Vérification de session Supabase...</span>
+              )}
             </p>
+            {healthState.error && (
+              <p style={{ color: "#fecaca", marginTop: "4px" }}>Test cloud échoué : {healthState.error}</p>
+            )}
+            {healthState.data && (
+              <p style={{ color: "#bbf7d0", marginTop: "4px" }}>
+                Steel : {healthState.data.steel?.ok ? `OK (HTTP ${healthState.data.steel.http})` : `ERR (${healthState.data.steel?.http || healthState.data.steel?.error || "absent"})`}
+                {" · "}
+                Browserbase : {healthState.data.browserbase?.ok ? `OK (HTTP ${healthState.data.browserbase.http}, ${healthState.data.browserbase.projectCount ?? 0} projet)` : `ERR (${healthState.data.browserbase?.http || healthState.data.browserbase?.error || "absent"})`}
+              </p>
+            )}
           </div>
-          <a href="/debo-autofill-ext.zip" download className="forms-open-btn">
-            Télécharger v1.2.3
-          </a>
+          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+            <button
+              type="button"
+              className="f-status-btn"
+              disabled={healthState.loading}
+              onClick={handleCloudHealth}
+            >
+              {healthState.loading ? <Loader2 size={14} className="spin" /> : <Globe size={14} />}
+              {healthState.loading ? " Test..." : " Tester le cloud"}
+            </button>
+            <a href="/debo-autofill-ext.zip" download className="forms-open-btn">
+              Télécharger v1.2.3
+            </a>
+          </div>
         </section>
 
         {visibleOpps.length === 0 && (
@@ -606,7 +671,7 @@ export default function FormsPage() {
                       justifyContent: "space-between",
                     }}
                   >
-                    <div style={{ display: "flex", flexDirection: "column", gap: "3px", fontSize: "12px" }}>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "3px", fontSize: "12px", flex: "1 1 260px" }}>
                       <strong>
                         Session {cr.provider} prête · {filledTotal > 0 ? `${filledOk}/${filledTotal} champs remplis` : `${cr.fieldsCount || 0} champs détectés`}
                         {filesTotal > 0 ? ` · EPK ${filesOk}/${filesTotal}` : ""}
@@ -616,6 +681,40 @@ export default function FormsPage() {
                           ? "Captcha / Turnstile détecté — complète et clique Submit dans le navigateur live."
                           : "Relis les champs et clique Submit dans le navigateur live (aucun envoi auto)."}
                       </span>
+                      {(Array.isArray(cr.filled) && cr.filled.length > 0) || (Array.isArray(cr.files) && cr.files.length > 0) ? (
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: "4px", marginTop: "4px" }}>
+                          {(cr.filled || []).map((it, idx) => (
+                            <span
+                              key={`cf_${idx}`}
+                              style={{
+                                fontSize: "10.5px",
+                                padding: "2px 6px",
+                                borderRadius: "6px",
+                                background: it.ok ? "rgba(16,185,129,0.2)" : "rgba(239,68,68,0.2)",
+                                color: it.ok ? "#a7f3d0" : "#fecaca",
+                              }}
+                              title={it.reason || it.selected || it.kind || ""}
+                            >
+                              {it.ok ? "✓" : "✗"} {it.target}{!it.ok && it.reason ? ` (${it.reason})` : ""}
+                            </span>
+                          ))}
+                          {(cr.files || []).map((f, idx) => (
+                            <span
+                              key={`cfile_${idx}`}
+                              style={{
+                                fontSize: "10.5px",
+                                padding: "2px 6px",
+                                borderRadius: "6px",
+                                background: f.ok ? "rgba(16,185,129,0.2)" : "rgba(245,158,11,0.2)",
+                                color: f.ok ? "#a7f3d0" : "#fde68a",
+                              }}
+                              title={f.reason || f.selector || ""}
+                            >
+                              {f.ok ? "✓ PDF" : "✗ PDF"} {f.filename}{!f.ok && f.reason ? ` (${f.reason})` : ""}
+                            </span>
+                          ))}
+                        </div>
+                      ) : null}
                     </div>
                     <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
                       {cr.liveViewerUrl && (
