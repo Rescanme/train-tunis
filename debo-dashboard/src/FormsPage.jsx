@@ -207,12 +207,23 @@ export default function FormsPage() {
   const handleCloudFill = async (pairKey, opp, artist, scannedRows) => {
     if (!opp?.url) return;
     setCloudByPair((prev) => ({ ...prev, [pairKey]: { loading: true } }));
-    const fields = scannedRows
-      .filter((r) => !r.missing && r.value)
-      .map((r) => ({
-        label: r.label.replace(/\s*\*$/, ""),
-        value: String(r.value),
-      }));
+    const fields = [];
+    for (const r of scannedRows) {
+      if (r.missing || !r.value) continue;
+      const lbl = r.label.replace(/\s*\*$/, "");
+      const val = String(r.value);
+      // Split combined contact rows into atomic inputs for reliable matching
+      if (/contact/i.test(lbl) && /email/i.test(lbl) && /phone/i.test(lbl) && val.includes("·")) {
+        const parts = val.split("·").map((s) => s.trim());
+        if (parts[0]) fields.push({ label: "Contact Name", value: parts[0] });
+        const em = parts.find((p) => /@/.test(p));
+        if (em) fields.push({ label: "Email", value: em });
+        const ph = parts.find((p) => /\+\d/.test(p));
+        if (ph) fields.push({ label: "Phone", value: ph });
+      } else {
+        fields.push({ label: lbl, value: val });
+      }
+    }
     const files =
       artist?.epk_url && /^https?:\/\//i.test(artist.epk_url) && /\.pdf(\?|$)/i.test(artist.epk_url)
         ? [{ url: artist.epk_url, filename: `${(artist.id || artist.key || "epk").toLowerCase()}-epk.pdf`, mimeType: "application/pdf" }]
@@ -675,12 +686,42 @@ export default function FormsPage() {
                       <strong>
                         Session {cr.provider} prête · {filledTotal > 0 ? `${filledOk}/${filledTotal} champs remplis` : `${cr.fieldsCount || 0} champs détectés`}
                         {filesTotal > 0 ? ` · EPK ${filesOk}/${filesTotal}` : ""}
+                        {typeof cr.fieldsCount === "number" ? ` · ${cr.fieldsCount} champ(s) sur la page` : ""}
                       </strong>
+                      {cr.pageTitle && (
+                        <span style={{ opacity: 0.85, fontSize: "11px" }}>
+                          Page : {cr.pageTitle}{cr.pageUrl && cr.pageUrl !== opp.url ? ` (${cr.pageUrl})` : ""}
+                        </span>
+                      )}
                       <span>
                         {cr.captchaDetected
                           ? "Captcha / Turnstile détecté — complète et clique Submit dans le navigateur live."
-                          : "Relis les champs et clique Submit dans le navigateur live (aucun envoi auto)."}
+                          : filledTotal > 0 && filledOk === 0 && cr.fieldsCount === 0
+                            ? "Aucun champ visible sur cette URL (page d'accueil, étape 1 à ouvrir, ou cookie wall) — clique Ouvrir live."
+                            : "Relis les champs et clique Submit dans le navigateur live (aucun envoi auto)."}
                       </span>
+                      {Array.isArray(cr.detectedFields) && cr.detectedFields.length > 0 && (
+                        <details style={{ marginTop: "4px", fontSize: "11px", color: "#cbd5e1" }}>
+                          <summary style={{ cursor: "pointer" }}>
+                            Voir les {cr.detectedFields.length} champ(s) détecté(s) sur la page
+                          </summary>
+                          <div style={{ display: "flex", flexWrap: "wrap", gap: "4px", marginTop: "4px" }}>
+                            {cr.detectedFields.map((df, idx) => (
+                              <span
+                                key={`df_${idx}`}
+                                style={{
+                                  padding: "2px 6px",
+                                  borderRadius: "6px",
+                                  background: "rgba(15,23,42,0.7)",
+                                  border: "1px solid rgba(148,163,184,0.25)",
+                                }}
+                              >
+                                {df.label || df.placeholder || df.name || df.id || df.type || df.tag} ({df.tag}/{df.type || "text"})
+                              </span>
+                            ))}
+                          </div>
+                        </details>
+                      )}
                       {(Array.isArray(cr.filled) && cr.filled.length > 0) || (Array.isArray(cr.files) && cr.files.length > 0) ? (
                         <div style={{ display: "flex", flexWrap: "wrap", gap: "4px", marginTop: "4px" }}>
                           {(cr.filled || []).map((it, idx) => (

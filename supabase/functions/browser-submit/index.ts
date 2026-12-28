@@ -1,4 +1,4 @@
-// Supabase Edge Function: browser-submit (v2 — ZERO-DEPENDENCY, ES256-safe auth, Steel.dev + Browserbase CDP runner)
+// Supabase Edge Function: browser-submit (v3 — ZERO-DEPENDENCY, ES256-safe auth, Steel.dev + Browserbase CDP runner, smart fuzzy matcher + detectedFields)
 // Uses Supabase secrets: steel_api_key / STEEL_API_KEY and Browserbase_api_key / BROWSERBASE_API_KEY (+ optional BROWSERBASE_PROJECT_ID).
 //
 // Actions (POST JSON):
@@ -605,6 +605,32 @@ Deno.serve(async (req: Request) => {
 
       const fillReport = await cdp.evalJson<Array<Record<string, unknown>>>(sid, `((items) => {
         const norm = (s) => (s || '').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+        const tokens = (s) => new Set(norm(s).split(' ').filter((w) => w.length >= 3 && !['the','and','for','with','des','les','une','pour','your','optional','required'].includes(w)));
+        const SYNONYMS = [
+          ['email', 'mail', 'correo', 'courriel', 'e-mail'],
+          ['phone', 'tel', 'telephone', 'telefone', 'mobile', 'whatsapp', 'cell'],
+          ['country', 'pais', 'pays', 'nation', 'nationality'],
+          ['city', 'cidade', 'ville', 'town', 'hometown'],
+          ['state', 'province', 'region', 'estado'],
+          ['name', 'nome', 'nom', 'title', 'titulo', 'band', 'artist', 'performer', 'project', 'group', 'grupo', 'ensemble'],
+          ['entity', 'organization', 'organisation', 'company', 'entidade', 'legal', 'collective', 'coletivo', 'applicant', 'candidato', 'association'],
+          ['bio', 'biography', 'biografia', 'biographie', 'profile', 'perfil', 'about', 'sobre', 'synopsis', 'summary', 'description', 'descricao'],
+          ['concept', 'proposal', 'proposta', 'idea', 'ideia', 'creation', 'criacao', 'project description', 'statement'],
+          ['tech', 'technical', 'tecnica', 'rider', 'stage', 'palco', 'backline', 'equipment', 'feasibility'],
+          ['team', 'equipa', 'equipe', 'members', 'lineup', 'roles', 'composition', 'collaborators'],
+          ['link', 'url', 'website', 'site', 'web', 'portfolio', 'video', 'youtube', 'vimeo', 'press', 'epk', 'media', 'spotify', 'music', 'audio', 'social', 'instagram'],
+          ['genre', 'genero', 'style', 'estilo', 'discipline', 'disciplina', 'category', 'categoria'],
+          ['funding', 'cofunding', 'budget', 'orcamento', 'grant', 'financiamento', 'apoio'],
+        ];
+        const expand = (set) => {
+          const out = new Set(set);
+          for (const w of set) {
+            for (const grp of SYNONYMS) {
+              if (grp.some((g) => w.includes(g) || g.includes(w))) grp.forEach((g) => out.add(g));
+            }
+          }
+          return out;
+        };
         const setVal = (el, val) => {
           el.focus();
           const proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
@@ -620,43 +646,85 @@ Deno.serve(async (req: Request) => {
             const l = document.querySelector('label[for="' + CSS.escape(el.id) + '"]');
             if (l) return l.innerText;
           }
-          const wrap = el.closest('label, [role="listitem"], .fsRow, .form-group, .field');
-          if (wrap) return (wrap.querySelector('label, legend, [role="heading"]') || wrap).innerText || '';
-          return el.getAttribute('aria-label') || el.getAttribute('placeholder') || el.name || '';
+          const wrap = el.closest('label, [role="listitem"], .fsRow, .form-group, .field, .mb-3, .mb-4, fieldset, td, div[class*="field"], div[class*="input"], div[class*="form"]');
+          if (wrap) {
+            const lbl = wrap.querySelector('label, legend, [role="heading"], h3, h4, .label, .control-label');
+            if (lbl) return lbl.innerText || '';
+          }
+          return el.getAttribute('aria-label') || el.getAttribute('placeholder') || el.name || el.id || '';
         };
-        const all = [...document.querySelectorAll('input, textarea, select')].filter((e) => e.type !== 'hidden');
+        const isVis = (el) => {
+          if (el.type === 'file') return false;
+          const r = el.getBoundingClientRect();
+          return r.width > 0 && r.height > 0;
+        };
+        const all = [...document.querySelectorAll('input, textarea, select')].filter((e) => e.type !== 'hidden' && isVis(e));
+        const used = new Set();
+        const scoreEl = (el, it) => {
+          const rawHay = [labelOf(el), el.name || '', el.id || '', el.getAttribute('placeholder') || '', el.getAttribute('aria-label') || ''].join(' ');
+          const hayNorm = norm(rawHay);
+          const itLabel = norm(it.label || '');
+          let score = 0;
+          if (itLabel && hayNorm && hayNorm.includes(itLabel)) score += 100;
+          if (itLabel && hayNorm && itLabel.includes(hayNorm) && hayNorm.length >= 4) score += 70;
+          if (el.type === 'email' && /email|mail|courriel|correo/.test(itLabel)) score += 90;
+          if (el.type === 'tel' && /phone|tel|telefone|mobile/.test(itLabel)) score += 90;
+          if (el.type === 'url' && /url|link|website|site|portfolio|video|press|epk|spotify|social|instagram/.test(itLabel)) score += 80;
+          const wantTok = expand(tokens(it.label || ''));
+          const hayTok = tokens(rawHay);
+          let overlap = 0;
+          for (const w of wantTok) if (hayTok.has(w)) overlap++;
+          score += overlap * 18;
+          if (el.tagName === 'TEXTAREA' && String(it.value || '').length > 90 && overlap > 0) score += 25;
+          if (el.tagName === 'INPUT' && String(it.value || '').length > 180) score -= 15;
+          return score;
+        };
         return items.map((it) => {
           let el = null;
+          let matchedBy = 'exact';
           if (it.selector) el = document.querySelector(it.selector);
-          if (!el && it.name) el = all.find((e) => (e.name || '').toLowerCase() === it.name.toLowerCase());
+          if (!el && it.name) el = all.find((e) => !used.has(e) && (e.name || '').toLowerCase() === it.name.toLowerCase());
           if (!el && it.label) {
             const target = norm(it.label);
-            el = all.find((e) => norm(labelOf(e)).includes(target));
+            el = all.find((e) => !used.has(e) && norm(labelOf(e)).includes(target));
           }
           if (!el && it.placeholder) {
             const target = norm(it.placeholder);
-            el = all.find((e) => norm(e.getAttribute('placeholder') || '').includes(target));
+            el = all.find((e) => !used.has(e) && norm(e.getAttribute('placeholder') || '').includes(target));
+          }
+          if (!el && it.label) {
+            matchedBy = 'fuzzy';
+            let best = null;
+            let bestScore = 35;
+            for (const cand of all) {
+              if (used.has(cand)) continue;
+              const s = scoreEl(cand, it);
+              if (s > bestScore) { bestScore = s; best = cand; }
+            }
+            el = best;
           }
           if (!el) return { target: it.selector || it.name || it.label || it.placeholder, ok: false, reason: 'not_found' };
+          used.add(el);
+          const matchedLabel = labelOf(el).replace(/\\s+/g, ' ').trim().slice(0, 60);
           if (it.kind === 'checkbox') {
             const want = it.value === 'true' || it.value === '1' || it.value === 'yes';
             if (!!el.checked !== want) el.click();
-            return { target: it.label || it.name || it.selector, ok: true, kind: 'checkbox', checked: !!el.checked };
+            return { target: it.label || it.name || it.selector, ok: true, kind: 'checkbox', checked: !!el.checked, matchedBy, matchedLabel };
           }
           if (it.kind === 'radio') {
             el.click();
-            return { target: it.label || it.name || it.selector, ok: true, kind: 'radio' };
+            return { target: it.label || it.name || it.selector, ok: true, kind: 'radio', matchedBy, matchedLabel };
           }
           if (el.tagName === 'SELECT') {
             const v = norm(it.value);
             const opt = [...el.options].find((o) => norm(o.value) === v || norm(o.text) === v || norm(o.text).includes(v));
-            if (!opt) return { target: it.label || it.name || it.selector, ok: false, reason: 'option_not_found' };
+            if (!opt) return { target: it.label || it.name || it.selector, ok: false, reason: 'option_not_found', matchedLabel };
             el.value = opt.value;
             el.dispatchEvent(new Event('change', { bubbles: true }));
-            return { target: it.label || it.name || it.selector, ok: true, kind: 'select', selected: opt.text };
+            return { target: it.label || it.name || it.selector, ok: true, kind: 'select', selected: opt.text, matchedBy, matchedLabel };
           }
           setVal(el, String(it.value ?? ''));
-          return { target: it.label || it.name || it.selector, ok: true, kind: el.tagName.toLowerCase() };
+          return { target: it.label || it.name || it.selector, ok: true, kind: el.tagName.toLowerCase(), matchedBy, matchedLabel };
         });
       })(${JSON.stringify(fields)})`);
 
@@ -720,6 +788,7 @@ Deno.serve(async (req: Request) => {
         }
       }
 
+      step = "inspect_page";
       const page = await inspectPage(cdp, sid);
       return jsonResponse({
         ok: true,
@@ -730,6 +799,8 @@ Deno.serve(async (req: Request) => {
         files: fileReport,
         pageUrl: page.url,
         pageTitle: page.title,
+        fieldsCount: page.fieldsCount,
+        detectedFields: Array.isArray(page.fields) ? (page.fields as Array<unknown>).slice(0, 30) : [],
         captchaDetected: page.captchaDetected,
       }, 200, ch);
     }
