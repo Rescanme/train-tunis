@@ -7,6 +7,8 @@ import {
   ClipboardList,
   Copy,
   ExternalLink,
+  Globe,
+  Loader2,
   RotateCcw,
   XCircle,
 } from "lucide-react";
@@ -16,6 +18,7 @@ import {
   FORMS_CONTACT,
   FORMS_OPPORTUNITIES,
 } from "./data/formsData.js";
+import { callEdgeFunction } from "./lib/supabase.js";
 
 const STORAGE_KEY = "debo_forms_status_v1";
 
@@ -166,6 +169,58 @@ export default function FormsPage() {
   const [selectedArtistByOpp, setSelectedArtistByOpp] = useState({});
   const [copiedId, setCopiedId] = useState(null);
   const [smartIndex, setSmartIndex] = useState({});
+  const [cloudByPair, setCloudByPair] = useState({});
+
+  const handleCloudFill = async (pairKey, opp, artist, scannedRows) => {
+    if (!opp?.url) return;
+    setCloudByPair((prev) => ({ ...prev, [pairKey]: { loading: true } }));
+    const fields = scannedRows
+      .filter((r) => !r.missing && r.value)
+      .map((r) => ({
+        label: r.label.replace(/\s*\*$/, ""),
+        value: String(r.value),
+      }));
+    const files =
+      artist?.epk_url && /^https?:\/\//i.test(artist.epk_url) && /\.pdf(\?|$)/i.test(artist.epk_url)
+        ? [{ url: artist.epk_url, filename: `${(artist.id || artist.key || "epk").toLowerCase()}-epk.pdf`, mimeType: "application/pdf" }]
+        : [];
+    try {
+      const action = fields.length > 0 ? "fill" : "open";
+      const res = await callEdgeFunction("browser-submit", {
+        action,
+        provider: "auto",
+        url: opp.url,
+        ...(action === "fill" ? { fields, files } : {}),
+      });
+      if (!res.ok) {
+        const msg =
+          res.status === 401
+            ? "Connecte-toi d'abord sur le Dashboard (/) pour lancer Steel / Browserbase."
+            : res.data?.error || `HTTP ${res.status}`;
+        setCloudByPair((prev) => ({ ...prev, [pairKey]: { error: msg } }));
+        return;
+      }
+      setCloudByPair((prev) => ({ ...prev, [pairKey]: { result: res.data } }));
+    } catch (err) {
+      setCloudByPair((prev) => ({
+        ...prev,
+        [pairKey]: { error: err instanceof Error ? err.message : String(err) },
+      }));
+    }
+  };
+
+  const handleCloudClose = async (pairKey, sessionId, provider) => {
+    if (!sessionId) return;
+    setCloudByPair((prev) => ({ ...prev, [pairKey]: { ...prev[pairKey], closing: true } }));
+    try {
+      await callEdgeFunction("browser-submit", { action: "close", sessionId, provider: provider || "auto" });
+    } catch { /* ignore */ }
+    setCloudByPair((prev) => {
+      const next = { ...prev };
+      delete next[pairKey];
+      return next;
+    });
+  };
 
   useEffect(() => {
     fetch("/smart-matches.json", { cache: "no-store" })
@@ -505,7 +560,87 @@ export default function FormsPage() {
                     </>
                   )}
                 </button>
+                {opp.url && (
+                  <button
+                    type="button"
+                    className="f-status-btn"
+                    disabled={Boolean(cloudByPair[pairKey]?.loading)}
+                    onClick={() => handleCloudFill(pairKey, opp, artist, scannedRows)}
+                    title="Ouvre Steel.dev / Browserbase, pré-remplit les champs + EPK et renvoie un lien de vérif avant Submit"
+                  >
+                    {cloudByPair[pairKey]?.loading ? (
+                      <>
+                        <Loader2 size={15} className="spin" /> Cloud...
+                      </>
+                    ) : (
+                      <>
+                        <Globe size={15} /> Remplir en cloud
+                      </>
+                    )}
+                  </button>
+                )}
               </div>
+
+              {cloudByPair[pairKey]?.error && (
+                <div className="forms-warn" style={{ borderColor: "rgba(239,68,68,0.45)", background: "rgba(239,68,68,0.1)", color: "#fecaca" }}>
+                  <AlertTriangle size={15} /> <span>{cloudByPair[pairKey].error}</span>
+                </div>
+              )}
+
+              {cloudByPair[pairKey]?.result && (() => {
+                const cr = cloudByPair[pairKey].result;
+                const filledOk = Array.isArray(cr.filled) ? cr.filled.filter((x) => x.ok).length : 0;
+                const filledTotal = Array.isArray(cr.filled) ? cr.filled.length : 0;
+                const filesOk = Array.isArray(cr.files) ? cr.files.filter((x) => x.ok).length : 0;
+                const filesTotal = Array.isArray(cr.files) ? cr.files.length : 0;
+                return (
+                  <div
+                    className="forms-warn"
+                    style={{
+                      borderColor: "rgba(59,130,246,0.45)",
+                      background: "rgba(30,58,138,0.2)",
+                      color: "#dbeafe",
+                      flexWrap: "wrap",
+                      gap: "10px",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                    }}
+                  >
+                    <div style={{ display: "flex", flexDirection: "column", gap: "3px", fontSize: "12px" }}>
+                      <strong>
+                        Session {cr.provider} prête · {filledTotal > 0 ? `${filledOk}/${filledTotal} champs remplis` : `${cr.fieldsCount || 0} champs détectés`}
+                        {filesTotal > 0 ? ` · EPK ${filesOk}/${filesTotal}` : ""}
+                      </strong>
+                      <span>
+                        {cr.captchaDetected
+                          ? "Captcha / Turnstile détecté — complète et clique Submit dans le navigateur live."
+                          : "Relis les champs et clique Submit dans le navigateur live (aucun envoi auto)."}
+                      </span>
+                    </div>
+                    <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
+                      {cr.liveViewerUrl && (
+                        <a
+                          href={cr.liveViewerUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="f-mp3-btn primary"
+                          style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}
+                        >
+                          Ouvrir live <ExternalLink size={12} />
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        className="f-mp3-btn"
+                        disabled={Boolean(cloudByPair[pairKey]?.closing)}
+                        onClick={() => handleCloudClose(pairKey, cr.sessionId, cr.provider)}
+                      >
+                        Fermer session
+                      </button>
+                    </div>
+                  </div>
+                );
+              })()}
 
               {artist.warning && (
                 <div className="forms-warn">
