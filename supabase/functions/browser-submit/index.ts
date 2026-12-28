@@ -1,4 +1,4 @@
-// Supabase Edge Function: browser-submit (v3 — ZERO-DEPENDENCY, ES256-safe auth, Steel.dev + Browserbase CDP runner, smart fuzzy matcher + detectedFields)
+// Supabase Edge Function: browser-submit (v4 — ZERO-DEPENDENCY, ES256-safe auth, Steel.dev + Browserbase CDP runner, SPA field hydration wait + fuzzy matcher)
 // Uses Supabase secrets: steel_api_key / STEEL_API_KEY and Browserbase_api_key / BROWSERBASE_API_KEY (+ optional BROWSERBASE_PROJECT_ID).
 //
 // Actions (POST JSON):
@@ -336,17 +336,26 @@ async function acquireConnectedSession(
   throw new Error(`Impossible de créer/connecter une session cloud (${errors.join(" | ")})`);
 }
 
-async function waitForPageReady(cdp: CdpClient, sid: string, maxWaitMs = 8000): Promise<void> {
+async function waitForPageReady(cdp: CdpClient, sid: string, maxWaitMs = 12000): Promise<void> {
   const start = Date.now();
   while (Date.now() - start < maxWaitMs) {
     try {
-      const state = await cdp.evalJson<string>(sid, "document.readyState");
-      if (state === "complete" || state === "interactive") {
-        await sleep(1200);
+      const info = await cdp.evalJson<{ state: string; fieldCount: number }>(
+        sid,
+        `({
+          state: document.readyState,
+          fieldCount: [...document.querySelectorAll('input, textarea, select')].filter((e) => e.type !== 'hidden').length
+        })`,
+      );
+      if (info && info.fieldCount > 0) {
+        await sleep(800);
         return;
       }
-    } catch { /* navigating */ }
-    await sleep(500);
+      if (info && info.state === "complete" && Date.now() - start > 6500) {
+        return;
+      }
+    } catch { /* navigating or SPA hydrating */ }
+    await sleep(600);
   }
 }
 
@@ -585,7 +594,7 @@ Deno.serve(async (req: Request) => {
       if (!safe) return jsonResponse({ error: "URL invalide ou bloquée (SSRF guard)." }, 400, ch);
       step = "page_navigate";
       await cdp.send("Page.navigate", { url: safe.toString() }, sid);
-      await waitForPageReady(cdp, sid, Math.min(Math.max(Number(payload.waitMs || 7000), 1500), 15000));
+      await waitForPageReady(cdp, sid, Math.min(Math.max(Number(payload.waitMs || 12000), 2000), 20000));
     }
 
     if (action === "open") {
