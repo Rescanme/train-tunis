@@ -307,3 +307,24 @@ sans JavaScript de mouvement, la page reste entièrement lisible. Aucune animati
 à l'information.
 
 `booking.html` 31 765 o.
+
+## Alignement sur le langage visuel du site (31/12, `booking` v20)
+
+Relevé de https://thedebo.org/ et https://thedebo.org/projects/ : titres **en capitales**, gros
+graisse, interlettrage serré ; sur-titres en petites capitales ; chiffres clés en gros bloc
+(« 18 Artistes · 26 Projets · 118 Événements · 2013 Fondation ») ; images carrées ; liens flèche
+(« Découvrir le projet → ») ; bandeau d'appel final (« AMENEZ ERKEZ HIP-HOP SUR VOTRE SCÈNE » +
+« RÉSERVER LE SHOW ») ; pied de page en méta (Production / Contact / Basé à / Archive).
+
+La page reprend désormais ces codes :
+- en-tête : logo cliquable + « DEBO BOOKING » + nav **Projets · Artistes** + bouton **Réserver** ;
+- H1 sur deux lignes en capitales, sur-titre « Debo Booking · saison 2027 » ;
+- **bloc de chiffres** (Projets / Familles / Depuis / Base) — Projets et Familles calculés depuis la base ;
+- fiches : vignette **carrée**, genre en pastille rouge, titre en capitales ;
+- **bandeau final** « Amenez ces projets sur votre scène » + bouton « Écrire à l'équipe » ;
+- pied de page en quatre méta + ligne de bas de page.
+
+Écart assumé : le pied de page du site affiche « Est. 2013 », la page booking garde **« depuis 2012 »**
+(c'est la consigne de communication). À trancher un jour.
+
+`booking.html` 34 898 o.
