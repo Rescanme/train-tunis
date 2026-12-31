@@ -54,15 +54,18 @@ mais seule une personne qui possède la clé peut ajouter ou archiver.
 
 ## Organisation par famille de pratique
 
-La page présente **quatre sections** : Musique, Danse, Arts visuels, Art sonore & scénographie.
-Tous les projets musicaux — rap & fusion, reggae & dub, jazz, soufi & monde, stambeli & fusion,
-électronique & performance — sont réunis dans **une seule section « Musique »**, triée par genre
+La page présente **cinq sections** : Musique, Théâtre & performance, Danse, Arts visuels,
+Art sonore & scénographie.
+Tous les projets musicaux — rap & fusion, reggae & dub, jazz, soufi & monde, stambeli & fusion —
+sont réunis dans **une seule section « Musique »**. **C9.H13.NO3 (DEBO-0005)** est un projet de
+théâtre-performance, pas de musique : sa discipline est `theatre_performance` et il figure dans la
+section « Théâtre & performance », triée par genre
 puis par identifiant, le genre restant lisible sur chaque carte
 (`DEBO-0002 · musique reggae dub`).
 
-Le classement vient d'une fonction `FAMILLE()` dans le script de la page : tout `discipline` commençant
-par `musique_` va dans Musique, `danse*` dans Danse, `art_visuel*` dans Arts visuels,
-`art_sonore*` dans Art sonore. Une valeur inconnue tombe dans « Autres disciplines ».
+Le classement vient d'une fonction `famille()` dans le script de la page : tout `discipline` commençant
+par `musique` va dans Musique, `theatre*` ou `performance*` dans Théâtre & performance, `danse*` dans
+Danse, `art_visuel*` dans Arts visuels, `art_sonore*` dans Art sonore. Une valeur inconnue tombe dans « Autres disciplines ».
 Un sommaire cliquable et un compteur par section restent en tête de page.
 
 ## Entités exclues de la liste publique
