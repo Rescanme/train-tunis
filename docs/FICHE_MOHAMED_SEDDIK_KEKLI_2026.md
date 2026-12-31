@@ -49,6 +49,25 @@ Magix Sequoia 17 · Propellerhead Reason 14 · Ableton Live · Make.com (automat
 2. **Chiffres Adami** (11 000 / 7 000 auditeurs mensuels, +1 M streams) : repris tels quels du CV, non vérifiables depuis le sandbox. Formulation prudente dans les documents publics (« plus de 11 000 auditeurs mensuels sur Spotify, selon le dossier Adami »).
 3. Les libellés de rôle peuvent varier selon le contrat en cours (voir `current_erkez_responsibilities` dans `historical_json`).
 
+## Site et présence publique — le site est de nouveau en ligne (31/12/2026)
+
+Vérifié le 31 décembre 2026 : **https://thedebo.org** répond. Relevé sur la page d'accueil :
+
+| Élément | Valeur affichée |
+|---|---|
+| Accroche | « Spreading knowledge thru hip hop » — collectif hip-hop tunisien, Tunis |
+| Chiffres | 18 artistes · 26 projets · 118 événements |
+| Année de fondation affichée | **2013** — à concilier avec 2012 retenu dans les documents publics |
+| Contact public | `Debo.studio@gmail.com` |
+| Instagram | https://www.instagram.com/debotunis/ |
+| YouTube | https://www.youtube.com/@DEBOTUNIS |
+| Facebook | https://www.facebook.com/deboworld/ |
+| À la une | *Fanni Lik* (Tiga Black'Na & TMK), *WizDom* mixtape et documentaire, VIPA *OBOS* |
+
+Deux conséquences pratiques :
+1. **Lien de portfolio citable** dans les formulaires (le site tient lieu de vitrine institutionnelle, distinct des EPK projet).
+2. **Le site affiche 2013 comme année de fondation**, alors que la décision du 31/12 est de dire « depuis 2012 » dans les documents. Incohérence à trancher un jour : soit le site mentionne « ouvert en 2012, structuré en 2013 », soit les documents publics s'alignent sur 2013.
+
 ## Usage prévu
 
 - Bloc « production déléguée » de l'EPK ÉTATS CHROMATIQUES (4 pages), page 4.
