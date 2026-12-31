@@ -287,3 +287,23 @@ Faits retenus en base :
 
 **Correction** : le résumé précédent attribuait le micro à Trappa — la page officielle ne cite que
 Vipa, Massi et Tiga Black'na. Trappa reste un artiste DEBO (DEBO-P0007) mais n'est pas un MC d'ERKEZ.
+
+## « Debo Booking » + page animée (31/12, `booking` v19)
+
+**Nom** : la page s'appelle désormais **Debo Booking** — `<title>`, `og:site_name`, marque dans
+l'en-tête, pied de page, et nom de la fonction Supabase.
+
+**Dynamisme** (sobre, charte respectée, aucune dépendance) :
+- apparition des fiches au défilement, décalée de 70 ms par colonne (`IntersectionObserver`) ;
+- survol : la carte se soulève de 5 px, ombre portée, image zoomée à 1,06 en 0,7 s ;
+- sommaire collant sous l'en-tête, **section active surlignée** pendant le défilement (scroll-spy) ;
+- l'en-tête se compacte après 40 px de défilement (logo 34 → 26 px) ;
+- le filet rouge sous l'introduction se déploie au chargement ;
+- défilement fluide entre sections (`scroll-behavior:smooth` + `scroll-margin-top`) ;
+- les pastilles de liens se soulèvent légèrement au survol.
+
+**Accessibilité** : `@media (prefers-reduced-motion: reduce)` désactive animations et transformations ;
+sans JavaScript de mouvement, la page reste entièrement lisible. Aucune animation n'est indispensable
+à l'information.
+
+`booking.html` 31 765 o.
