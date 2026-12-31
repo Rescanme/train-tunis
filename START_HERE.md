@@ -91,6 +91,7 @@ All 6 migrated tables (`debo_people`, `debo_contacts`, `debo_participations`, `d
 - **DEBO General EPK (FR/EN):** `https://www.dropbox.com/scl/fi/cb151ohl9676cinvmfk5d/DEBO_GENERAL_EPK_FINAL_FR_EN.pdf?rlkey=vopsud7merfq6ex1xi2fpjfqm&dl=0`
 - **ERKEZ Traveling Team Rider EN v1.4:** `https://www.dropbox.com/scl/fi/mumilba6iyvu7m8kthltu/ERKEZ_HIP_HOP_TRAVELING_TEAM_RIDER_EN_2026.pdf?rlkey=cxzyzor0e9r9qsjxyeeo5xyfl&dl=0`
 - **ERKEZ Traveling Team Rider FR v1.4:** `https://www.dropbox.com/scl/fi/wa8j9mm3izq96ffs2st3a/ERKEZ_HIP_HOP_TRAVELING_TEAM_RIDER_FR_2026.pdf?rlkey=fn5nmk2sufjerw1dtps3wwugr&dl=0`
+- **The Final Stage (DEBO-0012) EPK 2027 (FR/EN):** `https://www.dropbox.com/scl/fi/p3l7vkru5ip417blge3st/EPK_THE_FINAL_STAGE_2027.pdf?rlkey=c1k0ok43zoftw7m3gb5jj3b3c&dl=0` — miroir Vercel : `https://debo-dashboard.vercel.app/epk/the-final-stage-epk.pdf`
 
 ---
 

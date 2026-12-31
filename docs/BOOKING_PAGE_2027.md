@@ -628,6 +628,10 @@ Lien public (stable, servi par Vercel depuis `debo-dashboard/public/epk/`) :
 https://debo-dashboard.vercel.app/epk/the-final-stage-epk.pdf
 ```
 
+Copie Dropbox (archive binaire du système, `R-063`) :
+`/DEBO JumpOff System/02 Projets/DEBO-0012_THE_FINAL_STAGE/Documents/EPK_THE_FINAL_STAGE_2027.pdf`
+→ https://www.dropbox.com/scl/fi/p3l7vkru5ip417blge3st/EPK_THE_FINAL_STAGE_2027.pdf?rlkey=c1k0ok43zoftw7m3gb5jj3b3c&dl=0
+
 Écart assumé : l'arabe « ستاج الوحش » n'apparaît pas dans le PDF (pas de police arabe ni de
 `arabic_reshaper`/`bidi` disponibles) ; l'alias est écrit « Staj El Wahch ». Le PDF vit dans le dépôt,
 il n'est pas publié sur thedebo.org — l'envoi se fait en pièce jointe.
