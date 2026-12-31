@@ -52,6 +52,22 @@ mais seule une personne qui possède la clé peut ajouter ou archiver.
 3. Les liens affichés dépendent de la propreté de `verified_links` : une valeur en texte libre
    (ex. « MANQUANT au 31/12/2026 — … ») ne produit pas de bouton.
 
+## Photos des projets
+
+Onze projets sur douze ont une photo servie depuis le domaine : `https://thedebo.org/debo-000N.jpg`
+(DEBO-0000 est le collectif lui-même, il garde le logo).
+
+Chaîne de publication, reproductible :
+
+1. la source est choisie dans les `debo_assets` Dropbox du projet (dossier `Photos_et_visuels` ou `materials`) ;
+2. une table de file d'attente `debo_web_images` (`project_id`, `filename`, `source_url`, `bytes`, `done`, `http`, `note`) porte le travail ;
+3. `cpanel-deploy?action=publish-images` télécharge chaque source, refuse au-delà de 5 Mo, dépose par
+   `Fileman::upload_files` dans `/public_html`, puis écrit `verified_links.photo` dans `debo_projects` ;
+4. la page booking lit ce champ et affiche la vignette ; à défaut, la carte reste typographique.
+
+État au 31/12/2026 : 11 images publiées, de 30 Ko à 1,2 Mo. Les liens Dropbox de la file expirent au
+bout de 4 h : pour remplacer une photo, réinjecter un `source_url` frais puis relancer `publish-images`.
+
 ## Charte graphique (alignée sur thedebo.org)
 
 Les deux pages reprennent les jetons du site, relevés sur ses pages existantes :
