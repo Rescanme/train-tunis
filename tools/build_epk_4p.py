@@ -41,7 +41,7 @@ MOUVEMENTS = [
 ]
 
 CONTACT = [
-    ("Production", "DEBO — collectif culturel et studio, Tunis"),
+    ("Production", "DEBO — collectif culturel et studio, Tunis (depuis 2012)"),
     ("Direction", "Mohamed Seddik Kekli"),
     ("Artistes", "lelectron77@gmail.com · mma.marwen@gmail.com"),
     ("Booking", "seddik.kekli@gmail.com"),
@@ -342,7 +342,7 @@ def page_artistes(c):
     y -= 20
     ds.eyebrow(c, M, y, "La structure porteuse — DEBO", INK_SOFT, 6.8)
     ds.bullets(c, M, y - 18, CONTENT_W, [
-        "Production, booking, ingénierie financière et mobilité internationale depuis plus de dix ans.",
+        "Production, booking, ingénierie financière et mobilité internationale depuis 2012.",
         "Erkez Hip Hop : album et spectacle orchestral, Festival International de Carthage à guichets "
         "fermés, catalogue distribué à l'international.",
         "Studio DEBO : production audio, mixage et mastering pour la musique et le cinéma.",

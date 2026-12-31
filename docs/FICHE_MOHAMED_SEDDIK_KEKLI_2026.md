@@ -27,7 +27,7 @@ Indicateurs cités (Adami) : **plus de 7 000 auditeurs mensuels** sur la page ar
 
 ## II. Direction culturelle et technique
 
-**Fondateur & directeur général — collectif DEBO (depuis 2013)**
+**Fondateur & directeur général — collectif DEBO (depuis 2012)**
 Management institutionnel : pilotage de la structure, montage de budgets complexes, négociation de subventions (fonds européens, ambassades), reddition de comptes et audits. Tournées et circulation internationale (ex. tournée *No Fency Fence*), visas, fret technique et douanes. Automatisation des workflows promotionnels (Make.com), EPK. Direction de résidences axées sur l'égalité des genres et l'insertion des jeunes créateurs.
 
 **Directeur de production audio & chef cabine — Studio DEBO (depuis 2013)**
@@ -37,9 +37,15 @@ Tracking, édition, mixage et mastering pour la musique et le cinéma ; concepti
 
 Magix Sequoia 17 · Propellerhead Reason 14 · Ableton Live · Make.com (automatisation ICC) · EPK · synchronisation MTC/MMC.
 
+## Date de fondation — tranchée par le propriétaire (31/12/2026)
+
+- **2012** : location du lieu et début des travaux — c'est la date d'ouverture, celle à retenir dans les documents publics.
+- **2013** : structuration juridique de DEBO — à préciser seulement si la forme juridique est demandée (dossier administratif, convention).
+- Formulation retenue dans l'EPK : « DEBO — collectif culturel et studio, Tunis (depuis 2012) ».
+
 ## À vérifier avant tout usage public
 
-1. **Année de fondation de DEBO** — le CV dit **2013** (deux fois), la fiche DEBO et l'EPK indiquaient **2012**. À trancher par le propriétaire ; en attendant, l'EPK n'affiche plus d'année.
+1. ~~Année de fondation~~ — **tranchée le 31/12/2026** (voir ci-dessus).
 2. **Chiffres Adami** (11 000 / 7 000 auditeurs mensuels, +1 M streams) : repris tels quels du CV, non vérifiables depuis le sandbox. Formulation prudente dans les documents publics (« plus de 11 000 auditeurs mensuels sur Spotify, selon le dossier Adami »).
 3. Les libellés de rôle peuvent varier selon le contrat en cours (voir `current_erkez_responsibilities` dans `historical_json`).
 
