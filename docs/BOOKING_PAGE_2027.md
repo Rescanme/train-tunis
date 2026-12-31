@@ -409,3 +409,31 @@ la balise `<nav>` de la page est remplacée par le menu WordPress réel (menu 42
 Le remplacement est fait par `/<nav>[\s\S]*?<\/nav>/` sur le HTML produit par la fonction
 `booking` : la source de la fonction n'est pas modifiée, et un futur `?action=deploy` réapplique
 automatiquement le bon menu. La réponse de deploy renvoie `nav_du_site: true` pour l'attester.
+
+## Debo Booking est désormais une vraie page WordPress (31/12)
+
+Fini le fichier autonome posé à côté du site : la page existe maintenant **dans WordPress**,
+à l'adresse **https://thedebo.org/booking/** (page id **12174**, slug `booking`, statut publié).
+Le thème fournit lui-même l'en-tête, le menu, le fil d'ariane et le pied de page : la page est
+structurellement identique aux autres.
+
+Fonction Edge **`wp-booking-page`** (`?key=<BOOKING_ADMIN_KEY>`) :
+
+1. récupère le HTML de la fonction `booking` (source de vérité du contenu) ;
+2. en extrait `<style>`, `<main class="wrap">`, la section `.cta` et `<script>` ;
+3. **enferme le CSS sous `#debo-booking`** — un petit analyseur de CSS préfixe chaque sélecteur,
+   y compris dans `@media`, sans toucher aux `@keyframes` ; `body`/`html`/`:root` deviennent
+   `#debo-booking` ;
+4. ajoute deux règles propres à la page : `.page-id-12174 .entry-title{display:none}`
+   (le titre du thème ferait doublon avec le H1 de la page) et `.page-content{padding:0}` ;
+5. publie le tout en **bloc HTML Gutenberg** (`<!-- wp:html -->`) ;
+6. fait pointer les entrées de menu **12172** (FR) et **12173** (EN) vers `/booking/`.
+
+Le script garde son rafraîchissement en direct : `fetch(API+'…/functions/v1/booking?format=json')`.
+Le fichier `/booking.html` reste en place comme secours, mais n'est plus dans le menu.
+
+Vérifié dans le HTML servi : menu du thème complet (Accueil … Booking … Le Mur), `<div id="debo-booking">`,
+le `<style>` porté, `var rows=[…]` (seed), la fin du script (`load();`) intacte, le CTA et le pied de page du thème.
+
+Pour republier après une modification de la fonction `booking` :
+`…/functions/v1/wp-booking-page?key=<BOOKING_ADMIN_KEY>`  (`&dry=1` pour un rapport sans écrire).
