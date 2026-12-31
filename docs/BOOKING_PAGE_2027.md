@@ -52,6 +52,17 @@ mais seule une personne qui possède la clé peut ajouter ou archiver.
 3. Les liens affichés dépendent de la propreté de `verified_links` : une valeur en texte libre
    (ex. « MANQUANT au 31/12/2026 — … ») ne produit pas de bouton.
 
+## Organisation par discipline
+
+La page ne présente plus une grille unique mais **des sections par discipline**, dans cet ordre :
+rap & fusion · reggae & dub · jazz · soufi & monde · stambeli & fusion · électronique & performance ·
+danse · arts visuels · art sonore & scénographie. Chaque section porte un compteur, un sommaire cliquable
+en haut de page, et conserve la recherche et le mode admin.
+
+Les libellés vivent dans la carte `LABELS` du script de la page (`discipline` en base → titre affiché).
+Une discipline inconnue tombe dans « Autres disciplines » en fin de page : ajouter une entrée dans
+`LABELS` et dans `ORDRE` pour la ranger à sa place.
+
 ## Entités exclues de la liste publique
 
 `DEBO-0000` (le collectif lui-même) est filtré dans la fonction (`EXCLUS = ["DEBO-0000"]`) : la
