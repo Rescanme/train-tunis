@@ -226,3 +226,23 @@ La carte C9.H13.NO3 utilise désormais **l'image de couverture de son EPK** :
 `press-kit-assets/cover.jpg` → publiée en `https://thedebo.org/debo-0005-cover.jpg` (864 Ko).
 L'ancien `debo-0005.jpg` reste en place (c'est le visuel d'ouverture de `epk.html`, qui porte la
 légende « Ali Elhajjej — C9.H13.NO3 ») : **ne pas l'écraser**, les deux pages ont des rôles distincts.
+
+## Couverture du EPK : découverte importante (31/12)
+
+Le script de fabrication `press-kit/build_press_kit_v3.py` révèle que **la couverture du PDF n'est
+pas un fichier du dossier** : c'est `COVER='/tmp/cover_v2.jpg'`, une image préparée hors Dropbox au
+moment du build. Le `press-kit-assets/cover.jpg` publié précédemment n'est donc pas le portrait
+au voile réclamé. Remplacé par `press-kit-assets/artist-closeup.jpg`
+→ `https://thedebo.org/debo-0005-veil.jpg` (163 Ko).
+
+Autres éléments lus dans le script, à traiter :
+- le PDF porte en pied de page « C9.H13.NO3 · INTERNAL DRAFT — DECEMBER 2026 » et, page 4,
+  « Bio supplied 11/12/2026, edited for clarity. Artist validation pending » : **ce n'est pas un
+  document validé par l'artiste**, malgré le nom de fichier `_FINAL` ;
+- son contenu décrit une **pièce de théâtre physique solo de 55 minutes**, « A performance on the
+  nature of fear », en arabe avec surtitrage anglais, présentée pour la première fois en décembre 2026
+  en Tunisie — alors que la fiche booking parle encore de projet « électronique / expérimental ».
+  Tant que l'artiste n'a pas validé, la fiche DB n'est pas alignée sur le PDF.
+
+Dossier photos de Ali (9 fichiers) partagé pour arbitrage :
+https://www.dropbox.com/scl/fo/jv27lprln737irmjffu1f/AJWqRuGLbW23XlXskGYMWjA?rlkey=7t6ebatpp6j4g6db8xexif62z&dl=0
