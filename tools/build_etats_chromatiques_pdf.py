@@ -35,12 +35,23 @@ PAPER = HexColor("#FCFCFA")
 CARD = HexColor("#F3F2ED")
 WHITE = HexColor("#FFFFFF")
 
+# Palette « graphite & ocre » : une échelle de valeurs + un seul accent.
+# Aucune lecture arc-en-ciel ; les cinq tons marquent une progression du dense vers le clair.
 BANDS = [
-    HexColor("#DE4527"),  # 01 rouge
-    HexColor("#E89E36"),  # 02 orange
-    HexColor("#EFD143"),  # 03 jaune
-    HexColor("#489B69"),  # 04 vert
-    HexColor("#3B69C9"),  # 05 bleu
+    HexColor("#1B1A18"),  # 01 encre
+    HexColor("#45423E"),  # 02 graphite
+    HexColor("#726C64"),  # 03 grès
+    HexColor("#A69C8E"),  # 04 pierre
+    HexColor("#B07A2E"),  # 05 ocre (accent unique)
+]
+
+# Sur fond noir, l'échelle est inversée pour rester lisible (les tons sombres disparaîtraient).
+COVER_BANDS = [
+    HexColor("#E9E3D7"),
+    HexColor("#C7C0B2"),
+    HexColor("#9A9386"),
+    HexColor("#6F6A61"),
+    HexColor("#B07A2E"),
 ]
 
 PAGE_W, PAGE_H = A4
@@ -189,7 +200,7 @@ def cover(c, *, kicker, titre_1, titre_2, sous_titre, pied_gauche, pied_droit):
 
     # colonnes chromatiques à droite, cadrées sur le bloc titre
     x_bars = PAGE_W - M - 44
-    for i, bande in enumerate(BANDS):
+    for i, bande in enumerate(COVER_BANDS):
         c.setFillColor(bande)
         c.rect(x_bars + i * 9, 300, 4.5, 300, stroke=0, fill=1)
 
@@ -203,7 +214,7 @@ def cover(c, *, kicker, titre_1, titre_2, sous_titre, pied_gauche, pied_droit):
     c.drawString(M, y - size * 1.06, titre_2)
 
     y -= size * 1.06 + 34
-    for i, bande in enumerate(BANDS):
+    for i, bande in enumerate(COVER_BANDS):
         c.setFillColor(bande)
         c.rect(M + i * 26, y, 21, 5, stroke=0, fill=1)
 
