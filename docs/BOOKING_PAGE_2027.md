@@ -52,6 +52,13 @@ mais seule une personne qui possède la clé peut ajouter ou archiver.
 3. Les liens affichés dépendent de la propreté de `verified_links` : une valeur en texte libre
    (ex. « MANQUANT au 31/12/2026 — … ») ne produit pas de bouton.
 
+## Entités exclues de la liste publique
+
+`DEBO-0000` (le collectif lui-même) est filtré dans la fonction (`EXCLUS = ["DEBO-0000"]`) : la
+structure n'est pas un spectacle, elle ne doit pas apparaître à côté des projets dans l'EPK ou le
+booking. Le filtre est côté API, donc `?format=json` et la page restent cohérents ; rien n'est
+supprimé en base.
+
 ## Photos des projets
 
 Onze projets sur douze ont une photo servie depuis le domaine : `https://thedebo.org/debo-000N.jpg`
