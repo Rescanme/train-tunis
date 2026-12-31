@@ -263,3 +263,27 @@ pilotage). Les liens ont donc été retrouvés en ligne et vérifiés :
 
 Nouvelles clés rendues par la page : `youtube_laariba` → « Clip · Laariba », `youtube_live` →
 « Live · 5 Li La7jou ». Résumé enrichi des chiffres Spotify (12 980 auditeurs, Laariba > 1 M).
+
+## Récolte sur la page officielle ERKEZ (31/12)
+
+Source : `https://thedebo.org/2021/02/05/erkez-hiphop/` — page de référence du projet, rédigée par DEBO.
+
+Faits retenus en base :
+- **Origine** : 21 juin 2017, avenue Habib-Bourguiba, Fête de la musique, DEBO + Institut français de
+  Tunisie — première rencontre volontaire rap × mezoued en Tunisie.
+- **Trois MC** : Vipa (Kais Kekli), Massi (Mehdi Chammam), Tiga Black'na (Anis Mehwechi) + groupe live.
+- **Instrumentation** : mezoued, bendir, derbouka, tabla, batterie, basse, guitare, claviers — mezoued
+  **joué en direct, jamais samplé**.
+- **Production** : producteur/manager Mohamed Seddik Kekli ; compositeurs Makrem Radhouani et Jihed
+  Khemiri ; arrangements Jihed Khemiri et Makrem Radhouani.
+- **Portée** : « La3riba » 13 M+ de vues ; 20+ villes, 4 pays ; Carthage 2023 et Hammamet 2021 complets.
+- **Tournées** : No Fancy Fence 2024 (Montréal 19/04, Québec 20/04, Munich 17/05, Berlin 18/05, Paris
+  La Bellevilloise 25/05) ; Khalli Trace, huit villes avec l'IFT (Sousse, Sfax, Gafsa, Kasserine,
+  Bizerte, Kairouan, Le Kef, Tabarka).
+- **Dates** : Carthage 12/08/2023 (avec Jihed Khemiri et Makrem Radhouani), El Jem 28/08/2023 (avec
+  Jloud), L'Olympia Paris 10/2023, Dream City 05/10/2023 (Yüka), Hammamet 2021, Sahriyet Hammamet
+  19/08/2020, Dougga 2020, avenue Bourguiba 16/10/2019.
+- **Liens** : Facebook `facebook.com/erkezhiphop`, Instagram `@erkez.hiphop`, YouTube `@DEBOTUNIS`.
+
+**Correction** : le résumé précédent attribuait le micro à Trappa — la page officielle ne cite que
+Vipa, Massi et Tiga Black'na. Trappa reste un artiste DEBO (DEBO-P0007) mais n'est pas un MC d'ERKEZ.
