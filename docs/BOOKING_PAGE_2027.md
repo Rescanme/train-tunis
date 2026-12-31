@@ -328,3 +328,24 @@ La page reprend désormais ces codes :
 (c'est la consigne de communication). À trancher un jour.
 
 `booking.html` 34 898 o.
+
+## Pourquoi le menu diffère du site — et ce qu'il faut pour l'y mettre (31/12)
+
+`booking.html` n'est **pas une page WordPress** : c'est un fichier HTML autonome, généré par la
+fonction `booking` puis déposé dans `/home/thedelfk/public_html` par `cpanel-deploy`. Il ne passe
+jamais par le thème : il n'hérite donc ni du header, ni du menu, ni du footer du site. Le menu qu'on
+y voit est celui que j'ai écrit dans le gabarit.
+
+Pour le faire entrer dans le menu du site, il faut une action côté WordPress (Apparence → Menus).
+**Le connecteur WordPress est actuellement refusé en écriture — et même en lecture authentifiée** :
+`validate_credential` renvoie `403 unauthorized - That API call requires authentication against the
+correct blog`. Il manque donc un utilisateur + mot de passe d'application WordPress.
+
+Deux voies, dans l'ordre de simplicité :
+1. **Manuel, 30 secondes** : WP Admin → Apparence → Menus → ajouter un lien personnalisé
+   « Booking » vers `https://thedebo.org/booking.html`.
+2. **Par API** : fournir un mot de passe d'application WordPress (Utilisateurs → Profil → Mots de
+   passe d'application) ; on crée alors une page WordPress « Debo Booking » et on l'ajoute au menu.
+
+Une fois le mot de passe fourni, je peux aussi **copier le vrai menu du thème** (mêmes entrées, même
+ordre) dans l'en-tête de `booking.html`, pour que la page soit indiscernable du reste du site.
