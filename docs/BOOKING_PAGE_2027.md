@@ -219,3 +219,10 @@ Le PDF n'a pas de couche texte (extraction vide) : c'est un document mis en page
 Autres pièces du même dossier : `C9.H13.NO3_Technical_Dossier (1).pdf`, `press-kit-assets/`
 (scene-emerge, artist-closeup, scene-vessel, scene-platform, cover, scene-bowl, artist-fullbody),
 `photos-ali-20261212/` (9 photos).
+
+## Visuel de couverture aligné sur l'EPK (31/12)
+
+La carte C9.H13.NO3 utilise désormais **l'image de couverture de son EPK** :
+`press-kit-assets/cover.jpg` → publiée en `https://thedebo.org/debo-0005-cover.jpg` (864 Ko).
+L'ancien `debo-0005.jpg` reste en place (c'est le visuel d'ouverture de `epk.html`, qui porte la
+légende « Ali Elhajjej — C9.H13.NO3 ») : **ne pas l'écraser**, les deux pages ont des rôles distincts.
