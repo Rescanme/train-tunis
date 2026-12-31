@@ -622,6 +622,12 @@ Dossier de présentation bilingue de 6 pages A4, généré par `tools/build_fina
 | 4–5 | EN — mêmes pages, textes anglais (`summary_en`) |
 | 6 | Booking & contact : Trappa, production, Instagram, articles FR/EN, sur demande (rider, press kit, HD), citation signature |
 
+Lien public (stable, servi par Vercel depuis `debo-dashboard/public/epk/`) :
+
+```
+https://debo-dashboard.vercel.app/epk/the-final-stage-epk.pdf
+```
+
 Écart assumé : l'arabe « ستاج الوحش » n'apparaît pas dans le PDF (pas de police arabe ni de
 `arabic_reshaper`/`bidi` disponibles) ; l'alias est écrit « Staj El Wahch ». Le PDF vit dans le dépôt,
 il n'est pas publié sur thedebo.org — l'envoi se fait en pièce jointe.
