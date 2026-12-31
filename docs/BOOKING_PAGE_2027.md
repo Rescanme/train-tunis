@@ -246,3 +246,20 @@ Autres éléments lus dans le script, à traiter :
 
 Dossier photos de Ali (9 fichiers) partagé pour arbitrage :
 https://www.dropbox.com/scl/fo/jv27lprln737irmjffu1f/AJWqRuGLbW23XlXskGYMWjA?rlkey=7t6ebatpp6j4g6db8xexif62z&dl=0
+
+## ERKEZ HIP-HOP : Spotify, Deezer et vidéos retrouvés (31/12, `booking` v18)
+
+Rien n'existait en base pour ce projet (ni Spotify, ni vidéo, et **aucun fichier vidéo dans le dossier
+Dropbox** : vérifié, `DEBO-0001_ERKEZ_HIP_HOP` ne contient que photos, riders, EPK et documents de
+pilotage). Les liens ont donc été retrouvés en ligne et vérifiés :
+
+- **Spotify** — `https://open.spotify.com/artist/3mAyiiMsTekg4AH3OdVaVx` (page lue : « Erkez Hiphop »,
+  12 980 auditeurs mensuels ; bio officielle « projet musical innovant créé et produit par DEBO qui
+  allie Rap et Mezoued »). « Laariba » : 1 150 967 écoutes.
+- **Deezer** — `https://www.deezer.com/en/artist/91581772` (discographie DEBO 2020-2021).
+- **Clip « Laariba »** — `https://www.youtube.com/watch?v=hPP2CGE1RkM` (℗ Debo, 1er nov. 2020).
+- **Live « 5 Li La7jou Bel Jorra »** — `https://www.youtube.com/watch?v=j_F5KQRpNBQ`
+  (session Wedhnek Mizenek, Art Ensemble, mixage Sophien Ayari).
+
+Nouvelles clés rendues par la page : `youtube_laariba` → « Clip · Laariba », `youtube_live` →
+« Live · 5 Li La7jou ». Résumé enrichi des chiffres Spotify (12 980 auditeurs, Laariba > 1 M).
