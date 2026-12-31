@@ -46,13 +46,18 @@ Correctif : un micro-plugin mu-plugin, `mu-plugins/debo-header-tagline.php` (sou
 dossier), qui ajoute dans `wp_head` :
 
 ```css
-#site-header .site-description{margin:6px 0 0;max-width:150px;font-size:9px;line-height:1.35;
-  letter-spacing:.12em;text-transform:uppercase;white-space:normal;overflow-wrap:break-word;
-  text-align:left;color:rgba(242,233,216,.62)}
+#site-header .site-branding .site-logo{margin:0;padding:0;line-height:0}
+#site-header .site-logo img.custom-logo{display:block;margin:0}
+#site-header .site-description{margin:1px 0 0;padding:0;max-width:150px;font-size:9px;
+  line-height:1.3;letter-spacing:.12em;text-transform:uppercase;white-space:normal;
+  overflow-wrap:break-word;text-align:left;color:rgba(242,233,216,.62)}
 @media(max-width:719px){#site-header .site-description{max-width:120px;font-size:8.5px}}
 ```
 
-Le sous-titre reste donc dans la colonne du logo, sur deux lignes en petites capitales ; sous
+L'écart entre le logo et le texte venait de deux choses : l'image du logo est *inline* dans son
+lien (la boîte de ligne ajoute ~4 px sous l'image) et le paragraphe avait sa marge. D'où
+`line-height:0` sur le conteneur, `display:block` sur l'image et `margin:1px` sur le texte : le
+sous-titre touche quasiment le logo. Il reste dans la colonne du logo, sur deux lignes en petites capitales ; sous
 720 px, il se cale sur les 120 px du logo mobile. Le pied de page, qui affiche le même texte,
 n'est pas touché.
 

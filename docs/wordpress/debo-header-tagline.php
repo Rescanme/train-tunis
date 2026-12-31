@@ -1,41 +1,37 @@
 <?php
 /**
  * Plugin Name: DEBO — sous-titre sous le logo
- * Description: Borne le sous-titre du site (Spreading knowledge thru hiphop) à la largeur du logo, sur toutes les pages FR et EN. Fournit aussi une purge LiteSpeed ponctuelle.
- * Version: 1.1
+ * Description: Cale le sous-titre du site (Spreading knowledge thru hiphop) juste sous le logo, dans sa largeur, sur toutes les pages FR et EN.
+ * Version: 1.2
+ * Author: DEBO
  *
- * Deux rôles :
- * 1. wp_head : le thème Hello Elementor imprime p.site-description sans limite de largeur ;
- *    le slogan (31 caractères) débordait du logo de 150 x 85 px. On le borne, repli sur 2 lignes.
- * 2. init : purge du cache LiteSpeed via https://thedebo.org/?debo_purge=TOKEN (jeton à usage unique,
- *    remplaçable en éditant la constante ci-dessous).
+ * Déployé dans /wp-content/mu-plugins/ : WordPress charge automatiquement tout fichier .php de ce
+ * dossier et une mise à jour du thème ne l'écrase pas. Pour revenir en arrière : supprimer le
+ * fichier (action `delete` de la fonction Edge `wp-files`).
+ *
+ * Deux problèmes réglés :
+ * 1. Largeur — le thème Hello Elementor imprime p.site-description sans limite ; le slogan
+ *    (31 caractères) débordait du logo (150 × 85 px). Borné à 150 px, repli sur deux lignes.
+ * 2. Écart — le logo est une image inline dans son lien, donc la boîte de ligne ajoutait
+ *    ~4 px sous l'image, plus la marge du paragraphe. line-height:0 sur le conteneur +
+ *    display:block sur l'image + margin 1 px : le sous-titre touche presque le logo.
+ *
+ * Le fichier déployé sur le site contient les mêmes règles en une seule ligne (gain de place) ;
+ * c'est la fonction Edge `debo-tagline-fix` qui l'écrit et qui purge LiteSpeed derrière.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DEBO_PURGE_TOKEN', 'debo-purge-7f3a91' );
-
 add_action(
 	'wp_head',
 	static function () {
-		$css  = '#site-header .site-description{margin:6px 0 0;max-width:150px;font-size:9px;line-height:1.35;letter-spacing:.12em;text-transform:uppercase;white-space:normal;overflow-wrap:break-word;text-align:left;color:rgba(242,233,216,.62)}' . "\n";
+		$css  = '#site-header .site-branding .site-logo{margin:0;padding:0;line-height:0}' . "\n";
+		$css .= '#site-header .site-logo img.custom-logo{display:block;margin:0}' . "\n";
+		$css .= '#site-header .site-description{margin:1px 0 0;padding:0;max-width:150px;font-size:9px;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;white-space:normal;overflow-wrap:break-word;text-align:left;color:rgba(242,233,216,.62)}' . "\n";
 		$css .= '@media(max-width:719px){#site-header .site-description{max-width:120px;font-size:8.5px}}' . "\n";
 		echo '<style id="debo-header-tagline">' . "\n" . $css . '</style>' . "\n";
 	},
 	99
-);
-
-add_action(
-	'init',
-	static function () {
-		if ( ! isset( $_GET['debo_purge'] ) || DEBO_PURGE_TOKEN !== $_GET['debo_purge'] ) {
-			return;
-		}
-		do_action( 'litespeed_purge_all' );
-		header( 'content-type: text/plain; charset=utf-8' );
-		echo 'purge ok';
-		exit;
-	}
 );
