@@ -22,6 +22,7 @@
 | Page WordPress (à coller) | `docs/wordpress/etats-chromatiques-page.html` | le connecteur WordPress est en **lecture seule** (`rest_cannot_create`) : publication manuelle ou reconnexion avec un compte `edit_pages` |
 | Générateur du livrable | `tools/build_epk_4p.py` | `python3 tools/build_epk_4p.py` → régénère le PDF 4 pages |
 | Générateur des versions longues | `tools/build_etats_chromatiques_pdf.py` | écrit désormais dans `docs/archive/`, n'écrase plus le livrable |
+| Archive Dropbox | `/DEBO JumpOff System/03 Opportunites/MOPHRADAT_2027/Documents/` | `EPK_ETATS_CHROMATIQUES_2027.pdf` + `PROPOSITION_ETATS_CHROMATIQUES_ALI_MARWEN_BLUE_2027.pdf` (déposés le 31/12/2026) |
 
 **Identité graphique** : A4, Helvetica, palette **« bleu nuit & os »** — une échelle de valeurs (nuit `#0E1626` → graphite → brume → os `#B9AC8F`) avec un seul accent chaud, inversée sur la couverture noire. *Décision du 31/12/2026 : l'ancienne série de cinq bandes rouge-orange-jaune-vert-bleu a été abandonnée (lecture arc-en-ciel non voulue).* Bandeau sombre de bas de page ; les cinq tons marquent une progression, pas cinq catégories.
 
