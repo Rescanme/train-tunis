@@ -209,3 +209,13 @@ Les onze résumés suivent désormais **le même gabarit, en quatre temps** :
 Longueurs resserrées : **306 à 574 caractères** (avant : 146 à 1 032, et trois fiches en anglais).
 La clausule de format commence toujours par « Formats : ». Aucun fait nouveau n'a été introduit :
 seules les formulations changent.
+
+## EPK de C9.H13.NO3 (DEBO-0005)
+
+Le dossier existait déjà dans Dropbox, il n'avait simplement jamais été relié à la fiche :
+`/DEBO JumpOff System/02 Projets/DEBO-0005/C9.H13.NO3_EPK_FINAL.pdf` (F-093, 1,97 Mo).
+Lien public durable créé et inscrit dans `verified_links.epk_site` → badge « Dossier » sur la carte.
+Le PDF n'a pas de couche texte (extraction vide) : c'est un document mis en page, non indexable.
+Autres pièces du même dossier : `C9.H13.NO3_Technical_Dossier (1).pdf`, `press-kit-assets/`
+(scene-emerge, artist-closeup, scene-vessel, scene-platform, cover, scene-bowl, artist-fullbody),
+`photos-ali-20261212/` (9 photos).
