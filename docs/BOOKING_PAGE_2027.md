@@ -166,3 +166,13 @@ ouvrir `https://thedebo.org/booking.html#admin` (ou `?admin=1`) fait apparaître
 affiche aussi les projets archivés, marqués « Archivé ».
 
 `booking` v14 · `booking.html` 13 315 o.
+
+## Introduction éditoriale (31/12, `booking` v15)
+
+- Lien « États Chromatiques » retiré de l'en-tête (jugé inutile sur la page booking) : la navigation ne garde que « Accueil ».
+- La phrase technique (« La liste vient de la base… ») est remplacée par **deux paragraphes d'introduction** :
+  1. le collectif, depuis 2012 à Tunis, à la charnière du hip-hop et des autres scènes ; les cinq familles de pratique de la saison 2027 ;
+  2. ce que dit chaque fiche, les formats d'accueil (solo, groupe, atelier, création in situ), et le renvoi à l'équipe pour cession / technique / calendrier.
+- `<meta name="description">` et `og:description` réécrits dans le même esprit.
+
+`booking` v15 · `booking.html` 13 887 o.
