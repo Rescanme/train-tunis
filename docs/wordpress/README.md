@@ -34,3 +34,28 @@ Le sous-titre était `Tunis · Hip-Hop` jusqu'au 31/12 ; il a été remplacé pa
 (« Spreading knowledge thru hiphop »), à la demande. Le thème l'imprime deux fois — en-tête et
 pied — et il est global : une seule valeur pour les sept pages FR et leurs équivalents EN.
 Pour le changer : `POST /wp-json/wp/v2/settings` avec `{"description":"…"}`.
+
+## Sous-titre de l'en-tête : borné à la largeur du logo (31/12)
+
+Le thème Hello Elementor imprime le sous-titre du site dans `p.site-description`, sous le logo,
+**sans limite de largeur** (`template-parts/dynamic-header.php`). Avec l'ancien texte
+(« Tunis · Hip-Hop », 14 caractères) ça tenait ; le nouveau slogan (31 caractères) débordait à
+droite du logo, qui ne mesure que **150 × 85 px** (`media 12170`).
+
+Correctif : un micro-plugin mu-plugin, `mu-plugins/debo-header-tagline.php` (source dans ce
+dossier), qui ajoute dans `wp_head` :
+
+```css
+#site-header .site-description{margin:6px 0 0;max-width:150px;font-size:9px;line-height:1.35;
+  letter-spacing:.12em;text-transform:uppercase;white-space:normal;overflow-wrap:break-word;
+  text-align:left;color:rgba(242,233,216,.62)}
+@media(max-width:719px){#site-header .site-description{max-width:120px;font-size:8.5px}}
+```
+
+Le sous-titre reste donc dans la colonne du logo, sur deux lignes en petites capitales ; sous
+720 px, il se cale sur les 120 px du logo mobile. Le pied de page, qui affiche le même texte,
+n'est pas touché.
+
+Un mu-plugin plutôt qu'un fichier de thème : il survit aux mises à jour de Hello Elementor et
+se retire en supprimant un fichier. Déploiement et lecture par la fonction Edge `wp-files`
+(API cPanel, actions `list` / `read` / `write` / `delete` sur `public_html`).
