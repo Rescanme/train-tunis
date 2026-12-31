@@ -486,3 +486,64 @@ pas des pages Elementor, ce sont des blocs HTML avec un **système de style mais
 chips en pastilles arrondies, bouton du CTA en rouge `#e0263c` avec hover `#f0334a`, et le halo
 rouge du hero sur le haut de page. La police est déclarée `"Anton"` en premier, avec
 `!important`, pour que le rendu soit exactement celui des autres pages.
+
+## Version anglaise (31/12)
+
+Le site est bilingue (Polylang) : « Booking » existe donc aussi en anglais, comme page servie par
+le thème, à l'adresse **https://thedebo.org/en/booking-en/** (`page` id **12179**, slug
+`booking-en`). L'entrée de menu anglaise (**12173**, menu 127) pointe dessus ; les deux entrées
+(FR 12172 / EN 12173) restent en position 4 dans leurs menus respectifs.
+
+### Les résumés anglais vivent en base
+
+Colonne **`summary_en`** ajoutée à `debo_projects` ; les onze projets publiés (DEBO-0001 → 0011)
+ont leur résumé anglais (301 à 580 caractères). `DEBO-0000` reste à `null` : le projet est de
+toute façon exclu de la liste publique.
+
+### Une seconde porte d'entrée JSON
+
+`booking-json-en` (GET, `verify_jwt:false`, CORS) renvoie **exactement la même forme** que
+`booking?format=json`, avec `summary = summary_en || summary`. La page anglaise tape cet endpoint
+(`var API='…/functions/v1/booking-json-en'`), la page française continue sur
+`…/functions/v1/booking`. Aucune divergence de structure, donc un seul jeu de gabarits.
+
+### `wp-booking-page` publie les deux langues
+
+`wp-booking-page` (v9) construit la page à partir du HTML de `booking`, le scope sous
+`#debo-booking`, puis :
+
+1. **FR** : publie 12174 tel quel (chemin historique, inchangé) ;
+2. **EN** : remplace l'appel `API`, réinjecte la graine `rows` depuis `booking-json-en`, puis
+   passe le HTML et le JS dans une table de traduction (`ORDRE`, `NOMS`, titres et chapô, bloc
+   d'administration, message d'archivage) ;
+3. republie et rebranche l'item de menu anglais sur l'URL renvoyée.
+
+Table de correspondance utilisée (extrait) :
+
+| FR | EN |
+|---|---|
+| Musique / Théâtre & performance / Danse / Arts visuels / Art sonore & scénographie / Autres disciplines | Music / Theatre & performance / Dance / Visual arts / Sound art & scenography / Other disciplines |
+| Projets à la programmation | Projects ready for your stage |
+| Ajouter un projet / Aucun projet disponible. | Add a project / No project available. |
+| Dossier, Site, Vidéo, Biographie, Création | Press kit, Website, Video, Biography, Premiere |
+| Amenez ces projets sur votre scène / Écrire à l'équipe | Bring these projects to your stage / Write to the team |
+
+### Le lien de langue est posé à la main
+
+Polylang n'expose pas la mise en relation des traductions à l'API REST de ce site (les champs
+`lang` et `translations` ne sont pas dans le schéma, et un `POST` avec `translations` est ignoré) :
+le sélecteur de langue du thème envoie donc encore vers l'accueil de l'autre langue depuis ces
+deux pages. En attendant de les relier dans l'admin (Polylang → Pages → « Lier »), chaque page
+porte un lien explicite sous le surtitre : « Read this page in English → » / « Lire cette page en
+français → ».
+
+### Republier
+
+```
+…/functions/v1/wp-booking-page?key=<BOOKING_PAGE_KEY>          # FR + EN + menu EN
+…/functions/v1/wp-booking-page?key=<BOOKING_PAGE_KEY>&dry=1    # aperçu, n'écrit rien
+```
+
+Vérification : `/en/booking-en/` doit renvoyer le menu anglais complet (Home … The Wall, puis
+Français / English), le surtitre « Debo Booking · 2027 season », le h1 « Projects ready for your
+stage », onze cartes et un JSON en anglais (`Rap and mezoued`, pas `Rap et mezoued`).
