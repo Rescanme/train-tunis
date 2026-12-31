@@ -88,7 +88,10 @@ Chaîne de publication, reproductible :
    `Fileman::upload_files` dans `/public_html`, puis écrit `verified_links.photo` dans `debo_projects` ;
 4. la page booking lit ce champ et affiche la vignette ; à défaut, la carte reste typographique.
 
-État au 31/12/2026 : 11 images publiées, de 30 Ko à 1,2 Mo. Les liens Dropbox de la file expirent au
+État au 31/12/2026 : 11 images publiées, de 30 Ko à 1,2 Mo. **CONTRAST** a été changé le 31/12 :
+la première source (`Leo Mercier.jpg`, 101 Ko) était une photo créditée au nom d'un photographe, pas
+un visuel de scène identifiable ; elle est remplacée par `debo-0006-live.jpg` (77 Ko, Slim Abida en
+concert, crédit Ala Ben Fguira). L'ancien fichier reste sur le serveur, sans référence : supprimable. Les liens Dropbox de la file expirent au
 bout de 4 h : pour remplacer une photo, réinjecter un `source_url` frais puis relancer `publish-images`.
 
 ## Charte graphique (alignée sur thedebo.org)
