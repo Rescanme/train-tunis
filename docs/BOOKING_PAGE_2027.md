@@ -396,3 +396,16 @@ secret dans `Deno.env`, s'authentifie en Basic sur l'API REST et exécute les é
 Pièges rencontrés : un `menu-item` créé par REST **n'est pas rattaché au menu** — il faut
 renvoyer `{"menus":42,"menu_order":4}` (entier, pas tableau) sinon l'entrée reste invisible ;
 et le site sert du HTML **en cache** : toujours vérifier avec `?v=<timestamp>` avant de conclure.
+
+### Le menu de la page est devenu celui du site, à la lettre (31/12, v22)
+
+`cpanel-deploy` (v10) réécrit désormais l'en-tête de `booking.html` **au moment du déploiement** :
+la balise `<nav>` de la page est remplacée par le menu WordPress réel (menu 42, emplacement
+« Header »), mêmes libellés et même ordre :
+
+> Accueil · Artistes · Projets · **Booking** (page courante) · Musique · Événements ·
+> DEBO FESTIVAL · DEBO VOICES · Le Mur · **Réserver**
+
+Le remplacement est fait par `/<nav>[\s\S]*?<\/nav>/` sur le HTML produit par la fonction
+`booking` : la source de la fonction n'est pas modifiée, et un futur `?action=deploy` réapplique
+automatiquement le bon menu. La réponse de deploy renvoie `nav_du_site: true` pour l'attester.
