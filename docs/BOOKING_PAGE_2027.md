@@ -176,3 +176,24 @@ affiche aussi les projets archivés, marqués « Archivé ».
 - `<meta name="description">` et `og:description` réécrits dans le même esprit.
 
 `booking` v15 · `booking.html` 13 887 o.
+
+## Panne du 31/12 : plus aucun projet affiché (`booking` v16 → v17)
+
+**Symptôme** : la page affichait « Liste momentanément indisponible. » et zéro projet.
+**Cause** : la page chargeait les fiches par `fetch()` depuis le navigateur vers
+`…functions/v1/booking?format=json`. Cette requête cross-origin échoue depuis `thedebo.org`
+(l'endpoint répond bien en direct : vérifié). Le HTML livré ne contenait donc aucune donnée.
+**Correctif (v16)** : la fonction **sérialise les fiches directement dans la page**
+(`var rows=[…]`), le rendu se fait sans requête réseau ; un rafraîchissement live est
+tenté ensuite, sans conséquence s'il échoue. `booking.html` passe de 13,9 Ko à ~28 Ko.
+Conséquence à retenir : **un changement en base ne se voit sur la page publique qu'après
+un nouveau `?action=deploy`.**
+
+**Correctif (v17)** : seuls les liens dont la clé figure dans `NOMS` s'affichent. Avant, une clé
+inconnue retombait sur son nom technique — la fiche DENYA montrait 15 badges dont
+« arabnews », « wmc 2021 », « kapitalis micro dor ». Ajouts : `la_rotonde_bio`→Biographie,
+`paris_2027`→« Concert · Paris 2027 », `maison_tunisie_2026`→« Création · Paris 2026 »,
+`spotify_prelude`/`spotify_revival`→« Spotify · Prelude » / « Spotify · Revival ».
+
+**Résumés repassés en français** (ils étaient en anglais, jargon technique inclus) :
+ERKEZ HIP-HOP, CROSSINGS, DENYA.
