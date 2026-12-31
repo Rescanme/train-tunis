@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-EXPECTED_PROJECT_IDS = [f"DEBO-{i:04d}" for i in range(12)]
+EXPECTED_PROJECT_IDS = [f"DEBO-{i:04d}" for i in range(13)]
 PROXY_PATH = REPO_ROOT / "supabase" / "functions" / "openrouter-proxy" / "index.ts"
 AGENTS_PATH = REPO_ROOT / "AGENTS.md"
 
@@ -77,7 +77,7 @@ def format_context_brief_like_proxy(row: dict[str, Any]) -> str:
             lines.append(f"- {a.get('nom', '?')} ({a.get('bucket', '?')}): {a.get('note', '')}")
 
     if projects:
-        lines.append("ROSTER (always scan ALL 11 projects DEBO-0001..DEBO-0011 + DEBO-0000 when relevant):")
+        lines.append("ROSTER (always scan ALL 12 projects DEBO-0001..DEBO-0012 + DEBO-0000 when relevant):")
         for p in projects:
             stage = p.get("stage")
             travel = p.get("travel")
@@ -148,7 +148,7 @@ def main() -> int:
         errors.append("Missing AGENTS.md at repository root.")
     else:
         agents_txt = AGENTS_PATH.read_text(encoding="utf-8")
-        for needle in ("v_debo_context_brief", "scan ALL 11 DEBO projects", "check_email_draft.py", "audit_pdf.py", "check_drift.py"):
+        for needle in ("v_debo_context_brief", "scan ALL 12 DEBO projects", "check_email_draft.py", "audit_pdf.py", "check_drift.py"):
             if needle not in agents_txt:
                 warnings.append(f"AGENTS.md missing expected rule reference: {needle!r}")
 

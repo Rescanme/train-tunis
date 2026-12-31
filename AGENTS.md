@@ -15,7 +15,7 @@ Canonical machine-readable rules live in Supabase `public.debo_agent_skills` (`p
    -- Full counts & system snapshot (service_role only):
    SELECT public.get_system_bootstrap();
    ```
-   Returns all 12 verified project records (`public.debo_projects`: `DEBO-0000`..`DEBO-0011`), all active owner decisions (`public.debo_decisions_log`), live opportunity bucket counts, top upcoming deadlines, and automatic drift alerts (e.g. excluded-in-notes vs. DB bucket mismatch) in **one query**.
+   Returns all 13 verified project records (`public.debo_projects`: `DEBO-0000`..`DEBO-0012`), all active owner decisions (`public.debo_decisions_log`), live opportunity bucket counts, top upcoming deadlines, and automatic drift alerts (e.g. excluded-in-notes vs. DB bucket mismatch) in **one query**.
    - **Rule for recording new facts/decisions:** always insert/update `public.debo_projects` or `public.debo_decisions_log` (single live source of truth) — never rely on Markdown uploads alone.
 1. **Before writing or updating ANY email draft:**
    - Query Supabase `public.debo_agent_skills` for `skill_id = 'booking-email-debo'` (and `humanizer` for external outreach).
@@ -27,7 +27,7 @@ Canonical machine-readable rules live in Supabase `public.debo_agent_skills` (`p
 3. **Before assuming or applying ANY restriction on a project:**
    - Restrictions from one open call (e.g. `PRISMA 2027`) apply to **that single call only** — never globally block/restrict any DEBO project without explicit owner confirmation.
 4. **Before narrowing or recommending projects for ANY opportunity (2026-12-24):**
-   - Always **scan ALL 11 DEBO projects** (`DEBO-0001` through `DEBO-0011`, plus `DEBO-0000` when relevant) against the **official primary call regulation** — never rely solely on DB `compatible_projects` tags.
+   - Always **scan ALL 12 DEBO projects** (`DEBO-0001` through `DEBO-0012`, plus `DEBO-0000` when relevant) against the **official primary call regulation** — never rely solely on DB `compatible_projects` tags.
 
 ## 2. Non-Negotiable Email Hard Stops (`R-001`, `R-040`, `R-054`–`R-061`)
 - **`R-001` Draft-only, one at a time:** Review and handle Gmail drafts **strictly one email at a time**. Never call `send_draft` without explicit user `send` approval.

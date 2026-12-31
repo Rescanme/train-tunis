@@ -1,6 +1,6 @@
 # DEBO JumpOff System — START HERE (AI Handoff)
 
-> **Updated:** `2026-12-31` (UTC) — horloge système recalée (dashboard `/forms` lit désormais la date réelle, cf. `debo-dashboard/src/lib/clock.js`) · **Live Source of Truth:** Supabase `debo-social` (`project_ref: mkgchdikgoqsignweogp`, `eu-west-3`).
+> **Updated:** `2026-12-31` (UTC) — projet `DEBO-0012` THE FINAL STAGE exposé sur `/booking/`, EPK 6 pages publié (Dropbox + `debo-dashboard.vercel.app/epk/`), horloge système recalée · **Live Source of Truth:** Supabase `debo-social` (`project_ref: mkgchdikgoqsignweogp`, `eu-west-3`).
 > **Dropbox** holds binary files (PDFs, riders, EPKs, photos, historical archives). **GitHub** (`Rescanme/train-tunis`) holds code, scripts, and docs.
 > **Legacy note:** `/DEBO JumpOff System/01 Pilotage/PILOTAGE.xlsx` and `/DEBO JumpOff System/LIRE_EN_PREMIER.md` are kept intact as historical archives (`R-063`) — do NOT treat them as the live database and do NOT delete them.
 
@@ -38,7 +38,7 @@ Always record new verified facts, rules, or decisions in **Supabase first** (`de
   - Title: `Founder and President of DEBO` (DEBO general) · `Founder / Producer / Project Manager` (ERKEZ) · `Manager / Booking Agent` (other projects).
 - **`R-054` Internal emails:** Short, signed `Pigeon — DEBO`. Introduce self only on the first email. Never ask artists for fees/cachets or written booking mandate confirmation.
 - **External copy guardrails:** Stay humble (no superlatives like "the largest"/"the oldest"), no monetary amounts unless asked, ask for an "official support letter" (not "Schengen visa"), ask how many team members travel support covers, and never leak internal IDs (`DEBO-00xx`, `R-0xx`, `OPP-0xxx`).
-- **Project scanning:** When evaluating any call, scan **all 11 booked projects** (`DEBO-0001`..`DEBO-0011`) against the official primary regulation — never rely only on `compatible_projects` tags.
+- **Project scanning:** When evaluating any call, scan **all 12 booked projects** (`DEBO-0001`..`DEBO-0012`) against the official primary regulation — never rely only on `compatible_projects` tags.
 - **Call-specific blocks:** A restriction from one open call (e.g. `PRISMA 2027`) applies to that call only — never globally block a project without owner approval.
 - **PDF editing:** Always remove old text via PyMuPDF redactions (`add_redact_annot` + `apply_redactions`) — never cover it with rectangles.
 
@@ -46,18 +46,18 @@ Always record new verified facts, rules, or decisions in **Supabase first** (`de
 
 ## 3. Supabase Database Map (`mkgchdikgoqsignweogp`, 15 tables + 1 view + 1 RPC)
 
-| Object | Rows (2026-12-24) | Purpose |
+| Object | Rows (2026-12-31) | Purpose |
 |---|---:|---|
-| `debo_projects` | 12 | `DEBO-0000`..`DEBO-0011`: lineup, headcounts, constraints, gaps, verified links |
-| `debo_opportunities` | 149 | Active & archived calls (`A_QUALIFIEE: 7`, `B_A_VERIFIER: 35`, `C_BOOKING_DIRECT: 90`, `D_EXCLUE: 17`) |
-| `debo_decisions_log` | 38 | Owner rules & chronological decision log (`R-001`..`R-063`, asset, migration & drift updates) |
+| `debo_projects` | 13 | `DEBO-0000`..`DEBO-0012`: lineup, headcounts, constraints, gaps, verified links |
+| `debo_opportunities` | 175 | Active & archived calls (`A_QUALIFIEE: 26`, `B_A_VERIFIER: 40`, `C_BOOKING_DIRECT: 90`, `D_EXCLUE: 19`) |
+| `debo_decisions_log` | 54 | Owner rules & chronological decision log (`R-001`..`R-0xx`, asset, migration & drift updates) |
 | `debo_people` | 86 | People directory (`84` active, `2` excluded) migrated from `PILOTAGE.xlsx` |
 | `debo_contacts` | 33 | Verified contact channels linked to people/projects |
 | `debo_participations` | 90 | Person ↔ project role links and historical context |
-| `debo_applications` | 188 | Application pipeline & `events` JSONB history (`196` events) |
+| `debo_applications` | 189 | Application pipeline & `events` JSONB history |
 | `debo_communications` | 9 | Tracked communication threads & approvals |
-| `debo_assets` | 534 | Full file/Dropbox asset registry (`F-001`..`F-529`, `O-001`..`O-006`) |
-| `debo_agent_skills` | 25 | Machine-readable agent skills (e.g. `booking-email-debo`, `humanizer`, `orchestrateur-debo`) |
+| `debo_assets` | 537 | Full file/Dropbox asset registry (`F-001`..`F-532`, `O-001`..`O-006`) |
+| `debo_agent_skills` | 26 | Machine-readable agent skills (e.g. `booking-email-debo`, `humanizer`, `orchestrateur-debo`) |
 | `debo_ai_role_models` | 14 | Role-to-model routing config |
 | `debo_social_accounts` | 4 | Connected social media accounts |
 | `debo_meta_credentials` | 15 | Meta API credentials (**never print/expose values**) |
@@ -86,6 +86,7 @@ All 6 migrated tables (`debo_people`, `debo_contacts`, `debo_participations`, `d
 | `DEBO-0009` | TRANG STYLE | Graffiti / mural | 1 / 1 | Signature: `Manager / Booking Agent` |
 | `DEBO-0010` | DENDRI STAMBELI MOVEMENT | Stambeli fusion | 7 / 7 | Spotify is verified — never ask them for it |
 | `DEBO-0011` | PHOSPHENES | Sound / scenography / tech | 1 / 1 | Waiting on press kit & HD videos from Marwen Abouda |
+| `DEBO-0012` | THE FINAL STAGE (Staj El Wahch) | Live fusion (jazz → R&B → afrobeat → hip-hop) | 6 / 8 | 90 min en continu, sans setlist ; EPK prêt (PDF 6 p., FR/EN) ; pas de vidéo publique ; rider & photos HD sur demande via Trappa |
 
 ### Key Verified Public Dropbox Links
 - **DEBO General EPK (FR/EN):** `https://www.dropbox.com/scl/fi/cb151ohl9676cinvmfk5d/DEBO_GENERAL_EPK_FINAL_FR_EN.pdf?rlkey=vopsud7merfq6ex1xi2fpjfqm&dl=0`
