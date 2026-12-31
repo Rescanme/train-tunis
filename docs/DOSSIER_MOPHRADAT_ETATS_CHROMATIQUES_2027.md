@@ -6,7 +6,18 @@
 > Appel : **Mophradat × Kunstencentrum BUDA × NEXT Festival**, résidence de 3 semaines à Kortrijk (oct.–nov. 2027) + première au NEXT Festival.
 > **Date limite : 4 janvier 2027, 22:00 UTC.** Formulaire en ligne **non sauvegardable** (une seule session, pas de retour arrière, aucun envoi par email accepté).
 > **Règle bloquante : les réponses doivent être écrites par Ali et Marwen.** Le formulaire indique explicitement que les réponses générées par IA ne seront pas lues. Ce document est un **plan de travail**, pas un texte à copier.
-> Pièce jointe de référence : [`PROPOSITION_ETATS_CHROMATIQUES_ALI_MARWEN_BLUE_2027.pdf`](PROPOSITION_ETATS_CHROMATIQUES_ALI_MARWEN_BLUE_2027.pdf) (6 pages, proposition de résidence).
+> Pièce jointe de référence : [`PROPOSITION_ETATS_CHROMATIQUES_ALI_MARWEN_BLUE_2027.pdf`](PROPOSITION_ETATS_CHROMATIQUES_ALI_MARWEN_BLUE_2027.pdf) (6 pages, texte des artistes).
+
+## 0. Documents produits (31 déc. 2026)
+
+| Document | Fichier | Usage |
+|---|---|---|
+| EPK professionnel, 6 pages | [`EPK_ETATS_CHROMATIQUES_2027.pdf`](EPK_ETATS_CHROMATIQUES_2027.pdf) | envoi aux lieux, festivals, partenaires ; présentation du projet et du duo |
+| Dossier de résidence, 8 pages | [`ETATS_CHROMATIQUES_DOSSIER_2027.pdf`](ETATS_CHROMATIQUES_DOSSIER_2027.pdf) | dossier complet pour les appels à résidence |
+| Générateur | `tools/build_etats_chromatiques_pdf.py` | régénère les deux PDF (`python3 tools/build_etats_chromatiques_pdf.py`) |
+
+Conventions de mise en page : A4, Helvetica, cinq couleurs = cinq axes de recherche, bandeau sombre de bas de page.
+**À valider avant envoi** : le budget indicatif (20 000 €) est une estimation de travail ; la bio de Marwen reste à confirmer par lui ; aucun visuel photo n'est encore intégré.
 
 ---
 
