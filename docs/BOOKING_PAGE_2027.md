@@ -52,16 +52,18 @@ mais seule une personne qui possède la clé peut ajouter ou archiver.
 3. Les liens affichés dépendent de la propreté de `verified_links` : une valeur en texte libre
    (ex. « MANQUANT au 31/12/2026 — … ») ne produit pas de bouton.
 
-## Organisation par discipline
+## Organisation par famille de pratique
 
-La page ne présente plus une grille unique mais **des sections par discipline**, dans cet ordre :
-rap & fusion · reggae & dub · jazz · soufi & monde · stambeli & fusion · électronique & performance ·
-danse · arts visuels · art sonore & scénographie. Chaque section porte un compteur, un sommaire cliquable
-en haut de page, et conserve la recherche et le mode admin.
+La page présente **quatre sections** : Musique, Danse, Arts visuels, Art sonore & scénographie.
+Tous les projets musicaux — rap & fusion, reggae & dub, jazz, soufi & monde, stambeli & fusion,
+électronique & performance — sont réunis dans **une seule section « Musique »**, triée par genre
+puis par identifiant, le genre restant lisible sur chaque carte
+(`DEBO-0002 · musique reggae dub`).
 
-Les libellés vivent dans la carte `LABELS` du script de la page (`discipline` en base → titre affiché).
-Une discipline inconnue tombe dans « Autres disciplines » en fin de page : ajouter une entrée dans
-`LABELS` et dans `ORDRE` pour la ranger à sa place.
+Le classement vient d'une fonction `FAMILLE()` dans le script de la page : tout `discipline` commençant
+par `musique_` va dans Musique, `danse*` dans Danse, `art_visuel*` dans Arts visuels,
+`art_sonore*` dans Art sonore. Une valeur inconnue tombe dans « Autres disciplines ».
+Un sommaire cliquable et un compteur par section restent en tête de page.
 
 ## Entités exclues de la liste publique
 
