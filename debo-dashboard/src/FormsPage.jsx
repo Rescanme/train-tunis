@@ -19,6 +19,7 @@ import {
   FORMS_OPPORTUNITIES,
 } from "./data/formsData.js";
 import { callEdgeFunction, supabase } from "./lib/supabase.js";
+import { deadlineBadge, deadlineState, todayISO, todayLabel } from "./lib/clock.js";
 
 const STORAGE_KEY = "debo_forms_status_v1";
 
@@ -327,7 +328,8 @@ export default function FormsPage() {
         const inDone = opp.alreadySubmitted.some((s) => s.startsWith(artistFilter));
         if (!inQueue && !inDone) return false;
       }
-      if (filter === "urgent") return opp.urgent && opp.artists.length > 0;
+      if (filter === "urgent")
+        return deadlineState(opp.deadline).state !== "closed" && opp.artists.length > 0;
       const statuses = opp.artists.map((a) => statusMap[`${opp.id}__${a}`]?.status || "todo");
       if (filter === "todo") return opp.artists.length > 0 && statuses.some((s) => s === "todo");
       if (filter === "done")
@@ -350,7 +352,9 @@ export default function FormsPage() {
             <img src="/debo-logo.png" alt="DEBO" className="forms-logo" />
             <div>
               <h1>Formulaires 2027</h1>
-              <p className="forms-sub">Copier 1-clic sur mobile ou PC · 11 projets · Audit Supabase &amp; Gmail 24/12</p>
+              <p className="forms-sub">
+                Copier 1-clic sur mobile ou PC · 11 projets · Journée du {todayLabel()} ({todayISO()})
+              </p>
             </div>
           </div>
           <a href="/" className="forms-back-btn">
@@ -467,15 +471,31 @@ export default function FormsPage() {
           const pairStatus = activeArtistKey ? statusMap[pairKey]?.status || "todo" : "done";
           const scannedRows = buildScannedRows(opp, artist);
           const rows = buildRows(artist);
+          const dl = deadlineState(opp.deadline);
+          const dlBadge = deadlineBadge(dl);
+          const isClosed = dl.state === "closed";
+          const isHot = dl.state === "today" || dl.state === "soon";
 
           return (
-            <section key={opp.id} className={`forms-card ${opp.urgent ? "urgent" : ""}`}>
+            <section
+              key={opp.id}
+              className={`forms-card ${isHot ? "urgent" : ""} ${isClosed ? "is-closed" : ""}`}
+            >
               <div className="forms-card-head">
                 <div>
                   <div className="forms-badges">
-                    <span className={`f-badge ${opp.urgent ? "danger" : "neutral"}`}>
+                    <span
+                      className={`f-badge ${
+                        dl.state === "today" ? "danger" : isHot ? "warn" : "neutral"
+                      }`}
+                    >
                       DL {opp.deadlineLabel}
                     </span>
+                    {dlBadge && (
+                      <span className={`f-badge ${isClosed ? "neutral" : "danger"}`}>
+                        {dlBadge}
+                      </span>
+                    )}
                     <span
                       className={`f-badge ${
                         opp.feeStatus === "free"

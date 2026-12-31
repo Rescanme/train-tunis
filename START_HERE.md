@@ -1,6 +1,6 @@
 # DEBO JumpOff System — START HERE (AI Handoff)
 
-> **Updated:** `2026-12-24` (UTC) · **Live Source of Truth:** Supabase `debo-social` (`project_ref: mkgchdikgoqsignweogp`, `eu-west-3`).
+> **Updated:** `2026-12-31` (UTC) — horloge système recalée (dashboard `/forms` lit désormais la date réelle, cf. `debo-dashboard/src/lib/clock.js`) · **Live Source of Truth:** Supabase `debo-social` (`project_ref: mkgchdikgoqsignweogp`, `eu-west-3`).
 > **Dropbox** holds binary files (PDFs, riders, EPKs, photos, historical archives). **GitHub** (`Rescanme/train-tunis`) holds code, scripts, and docs.
 > **Legacy note:** `/DEBO JumpOff System/01 Pilotage/PILOTAGE.xlsx` and `/DEBO JumpOff System/LIRE_EN_PREMIER.md` are kept intact as historical archives (`R-063`) — do NOT treat them as the live database and do NOT delete them.
 

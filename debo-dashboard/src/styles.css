@@ -733,6 +733,12 @@ th {
   border-color: rgba(248, 113, 113, 0.45);
 }
 
+/* Deadline already passed (computed from the real clock, see lib/clock.js) */
+.forms-card.is-closed {
+  opacity: 0.55;
+  filter: grayscale(0.35);
+}
+
 .forms-card-head {
   display: flex;
   align-items: flex-start;
