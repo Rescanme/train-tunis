@@ -152,3 +152,17 @@ Aucune URL n'a été inventée : ce qui manque doit venir de l'artiste ou d'une 
 - Restent sans lien social vérifié : ITINERIS, C9.H13.NO3, TRANG STYLE, PHOSPHENES ; Spotify ERKEZ introuvable.
 
 **Règle photo** : pour un projet musical, le visuel de carte retient l'artiste identifiable, pas une vue de salle. Vérifier le poids avant publication (< 1,5 Mo idéalement) : la fonction `publish-images` ne redimensionne pas.
+
+## Barre d'outils retirée (31/12, `booking` v14)
+
+À la demande : plus de champ de recherche, plus de boutons « Voir les archivés » / « Mode admin »,
+plus de compteur « 11 projets · 5 sections » au-dessus des familles. La page commence désormais
+directement par le sommaire cliquable et les sections.
+
+Conséquence technique — la recherche, le filtre archivés et le compteur disparaissent du même coup
+(le rendu filtre sur `active` côté client). L'administration reste disponible, mais **cachée** :
+ouvrir `https://thedebo.org/booking.html#admin` (ou `?admin=1`) fait apparaître le panneau
+(clé d'administration, ajout, archivage/restauration). Dès qu'une clé est enregistrée, la page
+affiche aussi les projets archivés, marqués « Archivé ».
+
+`booking` v14 · `booking.html` 13 315 o.
