@@ -437,3 +437,26 @@ le `<style>` porté, `var rows=[…]` (seed), la fin du script (`load();`) intac
 
 Pour republier après une modification de la fonction `booking` :
 `…/functions/v1/wp-booking-page?key=<BOOKING_ADMIN_KEY>`  (`&dry=1` pour un rapport sans écrire).
+
+## Couleurs et typographie remises à la charte du site (31/12)
+
+Le thème impose sa charte via `wp-custom-css` **avec `!important`**. La page, elle, utilisait ses
+propres valeurs — d'où le décalage visible :
+
+| Élément | Page (avant) | Site (charte) |
+|---|---|---|
+| Rouge d'accent | `#FF0033` | **`#e0263c`** |
+| Titres | système, graisse 800 | **Anton**, graisse 400, capitales |
+| Couleur des titres | `#fff` | **`#f2e9d8`** (sable) |
+| Texte courant | `#AAA69F` / `#B7B3AC` | **`#c3c3cb`** (texte) / `#9a9aa2` (secondaire) |
+| Fonds | `#151517` / `#303035` | **`#141416`** / **`#2a2a2e`** |
+
+`wp-booking-page` ajoute maintenant un bloc **`CHARTE`** à la fin du CSS de la page (donc gagnant
+la cascade) qui : remappe les variables (`--accent`, `--ink`, `--panel`, `--line`, `--muted`),
+force `font-family:"Anton"` + `font-weight:400` sur h1/h2/h3 **avec `!important`** (seul moyen de
+battre le `!important` du thème), repasse les titres en sable, le texte courant en `#c3c3cb`,
+et garde les petites capitales (kicker, badges, sommaire, compteurs) dans la police système.
+
+Le CSS personnalisé du site confirme aussi que **LiteSpeed Cache** est en place : une mise à jour
+de page via REST purge automatiquement son cache (vérifié : le nouveau CSS sort sur `/booking/`
+sans paramètre).
