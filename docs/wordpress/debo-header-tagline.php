@@ -1,22 +1,21 @@
 <?php
 /**
  * Plugin Name: DEBO — sous-titre sous le logo
- * Description: Garde le sous-titre du site (Spreading knowledge thru hiphop) dans la largeur du logo (150 × 85 px) en tête de page, sur toutes les pages FR et EN.
- * Version: 1.0
- * Author: DEBO
+ * Description: Borne le sous-titre du site (Spreading knowledge thru hiphop) à la largeur du logo, sur toutes les pages FR et EN. Fournit aussi une purge LiteSpeed ponctuelle.
+ * Version: 1.1
  *
- * Déployé dans /wp-content/mu-plugins/ : WordPress charge automatiquement tout fichier .php de
- * ce dossier, et une mise à jour du thème ne l'écrase pas. Pour revenir en arrière : supprimer
- * le fichier (ou passer par l'action `delete` de la fonction `wp-files`).
- *
- * Pourquoi : le thème Hello Elementor imprime `.site-description` sous le logo sans limite de
- * largeur ; le nouveau sous-titre (31 caractères) débordait donc du logo de 150 px. On le borne
- * à la largeur du logo, avec repli sur deux lignes. Le footer, lui, n'est pas concerné.
+ * Deux rôles :
+ * 1. wp_head : le thème Hello Elementor imprime p.site-description sans limite de largeur ;
+ *    le slogan (31 caractères) débordait du logo de 150 x 85 px. On le borne, repli sur 2 lignes.
+ * 2. init : purge du cache LiteSpeed via https://thedebo.org/?debo_purge=TOKEN (jeton à usage unique,
+ *    remplaçable en éditant la constante ci-dessous).
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+define( 'DEBO_PURGE_TOKEN', 'debo-purge-7f3a91' );
 
 add_action(
 	'wp_head',
@@ -26,4 +25,17 @@ add_action(
 		echo '<style id="debo-header-tagline">' . "\n" . $css . '</style>' . "\n";
 	},
 	99
+);
+
+add_action(
+	'init',
+	static function () {
+		if ( ! isset( $_GET['debo_purge'] ) || DEBO_PURGE_TOKEN !== $_GET['debo_purge'] ) {
+			return;
+		}
+		do_action( 'litespeed_purge_all' );
+		header( 'content-type: text/plain; charset=utf-8' );
+		echo 'purge ok';
+		exit;
+	}
 );

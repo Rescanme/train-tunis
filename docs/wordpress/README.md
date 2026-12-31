@@ -59,3 +59,23 @@ n'est pas touché.
 Un mu-plugin plutôt qu'un fichier de thème : il survit aux mises à jour de Hello Elementor et
 se retire en supprimant un fichier. Déploiement et lecture par la fonction Edge `wp-files`
 (API cPanel, actions `list` / `read` / `write` / `delete` sur `public_html`).
+
+### Le piège du cache LiteSpeed (même journée)
+
+Le correctif n'est apparu que sur *certaines* pages : `/projects/` et `/artists/` l'affichaient,
+`/music/` non. Cause : **LiteSpeed sert des copies HTML mises en cache**, et notre fichier n'y est
+pas — la page `/music/` avait été mise en cache avant. Toute page déjà en cache garde donc
+l'ancien en-tête jusqu'à sa purge.
+
+Deuxième mu-plugin, `mu-plugins/debo-purge.php`, avec un déclencheur unique :
+
+```
+https://thedebo.org/?p=7f3a91   →  « purge ok »  (litespeed_purge_all)
+```
+
+Il ne sert qu'à purger le cache ; à supprimer quand il n'est plus utile. Après la purge, `/`,
+`/en/`, `/music/` et `/artists/` servent toutes la règle (vérifié sans paramètre d'URL).
+
+**Règle à retenir** : toute modification de l'en-tête, du pied ou du CSS global exige une purge,
+sinon les pages en cache gardent l'ancien rendu — le symptôme typique étant « c'est appliqué sur
+une page et pas sur l'autre ».
