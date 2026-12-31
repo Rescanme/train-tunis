@@ -197,3 +197,15 @@ inconnue retombait sur son nom technique — la fiche DENYA montrait 15 badges d
 
 **Résumés repassés en français** (ils étaient en anglais, jargon technique inclus) :
 ERKEZ HIP-HOP, CROSSINGS, DENYA.
+
+## Uniformité des fiches (31/12)
+
+Les onze résumés suivent désormais **le même gabarit, en quatre temps** :
+1. genre et qui porte le projet (lieu, date de naissance du projet) ;
+2. ce qu'on entend ou ce qu'on voit — la matière artistique ;
+3. un repère vérifiable (album, prix, scène, création) ;
+4. les formats d'accueil.
+
+Longueurs resserrées : **306 à 574 caractères** (avant : 146 à 1 032, et trois fiches en anglais).
+La clausule de format commence toujours par « Formats : ». Aucun fait nouveau n'a été introduit :
+seules les formulations changent.
