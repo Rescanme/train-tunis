@@ -4,8 +4,8 @@ Source : https://thedebo.org/projects/ — 26 projets, du plus récent au plus a
 La page booking (`booking.html`) n'en expose que **11** : c'est une sélection de tournée, pas le catalogue.
 
 ## Identité à retenir
-- **Trappa = Mohamed Seddik Kekli = le porteur du collectif** (et non un simple MC invité).
-  Producteur/manager d'ERKEZ, présent au micro sur les dates. Nom public : Trappa.
+- **Trappa = Mohamed Seddik Kekli = le porteur du collectif.** Il **n'est pas au micro** : il produit
+  et manage. Les MC d'ERKEZ sont Vipa, Massi et Tiga Black'na, et eux seuls. Nom public : Trappa.
 - Instagram DEBO `@debotunis` · Facebook `facebook.com/deboworld` · YouTube `@DEBOTUNIS`
 - Le pied de page du site dit **« Est. 2013 »** alors que la consigne de communication est
   **« depuis 2012 »** (2012 = première activité louée, 2013 = existence légale). Écart à trancher.
