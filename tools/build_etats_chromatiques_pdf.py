@@ -21,8 +21,8 @@ from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT_EPK = ROOT / "docs" / "EPK_ETATS_CHROMATIQUES_2027.pdf"
-OUT_DOSSIER = ROOT / "docs" / "ETATS_CHROMATIQUES_DOSSIER_2027.pdf"
+OUT_EPK = ROOT / "docs" / "archive" / "EPK_6P_2027.pdf"
+OUT_DOSSIER = ROOT / "docs" / "archive" / "DOSSIER_8P_2027.pdf"
 
 # --------------------------------------------------------------------------- #
 # Design system
@@ -35,23 +35,23 @@ PAPER = HexColor("#FCFCFA")
 CARD = HexColor("#F3F2ED")
 WHITE = HexColor("#FFFFFF")
 
-# Palette « graphite & ocre » : une échelle de valeurs + un seul accent.
-# Aucune lecture arc-en-ciel ; les cinq tons marquent une progression du dense vers le clair.
+# Palette « bleu nuit & os » : une famille froide (nuit -> brume) + un os chaud en accent.
+# Aucune lecture arc-en-ciel : c'est une echelle de valeurs, pas cinq teintes distinctes.
 BANDS = [
-    HexColor("#1B1A18"),  # 01 encre
-    HexColor("#45423E"),  # 02 graphite
-    HexColor("#726C64"),  # 03 grès
-    HexColor("#A69C8E"),  # 04 pierre
-    HexColor("#B07A2E"),  # 05 ocre (accent unique)
+    HexColor("#0E1626"),  # 01 nuit
+    HexColor("#22344A"),  # 02 encre bleue
+    HexColor("#3E5A78"),  # 03 ardoise
+    HexColor("#6F8BA6"),  # 04 brume
+    HexColor("#B9AC8F"),  # 05 os (accent unique)
 ]
 
 # Sur fond noir, l'échelle est inversée pour rester lisible (les tons sombres disparaîtraient).
 COVER_BANDS = [
-    HexColor("#E9E3D7"),
-    HexColor("#C7C0B2"),
-    HexColor("#9A9386"),
-    HexColor("#6F6A61"),
-    HexColor("#B07A2E"),
+    HexColor("#EFEADD"),
+    HexColor("#CFC7B6"),
+    HexColor("#A9BACB"),
+    HexColor("#7A93AC"),
+    HexColor("#B9AC8F"),
 ]
 
 PAGE_W, PAGE_H = A4
@@ -1044,5 +1044,8 @@ def build_dossier():
 
 
 if __name__ == "__main__":
+    # Versions longues archivées : elles ne sont plus le livrable.
+    # Le document à envoyer est produit par tools/build_epk_4p.py (4 pages).
+    (ROOT / "docs" / "archive").mkdir(parents=True, exist_ok=True)
     build_epk()
     build_dossier()

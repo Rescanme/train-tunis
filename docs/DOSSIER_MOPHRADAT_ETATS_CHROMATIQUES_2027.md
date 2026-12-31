@@ -12,8 +12,8 @@
 
 | Document | Fichier | Usage |
 |---|---|---|
-| EPK professionnel, 6 pages | [`EPK_ETATS_CHROMATIQUES_2027.pdf`](EPK_ETATS_CHROMATIQUES_2027.pdf) | envoi aux lieux, festivals, partenaires ; présentation du projet et du duo |
-| Dossier de résidence, 8 pages | [`ETATS_CHROMATIQUES_DOSSIER_2027.pdf`](ETATS_CHROMATIQUES_DOSSIER_2027.pdf) | dossier complet pour les appels à résidence |
+| **Document unique, 4 pages** | [`EPK_ETATS_CHROMATIQUES_2027.pdf`](EPK_ETATS_CHROMATIQUES_2027.pdf) | **le livrable à envoyer** : couverture + fiche, projet et questions, cinq axes et cadre, artistes et contact. Palette « bleu nuit & os » |
+| Versions longues (archivées) | `EPK_6P_2027.pdf` · `DOSSIER_8P_2027.pdf` (`tools/build_etats_chromatiques_pdf.py`) | retirées du livrable : 14 pages jugées trop longues ; conservées dans l'historique git au commit `9702ecd` |
 | Générateur | `tools/build_etats_chromatiques_pdf.py` | régénère les deux PDF (`python3 tools/build_etats_chromatiques_pdf.py`) |
 
 Conventions de mise en page : A4, Helvetica, cinq couleurs = cinq axes de recherche, bandeau sombre de bas de page.
