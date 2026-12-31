@@ -119,3 +119,27 @@ chrome masqué) afin qu'un programmateur puisse en faire un PDF propre.
 
 - `docs/wordpress/etats-chromatiques-page.html` — page EPK prête à coller (WordPress en lecture seule).
 - `docs/DOSSIER_MOPHRADAT_ETATS_CHROMATIQUES_2027.md` — dossier de travail du dépôt Mophradat.
+
+## Liens publics par projet (31/12/2026)
+
+La carte affiche désormais **tous** les liens de `verified_links` qui commencent par `http`, avec un
+libellé lisible (Spotify, Deezer, Apple Music, YouTube, Instagram, Facebook, TikTok, Bandcamp, Dossier,
+Site, Vidéo). Conséquence : **ajouter un lien en base suffit**, plus besoin de redéployer la page.
+
+Vérifiés à ce jour :
+
+| Projet | Instagram | Spotify |
+|---|---|---|
+| DEBO-0001 ERKEZ HIP-HOP | `@erkez.hiphop` (page Meta connectée) | — non trouvé |
+| DEBO-0002 GULTRAH | — | Prelude / Revival (albums) |
+| DEBO-0003 ITINERIS | — | — |
+| DEBO-0004 CROSSINGS | `@amen_music_` | — |
+| DEBO-0005 C9.H13.NO3 | — | — |
+| DEBO-0006 CONTRAST | — | `Slim Abida` (artist 5VGx7T3WkMIB5stG6jBi6h) |
+| DEBO-0007 DENYA | `@dali.chebil` | `Dali Chebil` |
+| DEBO-0008 STREETMAN | `@spiral.found` | — |
+| DEBO-0009 TRANG STYLE | — | — |
+| DEBO-0010 DENDRI STAMBELI | `@dendri_stambeli_movement` | `Dendri Stambeli Movement` |
+| DEBO-0011 PHOSPHENES | — | — |
+
+Aucune URL n'a été inventée : ce qui manque doit venir de l'artiste ou d'une page officielle.
