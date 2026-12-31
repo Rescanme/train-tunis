@@ -1,7 +1,7 @@
 # Collectif DEBO — catalogue des projets (relevé du 31/12/2026)
 
 Source : https://thedebo.org/projects/ — 26 projets, du plus récent au plus ancien.
-La page booking (`booking.html`) n'en expose que **11** : c'est une sélection de tournée, pas le catalogue.
+La page booking (`booking.html`) n'en expose que **12** : c'est une sélection de tournée, pas le catalogue.
 
 ## Identité à retenir
 - **Trappa = Mohamed Seddik Kekli = le porteur du collectif.** Il **n'est pas au micro** : il produit
@@ -18,7 +18,7 @@ La page booking (`booking.html`) n'en expose que **11** : c'est une sélection d
 | 2026 | WizDom — mixtape + documentaire | Projet / film | non exposé |
 | 2026 | VIPA — OBOS | Album | non exposé |
 | 2025 | Yefa Saidi — Équilibre Instable | Installation | non exposé |
-| 2025 | The Final Stage (ستاج الوحش), dir. Makrem Radhouani | Spectacle live 90′ continu | non exposé |
+| 2025 | The Final Stage (ستاج الوحش), dir. Makrem Radhouani | Spectacle live 90′ continu | **DEBO-0012** |
 | 2024 | Tiga Black'na — Bacharia EP | EP 3 titres | non exposé |
 | 2017– | **Erkez Hip-Hop** | Groupe phare | **DEBO-0001** |
 | 2021 | Skinnypee — Se9 Imin | Album | non exposé |

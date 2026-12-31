@@ -200,7 +200,7 @@ ERKEZ HIP-HOP, CROSSINGS, DENYA.
 
 ## Uniformité des fiches (31/12)
 
-Les onze résumés suivent désormais **le même gabarit, en quatre temps** :
+Les douze résumés suivent désormais **le même gabarit, en quatre temps** :
 1. genre et qui porte le projet (lieu, date de naissance du projet) ;
 2. ce qu'on entend ou ce qu'on voit — la matière artistique ;
 3. un repère vérifiable (album, prix, scène, création) ;
@@ -496,7 +496,7 @@ le thème, à l'adresse **https://thedebo.org/en/booking-en/** (`page` id **1217
 
 ### Les résumés anglais vivent en base
 
-Colonne **`summary_en`** ajoutée à `debo_projects` ; les onze projets publiés (DEBO-0001 → 0011)
+Colonne **`summary_en`** ajoutée à `debo_projects` ; les douze projets publiés (DEBO-0001 → 0012)
 ont leur résumé anglais (301 à 580 caractères). `DEBO-0000` reste à `null` : le projet est de
 toute façon exclu de la liste publique.
 
@@ -546,7 +546,7 @@ français → ».
 
 Vérification : `/en/booking-en/` doit renvoyer le menu anglais complet (Home … The Wall, puis
 Français / English), le surtitre « Debo Booking · 2027 season », le h1 « Projects ready for your
-stage », onze cartes et un JSON en anglais (`Rap and mezoued`, pas `Rap et mezoued`).
+stage », douze cartes et un JSON en anglais (`Rap and mezoued`, pas `Rap et mezoued`).
 
 ## Comparaison avec les autres pages, puis alignement du gabarit (31/12)
 
@@ -582,8 +582,34 @@ FR ✦ EN du thème.
    les visuels de la base sont carrés et un recadrage 16/10 couperait les visages. C'est le seul
    écart de proportion qui subsiste.
 2. **Le sommaire collant par familles est conservé** (il n'existe pas sur les pages du site) : il
-   sert la lecture d'une liste de onze fiches groupées en cinq familles. Il est restylé avec le
+   sert la lecture d'une liste de douze fiches groupées en cinq familles. Il est restylé avec le
    vocabulaire du site (pastilles 10,5 px `.16em`, radius 999, bord `#2a2a2e`, actif rouge).
 
 `wp-booking-page` (v10) applique tout cela aux **deux** langues en un appel ; les pages pèsent
 44 414 o (FR) et 44 035 o (EN).
+
+## DEBO-0012 — The Final Stage (31/12)
+
+Douzième projet exposé sur la page booking, ajouté à la demande : **The Final Stage (ستاج الوحش)**,
+spectacle live continu de 90 minutes de **Makrem Radhouani**, présenté par les deux articles du
+site (FR `/2025/09/19/the-final-stage-staj-el-wahch/`, EN `…-en/`).
+
+| Champ | Valeur |
+|---|---|
+| `project_id` | `DEBO-0012` |
+| `name` / `alt_names` | `THE FINAL STAGE` / `Staj El Wahch`, `ستاج الوحش` |
+| `discipline` | `musique_live_fusion` → famille **Musique** |
+| Effectif | 6 sur scène, 8 en tournée (groupe + FOH + tour manager/VJ) |
+| Formats | du set club à la production complète (scénographie + visuels live) |
+| Liens | site FR et EN, Instagram `@the__final_stage`, photo |
+| Photo de carte | `stage_wa7ch_featured.jpg` — **1200 × 1200**, donc déjà au carré, aucun recadrage |
+| Drapeaux | pas d'EPK public, pas de rider public, pas de vidéo publique, photos HD sur demande |
+
+Le résumé FR et le résumé EN (colonne `summary_en`) reprennent l'argument des articles : le « dernier
+niveau » comme métaphore du quotidien tunisien, un set sans setlist (jazz → R&B → afrobeat → hip-hop
+→ textures électroniques) et le mur d'écrans verticaux 9:16 qui déverse mèmes et Reels sur la scène.
+
+Les deux pages ont été republiées (`wp-booking-page`) : la graine et les compteurs passent à
+**12 projets**, dans les deux langues. `booking-json-en` renvoie le résumé anglais sans autre
+modification, et les clés de `verified_links` inconnues de `NOMS` (`site_en`) sont ignorées par le
+script, donc aucun badge parasite.
