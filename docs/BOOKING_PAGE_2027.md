@@ -547,3 +547,43 @@ français → ».
 Vérification : `/en/booking-en/` doit renvoyer le menu anglais complet (Home … The Wall, puis
 Français / English), le surtitre « Debo Booking · 2027 season », le h1 « Projects ready for your
 stage », onze cartes et un JSON en anglais (`Rap and mezoued`, pas `Rap et mezoued`).
+
+## Comparaison avec les autres pages, puis alignement du gabarit (31/12)
+
+Comparaison menée sur les feuilles réellement servies : le CSS maison des pages de contenu
+(`<style>` sans `id`, 6 059 o, préfixe `.dpr`) et le CSS additionnel du thème (7 647 o), relevés
+sur `/projects/` puis confrontés au CSS de la page publiée.
+
+**Ce qui était déjà identique** : Anton (imposé par le thème), h1 `clamp(40px,8vw,92px)`/`-.02em`,
+h2 `clamp(26px,4.4vw,44px)`, h3 de carte 18 px/1.2, palette complète (`#0b0b0c`, `#141416`,
+`#2a2a2e`, `#e0263c`, `#f2e9d8`, `#c3c3cb`, `#9a9aa2`), chapô 17 px `#bdbdc6` sur 70 caractères,
+grille `minmax(300px,1fr)` gap 18, carte `#141416` + bord `#2a2a2e` radius 6, pastille de
+discipline, bouton rouge radius 4 `.06em` avec hover `#f0334a`, header/menu/footer et bascule
+FR ✦ EN du thème.
+
+**Ce qui différait, et ce qui a été corrigé :**
+
+| Écart | Avant | Maintenant |
+|---|---|---|
+| Conteneur | 1180 px | **1120 px**, `padding:0 20px` (comme `.dpr-wrap`) |
+| Tête de page | halo posé sur toute la page, pas de séparation | **bandeau** `.hero` : `64px 0 48px`, halo rouge 20 % + sable 7 %, `border-bottom:1px solid #2a2a2e` |
+| Surtitre | texte rouge nu 11,5 px | **pastille bordée** 12 px `.22em`, radius 999, marge basse 22 px |
+| Sections | `margin-bottom:56px` | **`padding:56px 0 8px`** (rythme du site) |
+| En-tête de section | bordure + compteur + point rouge | **h2 nu** en `clamp(26px,4.4vw,44px)` ; point et compteur masqués |
+| Bloc CTA | encadré dans la colonne | **bandeau pleine largeur** `#141416` + halo rouge en bas à gauche, `border-top`, deux colonnes 1.1fr/.9fr, `padding:52px 0`, bouton rouge + bouton fantôme, liste de contacts |
+| Boutons | sable pleins | **rouge = primaire, bordé = secondaire** (vocabulaire du site) |
+| Pied de contenu | absent | ligne centrée `.tag` 11,5 px `.28em` : « Collectif DEBO · Tunis · depuis 2012 » |
+| Hover de carte | `-5px` + ombre | **`-4px`** + bord `#3a3a40`, sans ombre |
+| Liens | sable → blanc | sable → **rouge** |
+
+**Deux partis pris assumés :**
+
+1. **Les photos de cartes restent carrées (1/1)** alors que celles de `/projects/` sont en 16/10 :
+   les visuels de la base sont carrés et un recadrage 16/10 couperait les visages. C'est le seul
+   écart de proportion qui subsiste.
+2. **Le sommaire collant par familles est conservé** (il n'existe pas sur les pages du site) : il
+   sert la lecture d'une liste de onze fiches groupées en cinq familles. Il est restylé avec le
+   vocabulaire du site (pastilles 10,5 px `.16em`, radius 999, bord `#2a2a2e`, actif rouge).
+
+`wp-booking-page` (v10) applique tout cela aux **deux** langues en un appel ; les pages pèsent
+44 414 o (FR) et 44 035 o (EN).
