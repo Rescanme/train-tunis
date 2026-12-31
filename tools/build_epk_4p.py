@@ -41,7 +41,7 @@ MOUVEMENTS = [
 ]
 
 CONTACT = [
-    ("Production", "DEBO — association culturelle, Tunis (2012)"),
+    ("Production", "DEBO — collectif culturel et studio, Tunis"),
     ("Direction", "Mohamed Seddik Kekli"),
     ("Artistes", "lelectron77@gmail.com · mma.marwen@gmail.com"),
     ("Booking", "seddik.kekli@gmail.com"),
@@ -297,7 +297,7 @@ def page_artistes(c):
     y = min(bases) - 10
 
     y = ds.kv_rows(c, M, y, CONTENT_W, [
-        ("Rôles", "Ali — corps, dramaturgie, écriture · Marwen — espace, lumière, image, son · "
+        ("Répartition", "Ali — corps, dramaturgie, écriture · Marwen — espace, lumière, image, son · "
                   "DEBO — production déléguée et diffusion"),
     ], label_w=68, size=8.6, gap=6.2, leading=12.4) - 14
 
@@ -336,6 +336,17 @@ def page_artistes(c):
             c.setFont("Helvetica", 8.2)
             c.drawString(x, yy - 11, ligne)
             yy -= 11
+
+    y -= 78
+    ds.rule(c, M, y, CONTENT_W)
+    y -= 20
+    ds.eyebrow(c, M, y, "La structure porteuse — DEBO", INK_SOFT, 6.8)
+    ds.bullets(c, M, y - 18, CONTENT_W, [
+        "Production, booking, ingénierie financière et mobilité internationale depuis plus de dix ans.",
+        "Erkez Hip Hop : album et spectacle orchestral, Festival International de Carthage à guichets "
+        "fermés, catalogue distribué à l'international.",
+        "Studio DEBO : production audio, mixage et mastering pour la musique et le cinéma.",
+    ], color=INK_SOFT, size=8.4, leading=12.0, gap=3.2)
 
     ds.bottom_band(
         c, "Calendrier",

@@ -13,6 +13,7 @@
 | Document | Fichier | Usage |
 |---|---|---|
 | **Document unique, 4 pages** | [`EPK_ETATS_CHROMATIQUES_2027.pdf`](EPK_ETATS_CHROMATIQUES_2027.pdf) | **le livrable à envoyer** : couverture + fiche, projet et questions, cinq axes et cadre, artistes et contact. Palette « bleu nuit & os » |
+| Fiche de référence Trappa / DEBO | [`FICHE_MOHAMED_SEDDIK_KEKLI_2026.md`](FICHE_MOHAMED_SEDDIK_KEKLI_2026.md) · source [`CV_MOHAMED_SEDDIK_KEKLI_2026.pdf`](CV_MOHAMED_SEDDIK_KEKLI_2026.pdf) | crédibilité de la structure porteuse (Carthage à guichets fermés, catalogue international, studio) ; alimente le bloc « la structure » de l'EPK et les formulaires |
 | Versions longues (archivées) | `EPK_6P_2027.pdf` · `DOSSIER_8P_2027.pdf` (`tools/build_etats_chromatiques_pdf.py`) | retirées du livrable : 14 pages jugées trop longues ; conservées dans l'historique git au commit `9702ecd` |
 | Générateur | `tools/build_etats_chromatiques_pdf.py` | régénère les deux PDF (`python3 tools/build_etats_chromatiques_pdf.py`) |
 
