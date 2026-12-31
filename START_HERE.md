@@ -2,6 +2,7 @@
 
 > **Updated:** `2026-12-31` (UTC) — projet `DEBO-0012` THE FINAL STAGE exposé sur `/booking/`, EPK 6 pages publié (Dropbox + `debo-dashboard.vercel.app/epk/`), horloge système recalée · **Live Source of Truth:** Supabase `debo-social` (`project_ref: mkgchdikgoqsignweogp`, `eu-west-3`).
 > **Dropbox** holds binary files (PDFs, riders, EPKs, photos, historical archives). **GitHub** (`Rescanme/train-tunis`) holds code, scripts, and docs.
+> **Prompt de passation prêt à coller à une nouvelle IA :** `docs/PROMPT_PASSATION_IA_2027-01.md`.
 > **Legacy note:** `/DEBO JumpOff System/01 Pilotage/PILOTAGE.xlsx` and `/DEBO JumpOff System/LIRE_EN_PREMIER.md` are kept intact as historical archives (`R-063`) — do NOT treat them as the live database and do NOT delete them.
 
 ---
