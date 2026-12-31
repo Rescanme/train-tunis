@@ -603,11 +603,28 @@ site (FR `/2025/09/19/the-final-stage-staj-el-wahch/`, EN `…-en/`).
 | Formats | du set club à la production complète (scénographie + visuels live) |
 | Liens | site FR et EN, Instagram `@the__final_stage`, photo |
 | Photo de carte | `stage_wa7ch_featured.jpg` — **1200 × 1200**, donc déjà au carré, aucun recadrage |
-| Drapeaux | pas d'EPK public, pas de rider public, pas de vidéo publique, photos HD sur demande |
+| Drapeaux | EPK PDF interne (`docs/EPK_THE_FINAL_STAGE_2027.pdf`, non public), pas de rider public, pas de vidéo publique, photos HD sur demande |
 
 Le résumé FR et le résumé EN (colonne `summary_en`) reprennent l'argument des articles : le « dernier
 niveau » comme métaphore du quotidien tunisien, un set sans setlist (jazz → R&B → afrobeat → hip-hop
 → textures électroniques) et le mur d'écrans verticaux 9:16 qui déverse mèmes et Reels sur la scène.
+
+### EPK — `docs/EPK_THE_FINAL_STAGE_2027.pdf`
+
+Dossier de présentation bilingue de 6 pages A4, généré par `tools/build_final_stage_epk.py`
+(ReportLab, 100 % vectoriel, aucun asset réseau) pour les dépôts de festivals :
+
+| Page | Contenu |
+|---|---|
+| 1 | Couverture noire : logo DEBO, titre, « Staj El Wahch », fiche (durée, effectif, forme, création, production, booking) |
+| 2 | FR — le projet : le dernier niveau, le son (jazz, R&B, afrobeat, hip-hop, électronique), ce que dit le dispositif, chiffres clés, bandeau « le principe » |
+| 3 | FR — la scène et le groupe : smartphone géant 9:16, 8 noms (6 musiciens + FOH + tour manager/VJ), formats club / festival, chiffres clés |
+| 4–5 | EN — mêmes pages, textes anglais (`summary_en`) |
+| 6 | Booking & contact : Trappa, production, Instagram, articles FR/EN, sur demande (rider, press kit, HD), citation signature |
+
+Écart assumé : l'arabe « ستاج الوحش » n'apparaît pas dans le PDF (pas de police arabe ni de
+`arabic_reshaper`/`bidi` disponibles) ; l'alias est écrit « Staj El Wahch ». Le PDF vit dans le dépôt,
+il n'est pas publié sur thedebo.org — l'envoi se fait en pièce jointe.
 
 Les deux pages ont été republiées (`wp-booking-page`) : la graine et les compteurs passent à
 **12 projets**, dans les deux langues. `booking-json-en` renvoie le résumé anglais sans autre
