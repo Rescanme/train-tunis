@@ -349,3 +349,16 @@ Deux voies, dans l'ordre de simplicité :
 
 Une fois le mot de passe fourni, je peux aussi **copier le vrai menu du thème** (mêmes entrées, même
 ordre) dans l'en-tête de `booking.html`, pour que la page soit indiscernable du reste du site.
+
+## En-tête calqué sur le menu du site (31/12, `booking` v21)
+
+Menu réel du site retrouvé via `wp-json/wp/v2/navigation/10140` (bloc de navigation unique) et
+l'inventaire `wp-json/wp/v2/pages` : **Projects · Artists · Music · Events · Voices · DEBO Festival**
+(plus *No Fancy Fence World Tour* et *Press Kit* dans le pied de page). L'en-tête de `booking.html`
+reprend exactement ces entrées, avec **Booking** marqué comme page courante (soulignement rouge) et
+le bouton **Réserver**.
+
+Reste bloqué : **l'ajout de « Booking » au menu WordPress lui-même**. Le connecteur WordPress
+répond `403 unauthorized` sur `validate_credential` — aucune écriture n'est possible sans
+identifiant. Deux voies documentées : lien personnalisé manuel, ou mot de passe d'application
+WordPress pour créer la page et modifier le bloc de navigation (`wp_navigation` 10140).
