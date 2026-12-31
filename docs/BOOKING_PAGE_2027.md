@@ -460,3 +460,29 @@ et garde les petites capitales (kicker, badges, sommaire, compteurs) dans la pol
 Le CSS personnalisé du site confirme aussi que **LiteSpeed Cache** est en place : une mise à jour
 de page via REST purge automatiquement son cache (vérifié : le nouveau CSS sort sur `/booking/`
 sans paramètre).
+
+## Échelle typographique relevée sur les pages du site (31/12)
+
+Scan de `/`, `/projects/`, `/artists/`, `/music/`, `/mur/` : les pages de contenu du site ne sont
+pas des pages Elementor, ce sont des blocs HTML avec un **système de style maison au préfixe `dpr`**
+(6 059 octets de CSS, dans un `<style>` sans attribut dans le contenu). Règles relevées :
+
+| Élément | Valeur de la maison |
+|---|---|
+| Police des titres | `"Archivo Black","Arial Black",Impact` — **mais le thème impose `Anton` en `!important`**, donc le rendu réel est Anton |
+| h1 de tête | `clamp(40px, 8vw, 92px)`, `letter-spacing:-.02em`, `line-height:1` |
+| h2 de section | `clamp(26px, 4.4vw, 44px)`, `letter-spacing:-.01em`, `line-height:1.05`, marge basse 18 px |
+| h3 de carte | `18px`, `line-height:1.2`, marge 0 |
+| Surtitre (`.dpr-eyebrow`) | 11,5 px, `letter-spacing:.24em`, capitales, **rouge `#e0263c`**, graisse 700 |
+| Chapô | `17px`, `#bdbdc6`, largeur max 70 caractères |
+| Texte de carte | `14,5px`, `#bdbdc6` |
+| Pastilles / chips | 10,5 px, `.16em`, capitales, rouge, bordure `#2a2a2e`, `border-radius:999px` |
+| Bouton | `border-radius:4px`, rouge, 13,5 px, `.06em`, capitales, hover `#f0334a` + `translateY(-2px)` |
+| Conteneur | 1120 px, sections `padding:56px 0 8px` |
+| Halo du hero | `radial-gradient` rouge 20 % en haut à gauche + sable 7 % à droite |
+
+`wp-booking-page` (v5) reprend ces valeurs à l'identique : h1 `clamp(40,8vw,92)`, h2
+`clamp(26,4.4vw,44)`, h3 de carte 18 px, surtitre 11,5 px `.24em` rouge, chapô 17 px `#bdbdc6`,
+chips en pastilles arrondies, bouton du CTA en rouge `#e0263c` avec hover `#f0334a`, et le halo
+rouge du hero sur le haut de page. La police est déclarée `"Anton"` en premier, avec
+`!important`, pour que le rendu soit exactement celui des autres pages.
