@@ -362,3 +362,37 @@ Reste bloqué : **l'ajout de « Booking » au menu WordPress lui-même**. Le con
 répond `403 unauthorized` sur `validate_credential` — aucune écriture n'est possible sans
 identifiant. Deux voies documentées : lien personnalisé manuel, ou mot de passe d'application
 WordPress pour créer la page et modifier le bloc de navigation (`wp_navigation` 10140).
+
+## La page est entrée dans le menu du site (31/12)
+
+Le blocage WordPress est levé : le mot de passe d'application est stocké dans **Supabase**
+(secret projet `Wordpress_application_passworda`, à côté de `CPANEL_TOKEN`, `BOOKING_ADMIN_KEY`…).
+Une fonction Edge `wp-bridge` (`/functions/v1/wp-bridge?key=…`) sert de passerelle : elle lit le
+secret dans `Deno.env`, s'authentifie en Basic sur l'API REST et exécute les écritures.
+
+- **Utilisateur WordPress** : `arena-assistant` (id 3, `debo.studio@gmail.com`). `trappa` et `ameni`
+  refusent ce mot de passe d'application (`401 incorrect_password`) — c'est bien le compte
+  `arena-assistant` qui est autorisé.
+- **Menus réels** (plugin WP REST API Menus) : `menu-1` = « Header » = menu **42** (FR),
+  et menu **127** (« Menu EN »). Le bloc `wp_navigation` 10140 n'est pas la source du rendu.
+- **Entrée ajoutée** : « Booking » → `https://thedebo.org/booking.html`, `menu_order 4`,
+  donc juste après *Projets* / *Projects*, dans les **deux** menus.
+  IDs : **12172** (FR), **12173** (EN).
+- **Ordre EN recalé** pour garder la même place : Music 5, Events 6, DEBO FESTIVAL 7,
+  No Fancy Fence 8, DEBO VOICES 9, Get the app 10, The Wall 11, Languages 12.
+- **Vérifié en HTML rendu** (avec cache-buster `?v=…`) : FR « Accueil · Artistes · Projets ·
+  **Booking** · Musique · Événements… », EN « Home · Artists · Projects · **Booking** · Music · Events… ».
+
+### Commandes utiles (wp-bridge)
+
+| But | Appel |
+|---|---|
+| Vérifier l'auth | `?action=probe` |
+| Lire des endpoints | `?action=multi&paths=/wp-json/wp/v2/menus::…` |
+| Écrire | `?action=general&method=POST&path=/wp-json/wp/v2/menu-items&body=<json url-encodé>` |
+| Lire le HTML servi | `?action=raw&path=/&mode=grep&q=menu-item-12172` |
+| Remettre l'entrée Booking | `?action=menu-booking` (idempotent) |
+
+Pièges rencontrés : un `menu-item` créé par REST **n'est pas rattaché au menu** — il faut
+renvoyer `{"menus":42,"menu_order":4}` (entier, pas tableau) sinon l'entrée reste invisible ;
+et le site sert du HTML **en cache** : toujours vérifier avec `?v=<timestamp>` avant de conclure.
