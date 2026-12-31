@@ -42,8 +42,8 @@ Le thème Hello Elementor imprime le sous-titre du site dans `p.site-description
 (« Tunis · Hip-Hop », 14 caractères) ça tenait ; le nouveau slogan (31 caractères) débordait à
 droite du logo, qui ne mesure que **150 × 85 px** (`media 12170`).
 
-Correctif : un micro-plugin mu-plugin, `mu-plugins/debo-header-tagline.php` (source dans ce
-dossier), qui ajoute dans `wp_head` :
+Correctif : un mu-plugin, `mu-plugins/debo-site-css.php` (source dans ce dossier), qui ajoute
+dans `wp_head` :
 
 ```css
 #site-header .site-branding .site-logo{margin:0;padding:0;line-height:0}
@@ -84,3 +84,23 @@ Il ne sert qu'à purger le cache ; à supprimer quand il n'est plus utile. Aprè
 **Règle à retenir** : toute modification de l'en-tête, du pied ou du CSS global exige une purge,
 sinon les pages en cache gardent l'ancien rendu — le symptôme typique étant « c'est appliqué sur
 une page et pas sur l'autre ».
+
+## Titre de page en double (31/12)
+
+Hello Elementor imprime, via `template-parts/single.php`, un `div.page-header` contenant
+`h1.entry-title` avec le titre de la page — juste au-dessus du contenu. Sur les pages de contenu,
+le hero porte déjà ce titre : `/music/` affichait donc « MUSIC » (thème) puis « THE MUSIC » (hero).
+
+Masqué dans le même mu-plugin :
+
+```css
+body:has(.dpr-hero) .page-header,body:has(.dpr-hero) .entry-header,body:has(.dpr-hero) .entry-title{display:none}
+.page-id-5828 .page-header,.page-id-5828 .entry-header,.page-id-5828 .entry-title{display:none}
+```
+
+La première règle vaut pour toutes les pages de contenu (Projets, Artistes, Musique, Le Mur…) et
+la seconde est un filet de sécurité pour `/music/` (page **5828**) si `:has()` n'est pas supporté.
+La page Booking garde son propre masquage (`.page-id-12174`), son hero n'utilisant pas `.dpr-hero`.
+
+Écriture du fichier et purge LiteSpeed : fonction Edge `debo-site-css`
+(`?key=…[&clean=1]`), qui remplace aussi l'ancien `debo-header-tagline.php`.
