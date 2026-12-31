@@ -146,7 +146,9 @@ Aucune URL n'a été inventée : ce qui manque doit venir de l'artiste ou d'une 
 
 ### Mise à jour du 31/12 (2e passe)
 
-- **CONTRAST** : 3e visuel (`debo-0006-v3.jpg`, 350 Ko, crédit Julie Varlet) — `slimAbida.jpg` écarté, 14,5 Mo.
+- **CONTRAST** : le visuel doit montrer **Slim Abida, le bassiste** — le dossier `DEBO-0006/photos` est nommé d'après les photographes, pas d'après le contenu, ce qui rend le choix à l'aveugle. Retenu : `debo-0006-v4.jpg` (« Slim Abida Photo .jpeg », 340 Ko). Écartés : `slimAbida.jpg` (14,5 Mo, hors limites), `Julie Varlet .jpg` et `Ala Ben Fguira .jpg` (crédits photo, contenu non garanti), `Slim Abida Photo Live 3 .jpeg` (27 Ko, trop basse résolution pour un visuel de carte).
 - **GULTRAH** : Instagram `@gultrah` et Facebook `GultrahSoundSystemReggaedub` ajoutés (bande sonore YouTube officielle + page Instagram).
 - Fiches réécrites en français sur sources : CONTRAST (albums 2020/2022/2026, création à la Cité U le 18/10/2026), TRANG STYLE (Ilyes Souihi, graffiti depuis 2018, TRANGIS, Nawaat), ITINÉRIS (crédits de création : Myriam Soufy, Selim Ben Safia, Mohamed Seddik Kekli, Mohamed Zidane Mehrez ; La Rotonde, Teskerti).
 - Restent sans lien social vérifié : ITINERIS, C9.H13.NO3, TRANG STYLE, PHOSPHENES ; Spotify ERKEZ introuvable.
+
+**Règle photo** : pour un projet musical, le visuel de carte retient l'artiste identifiable, pas une vue de salle. Vérifier le poids avant publication (< 1,5 Mo idéalement) : la fonction `publish-images` ne redimensionne pas.
