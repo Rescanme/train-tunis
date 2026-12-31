@@ -3,10 +3,15 @@
 > Mise en service : **31 décembre 2026**. Hébergement : edge function Supabase `booking`
 > (projet `debo-social`, `verify_jwt = false`), car le connecteur WordPress est en lecture seule.
 
-## Adresse
+## Adresses
 
-**Public** — https://mkgchdikgoqsignweogp.supabase.co/functions/v1/booking
-**Données** — la même URL avec `?format=json` renvoie la liste brute.
+**En production, sur le domaine du collectif** — https://thedebo.org/booking.html
+**Secours (fonction brute)** — https://mkgchdikgoqsignweogp.supabase.co/functions/v1/booking
+**Données** — `…/functions/v1/booking?format=json` renvoie la liste brute.
+
+La version `thedebo.org` est un fichier statique déposé dans `/public_html` par l'API cPanel
+(`CPANEL_HOST` / `CPANEL_USER` / `CPANEL_TOKEN`) ; son JavaScript appelle la fonction en absolu,
+donc les ajouts et archivages passent toujours par la base.
 
 La page lit la table `debo_projects` : **toute modification en base apparaît sur la page**, et
 inversement. Elle affiche pour chaque projet : identifiant, nom, discipline, résumé, et les liens
@@ -37,9 +42,9 @@ mais seule une personne qui possède la clé peut ajouter ou archiver.
 
 ## Limites connues
 
-1. **Pas encore sur thedebo.org** : l'URL Supabase fonctionne mais n'est pas le domaine du collectif.
-   Dès que le connecteur WordPress obtient les droits d'écriture (capacité `edit_pages`), on crée une
-   page `thedebo.org/booking` contenant un `iframe` vers cette adresse, ou on recopie la page.
+1. **Le domaine est fait** : `thedebo.org/booking.html` et `thedebo.org/epk.html` sont en ligne depuis
+   le 31/12/2026 (dépôt cPanel, vérifié). Reste à faire un jour : des URLs propres
+   (`thedebo.org/booking` sans `.html`) via une règle de réécriture dans `.htaccess`.
 2. **Vérification des écritures** : l'ajout et l'archivage ont été validés au niveau base
    (insertion, `active = false`, suppression de la ligne de test) ; le trajet HTTP n'a pas pu être
    rejoué puisque le sandbox n'a pas d'accès sortant vers Supabase. Premier test à faire depuis le

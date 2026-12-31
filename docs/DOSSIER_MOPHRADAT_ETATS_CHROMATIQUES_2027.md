@@ -16,7 +16,7 @@
 | Document | Fichier | Usage |
 |---|---|---|
 | **Document unique, 4 pages** | [`EPK_ETATS_CHROMATIQUES_2027.pdf`](EPK_ETATS_CHROMATIQUES_2027.pdf) | **le livrable à envoyer** : p.1 couverture + fiche technique · p.2 projet, questions, cadre · p.3 cinq axes, croisements, mouvements · p.4 artistes, repères, contact, structure porteuse |
-| **Version web publique** | https://mkgchdikgoqsignweogp.supabase.co/functions/v1/etats-chromatiques | page autonome (edge function `etats-chromatiques`, hors WordPress) — **le lien à coller dans les formulaires** à la place d'un PDF ; imprimable en PDF depuis le navigateur |
+| **Version web publique** | **https://thedebo.org/epk.html** (domaine du collectif) · secours : https://mkgchdikgoqsignweogp.supabase.co/functions/v1/etats-chromatiques | page autonome (edge function `etats-chromatiques`, hors WordPress) — **le lien à coller dans les formulaires** à la place d'un PDF ; imprimable en PDF depuis le navigateur |
 | Fiche de référence Trappa / DEBO | [`FICHE_MOHAMED_SEDDIK_KEKLI_2026.md`](FICHE_MOHAMED_SEDDIK_KEKLI_2026.md) · source [`CV_MOHAMED_SEDDIK_KEKLI_2026.pdf`](CV_MOHAMED_SEDDIK_KEKLI_2026.pdf) | crédibilité de la structure porteuse ; alimente le **champ 8** (producteurs / plan de financement) |
 | Versions longues (archivées) | `docs/archive/EPK_6P_2027.pdf` · `docs/archive/DOSSIER_8P_2027.pdf` | retirées du livrable — 14 pages jugées trop longues ; toujours récupérables au commit `9702ecd` |
 | Page WordPress (à coller) | `docs/wordpress/etats-chromatiques-page.html` | le connecteur WordPress est en **lecture seule** (`rest_cannot_create`) : publication manuelle ou reconnexion avec un compte `edit_pages` |
