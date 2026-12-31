@@ -18,3 +18,19 @@ qui possède la capacité `edit_pages`.
 
 Le CSS est encapsulé sous `.ec`, il ne touche pas le reste du thème. Rien n'est chargé de l'extérieur
 (pas de police distante, pas d'image) : la page ne dépend d'aucun service tiers.
+
+## Réglages globaux du site
+
+Le connecteur WordPress est en lecture seule, mais l'API REST du site est accessible avec le mot
+de passe d'application (`/wp-json/wp/v2/settings`). C'est par là que passent les réglages qui
+s'affichent sur **toutes** les pages, en français comme en anglais.
+
+| Réglage | Valeur | Où ça se voit |
+|---|---|---|
+| Titre du site (`title`) | `DEBO` | balise `<title>`, `og:site_name` |
+| Sous-titre (`description`) | `Spreading knowledge thru hiphop` | **sous le logo, en tête de page, et dans le pied de page** |
+
+Le sous-titre était `Tunis · Hip-Hop` jusqu'au 31/12 ; il a été remplacé par le slogan du site
+(« Spreading knowledge thru hiphop »), à la demande. Le thème l'imprime deux fois — en-tête et
+pied — et il est global : une seule valeur pour les sept pages FR et leurs équivalents EN.
+Pour le changer : `POST /wp-json/wp/v2/settings` avec `{"description":"…"}`.
