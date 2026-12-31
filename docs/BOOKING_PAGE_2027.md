@@ -52,6 +52,27 @@ mais seule une personne qui possède la clé peut ajouter ou archiver.
 3. Les liens affichés dépendent de la propreté de `verified_links` : une valeur en texte libre
    (ex. « MANQUANT au 31/12/2026 — … ») ne produit pas de bouton.
 
+## Charte graphique (alignée sur thedebo.org)
+
+Les deux pages reprennent les jetons du site, relevés sur ses pages existantes :
+
+| Jeton | Valeur | Usage |
+|---|---|---|
+| fond | `#0B0B0C` | fond général |
+| panneau | `#151517` | cartes, encadrés, champs |
+| filet | `#303035` | bordures, séparateurs |
+| encre | `#F2E9D8` (sable) | texte principal, boutons pleins |
+| discret | `#AAA69F` | texte secondaire, légendes |
+| accent | `#FF0033` | filet sous le titre, puces, jalons — jamais en aplat |
+
+Structure identique aux pages du site : bandeau collant avec le logo DEBO, nom du collectif en
+capitales espacées, navigation Retour au site / Booking ou Dossier ; pied de page « DEBO — collectif
+hip-hop tunisien · Tunis · depuis 2012 » ; titres en capitales espacées au-dessus des grandes lignes.
+
+Règles professionnelles ajoutées : balises Open Graph et `theme-color`, hiérarchie de titres propre
+(h1 unique, h2 par section, h3 pour les artistes), feuille d'impression pour le dossier (fond blanc,
+chrome masqué) afin qu'un programmateur puisse en faire un PDF propre.
+
 ## Fichiers liés
 
 - `docs/wordpress/etats-chromatiques-page.html` — page EPK prête à coller (WordPress en lecture seule).
