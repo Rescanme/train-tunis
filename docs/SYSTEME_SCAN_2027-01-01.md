@@ -12,7 +12,7 @@
 - **Dette de statuts** : 59 libellés distincts dans `debo_applications`, dont 76 lignes « à vérifier » (56 + 20).
 - **Gmail** : ~201 brouillons, dont les 3 messages internes DEBO du 31/12 **non envoyés** ; le reste est personnel (Meent, Fever) ou historique.
 - **Dropbox** : 633 Mo / 2,15 Go (29,5 %) ; `START_HERE.md` à jour (31/12 23:32) ; dossiers `DEBO-0012` et `MOPHRADAT_2027` créés.
-- **Vercel** : production READY, mais sur le commit `fd810b2` (EPK) — **pas de redéploiement depuis le merge**, donc les exports JSON v3 ne sont pas encore servis.
+- **Vercel** : production redéployée depuis `main` (`5ecbdf4`) — exports JSON **v3** et EPK en ligne (voir §7).
 - **WordPress** : connecteur **403 unauthorized**, inchangé — aucune publication possible via l'API.
 - **Site** : `/booking/` en ligne et cohérent (12 projets, 5 familles, « Depuis 2012 »).
 - **Agenda vide** du 31/12 au 31/01 ; **Drive** : 25 fichiers récents, dont le CRM ERKEZ modifié le 1er janvier à 00:08 et un guide de passation créé par la session parallèle.
@@ -91,10 +91,10 @@ Assets par projet : 298 sans projet, 0001 = 59, 0006 = 34, 0005 = 30, 0002 = 22,
 
 | Projet | État |
 |---|---|
-| `debo-dashboard` (vite) | Production **READY**, alias `debo-dashboard.vercel.app`, déploiement `dpl_79hZ…` sur le commit `fd810b2` |
+| `debo-dashboard` (vite) | Production **READY**, alias `debo-dashboard.vercel.app`, déploiement `dpl_At1D…` sur le commit `5ecbdf4` (`main`), depuis le 1/01 |
 | `debo-roster-2027` (astro) | Production READY |
 
-**Écart** : le merge et les exports v3 (`a2d79ac`) ne sont pas déployés. Le dashboard et `/epk/` servent toujours l'état `fd810b2` — identique au contenu près, sauf `forms-data.json` (encore en v2.2.2 en ligne). Un redéploiement suffit.
+**Écart résorbé le 1/01** : `create_deployment` (git `main`, cible production) → `dpl_At1DvBa3icAEDifw2qosFDQ1rPXw`, READY en ~16 s, alias `debo-dashboard.vercel.app` réassigné. Vérifié en ligne : `forms-data.json` = `version: 3`, `updated_at: 2027-01-01` ; EPK The Final Stage 6 p. servi. Les déploiements précédents (`fd810b2`, `7b86f13`, `a7c1833`) restent dans l'historique.
 
 ## 8. WordPress (thedebo.org)
 
@@ -118,7 +118,7 @@ Notion, Linear, OneDrive, Outlook, ainsi que le **contenu** des Docs/Sheets list
 ## 10. Dettes et alertes, par ordre d'impact
 
 1. **Aucune candidature déposée** pour 16 appels qui tombent en 12 jours ; Mophradat (4/01) reste bloqué sur la vidéo d'Ali.
-2. **Vercel non redéployé** : les exports v3 ne sont pas en ligne.
+2. ~~**Vercel non redéployé**~~ — **fait le 1/01** : exports v3 et EPK en ligne.
 3. **WordPress 403** : impossible de publier quoi que ce soit depuis l'API.
 4. **Agenda vide** sur toute la fenêtre de janvier : aucune relance automatique, tout repose sur une lecture manuelle.
 5. **59 statuts de candidature distincts** et 76 lignes « à vérifier » : le pipeline n'est pas requêtable simplement.
@@ -131,5 +131,5 @@ Notion, Linear, OneDrive, Outlook, ainsi que le **contenu** des Docs/Sheets list
 
 - Exclure ou non : Nawat (250 MAD), Chapelmele (180 €/semaine), SACD Auteurs d'espaces, Latitude 50, Centro Canal. Les deux premiers relèvent de la règle « aucun appel payant » (`R-060`) ; les trois autres sont des jugements artistiques.
 - Envoyer ou non les 3 messages internes du 31/12 (Ali, Marwen Blue, Marwen Errouine).
-- Autoriser un redéploiement Vercel pour publier les exports v3.
+- ~~Autoriser un redéploiement Vercel~~ — **effectué le 1/01** (`dpl_At1D…`, `main` `5ecbdf4`).
 - Reconnexion du connecteur WordPress, ou validation d'un passage par cPanel.
