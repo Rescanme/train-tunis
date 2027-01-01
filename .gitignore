@@ -1,0 +1,14 @@
+docs/preview/
+
+# Binaires du système : ils vivent dans Dropbox (`/DEBO JumpOff System/`), pas dans Git.
+dropbox/
+festival-logos/
+festival-logos.zip
+DEBO_GENERAL_EPK_FINAL_FR_EN.pdf
+ERKEZ_HIP_HOP_TRAVELING_TEAM_RIDER_*.pdf
+DEBO_PILOTAGE_EXPORT_*.xlsx
+nastupiste_email_preview.html
+
+# Local
+__pycache__/
+*.pyc

@@ -298,6 +298,12 @@ textarea {
   color: #93c5fd;
 }
 
+.pill-red {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+}
+
 .mono {
   font-family: var(--mono);
   font-size: 12px;
@@ -309,15 +315,19 @@ textarea {
 
 .tabs {
   display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 6px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
   margin: 18px 0;
+  padding-bottom: 2px;
 }
 
 .tab-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
   background: var(--bg-elev);
   border: 1px solid var(--border);
   color: var(--text-muted);
@@ -721,6 +731,12 @@ th {
 
 .forms-card.urgent {
   border-color: rgba(248, 113, 113, 0.45);
+}
+
+/* Deadline already passed (computed from the real clock, see lib/clock.js) */
+.forms-card.is-closed {
+  opacity: 0.55;
+  filter: grayscale(0.35);
 }
 
 .forms-card-head {
@@ -1173,4 +1189,12 @@ th {
   background: rgba(245, 158, 11, 0.09);
   color: #fde68a;
   font-size: 11.5px;
+}
+
+@keyframes debo-spin {
+  to { transform: rotate(360deg); }
+}
+
+.spin {
+  animation: debo-spin 0.9s linear infinite;
 }

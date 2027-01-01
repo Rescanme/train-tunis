@@ -8,7 +8,8 @@
     "organization": "DEBO Booking",
     "city": "Paris / Tunis",
     "country": "France / Tunisia",
-    "website": "https://debo-dashboard.vercel.app"
+    "website": "https://thedebo.org/",
+    "epk_general": "https://www.dropbox.com/scl/fi/cb151ohl9676cinvmfk5d/DEBO_GENERAL_EPK_FINAL_FR_EN.pdf?rlkey=vopsud7merfq6ex1xi2fpjfqm&dl=0"
   },
   "artists": {
     "ERKEZ": {
@@ -24,12 +25,13 @@
       "set_duration_minutes": 70,
       "stage_count": "6",
       "touring_count": "8",
-      "lineup_summary": "LIGHT international setup: 6 on stage (3 rappers, mezwed, machines, back-track), 8 touring total — 70 min set.",
+      "lineup_summary": "LIGHT international setup (v1.4): 6 on stage (3 rappers: Vipa, Massi, Tiga Black’na; mezoued (Bagpipes): Montassar Jebali; machines / Nord Stage 2 or 3: Makrem Radhouani; back-track: Dawan), 7–8 touring (incl. Mohamed Seddik Kekli; sound engineer Steph optional +1) — 70 min set. Optional higher-cachet upgrade: +1 darbouka player (7 on stage / up to 9 touring).",
       "fee_reference": "3,500 EUR net HT (excl. travel, visas, lodging & production)",
-      "tech_summary": "Digital console 24 channels min., in-ear monitoring, stereo backing track.",
-      "bio_short": "Formed in Tunis in 2018, ERKEZ HIP-HOP fuses Tunisian rap with traditional mezwed bagpipes, darbouka, bendir, and electronic production. They sold out 10,000 seats at Carthage International Festival and performed at L'Olympia in Paris.",
-      "bio_long": "Formed in Tunis in 2018, ERKEZ HIP-HOP collides hard-hitting Tunisian rap with North African mezwed bagpipes, darbouka, bendir, and modern electronic production. Known for explosive, dance-driven live shows rooted in urban North African culture, the collective sold out 10,000 seats at the Carthage International Festival and performed at L'Olympia in Paris. For international festivals, ERKEZ tours a tight LIGHT configuration: 6 artists on stage (8 touring total) for a 70-minute live set.",
-      "epk_url": "https://debo-dashboard.vercel.app/epk/erkez-hiphop-epk.pdf",
+      "tech_summary": "Rider v1.4 (EN/FR, 24/12/2026): Digital console 24+ ch (X32/M32 min.), 3 WL SM58 + 1 wired SM58 (mezoued), Nord Stage 2/3, DJ table (Dawan PC) + small high table (Makrem PC), 4 WL IEM + 2 wired IEM (+6 backup wedges), click + Makrem TB in IEM only.",
+      "bio_short": "Formed in Tunis in 2018, ERKEZ HIP-HOP collides raw Tunisian rap with live mezoued (Bagpipes), darbouka, bendir, and electronic production. Fronted by three rappers — Vipa, Massi, and Tiga Black’na — alongside mezoued (Bagpipes) player Montassar Jebali, they sold out 10,000 seats at Carthage International Festival and performed at L'Olympia in Paris.",
+      "bio_long": "Formed in Tunis in 2018, ERKEZ HIP-HOP collides raw Tunisian rap with live mezoued (Bagpipes), North African percussion (darbouka, bendir), and contemporary electronic production. Fronted on stage by three rappers — Vipa, Massi, and Tiga Black’na — joined by mezoued (Bagpipes) player Montassar Jebali, live machines, and backing tracks, the collective delivers a high-impact, crowd-commanding live set. They sold out 10,000 seats at the Carthage International Festival, performed at L'Olympia in Paris, and toured Montréal, Québec, Munich, Berlin, and Paris. For international festivals, ERKEZ tours a tight LIGHT configuration: 6 artists on stage (7–8 touring total) for a 70-minute live set.",
+      "epk_url": "https://www.dropbox.com/scl/fi/cb151ohl9676cinvmfk5d/DEBO_GENERAL_EPK_FINAL_FR_EN.pdf?rlkey=vopsud7merfq6ex1xi2fpjfqm&dl=0",
+      "rider_url": "https://www.dropbox.com/scl/fi/mumilba6iyvu7m8kthltu/ERKEZ_HIP_HOP_TRAVELING_TEAM_RIDER_EN_2026.pdf?rlkey=cxzyzor0e9r9qsjxyeeo5xyfl&dl=0",
       "video_primary": "https://www.youtube.com/watch?v=g0c7WZAEOBw",
       "video_secondary": "https://www.youtube.com/watch?v=7J90CL-vRt8",
       "spotify_url": "https://open.spotify.com/artist/3mAyiiMsTekg4AH3OdVaVx",
@@ -37,9 +39,9 @@
       "facebook_url": "https://www.facebook.com/erkezhiphop/",
       "press_url": "https://www.tekiano.com/2024/03/28/erkez-hiphop-sapprete-a-faire-une-tournee-mondiale-de-montreal-a-paris-retenez-les-dates/",
       "mp3_folder_url": "https://drive.google.com/drive/folders/1yUBYytL1GTodgvxNVKtfX8XZQrjuLfQb",
-      "website_url": "https://debo-dashboard.vercel.app/epk/erkez-hiphop-epk.pdf",
+      "website_url": "https://www.dropbox.com/scl/fi/cb151ohl9676cinvmfk5d/DEBO_GENERAL_EPK_FINAL_FR_EN.pdf?rlkey=vopsud7merfq6ex1xi2fpjfqm&dl=0",
       "press_photo_url": "",
-      "notes": "EPK PDF: https://debo-dashboard.vercel.app/epk/erkez-hiphop-epk.pdf — LIGHT international format (6 on stage / 8 touring total, 70 min set). Note: confirm family-friendly/clean lyric setlist directly if required."
+      "notes": "General EPK PDF (13 p.): https://www.dropbox.com/scl/fi/cb151ohl9676cinvmfk5d/DEBO_GENERAL_EPK_FINAL_FR_EN.pdf?rlkey=vopsud7merfq6ex1xi2fpjfqm&dl=0 | Rider EN v1.4: https://www.dropbox.com/scl/fi/mumilba6iyvu7m8kthltu/ERKEZ_HIP_HOP_TRAVELING_TEAM_RIDER_EN_2026.pdf?rlkey=cxzyzor0e9r9qsjxyeeo5xyfl&dl=0 | Rider FR v1.4: https://www.dropbox.com/scl/fi/wa8j9mm3izq96ffs2st3a/ERKEZ_HIP_HOP_TRAVELING_TEAM_RIDER_FR_2026.pdf?rlkey=fn5nmk2sufjerw1dtps3wwugr&dl=0 — LIGHT format (6 on stage / 7–8 touring, 70 min set; opt. +1 darbouka -> 7/9). Note: confirm family-friendly/clean lyric setlist directly if required."
     },
     "GULTRAH": {
       "id": "DEBO-0002",
@@ -54,11 +56,11 @@
       "set_duration_minutes": 90,
       "stage_count": "6",
       "touring_count": "8",
-      "lineup_summary": "LIGHT international setup: 6 on stage (vocals, bass, keys, drums, sax, trombone), 8 touring total — 90 min set.",
+      "lineup_summary": "LIGHT international setup: 6 on stage (vocals, bass, keys, drums, sax, trombone), 7–8 touring total — 90 min set.",
       "fee_reference": "3,000 EUR net HT (excl. travel, visas, lodging & production)",
       "tech_summary": "Full horn & rhythm backline; rider available on request.",
       "bio_short": "Founded in Tunis in 2006 around vocalist Halim Yousfi, Gultrah Sound System blends roots reggae, afrobeat, funk, and jazz horns. Following Revival (2024), their 2026 album Dub Revival was produced with UK producer Dub Caravan.",
-      "bio_long": "Founded in Tunis in 2006 around vocalist Halim Yousfi, Gultrah Sound System has built one of North Africa's most enduring live reputations by fusing roots reggae, afrobeat, funk, and jazz brass. Following their 2024 album Revival, they released Dub Revival in 2026 in collaboration with UK producer Dub Caravan. For international festivals, Gultrah tours a 6-piece LIGHT stage lineup (8 touring total) delivering a high-energy 90-minute set.",
+      "bio_long": "Founded in Tunis in 2006 around vocalist Halim Yousfi, Gultrah Sound System has built one of North Africa's most enduring live reputations by fusing roots reggae, afrobeat, funk, and jazz brass. Following their 2024 album Revival, they released Dub Revival in 2026 in collaboration with UK producer Dub Caravan. For international festivals, Gultrah tours a 6-piece LIGHT stage lineup (7–8 touring total) delivering a high-energy 90-minute set.",
       "epk_url": "https://debo-dashboard.vercel.app/epk/gultrah-press-kit-2026.pdf",
       "video_primary": "https://www.youtube.com/watch?v=f4Z8HjyMWaQ",
       "video_secondary": "https://www.youtube.com/channel/UClnDsmzqa2nyyHfqwOs2Pzw",
@@ -73,7 +75,7 @@
       "missing_assets": [
         "MP3 audio uniquement si formulaire exige un upload .mp3 (Bandcamp/Spotify/Deezer déjà dispos)"
       ],
-      "notes": "EPK PDF: https://debo-dashboard.vercel.app/epk/gultrah-press-kit-2026.pdf — LIGHT international format (6 on stage / 8 touring total, 90 min set). Touring new 2026 album Dub Revival (with Dub Caravan)."
+      "notes": "EPK PDF: https://debo-dashboard.vercel.app/epk/gultrah-press-kit-2026.pdf — LIGHT international format (6 on stage / 7–8 touring total, 90 min set). Touring new 2026 album Dub Revival (with Dub Caravan)."
     },
     "AMINE": {
       "id": "DEBO-0004",
@@ -157,9 +159,10 @@
       "set_duration_minutes": 60,
       "stage_count": "4",
       "touring_count": "5",
-      "lineup_summary": "Quartet (4 on stage, 5 touring); Quintet or Sextet also available.",
+      "lineup_summary": "Quartet (4 on stage, 5 touring); Quintet (Paris Jass Club Mar 2027: Julie Varlet tpt, Maxime Chauvin sax, Alaeddine Ben Fguira keys, Slim Abida bass, Léo Mercier drums) or Sextet also available.",
       "fee_reference": "Upon request (depends on Quartet/Quintet/Sextet)",
       "tech_summary": "Electric bass, keys, guitar, drums. Riders available per format.",
+      "shows_last_year": "3",
       "bio_short": "Led by bassist and composer Slim Abida, Contrast delivers electric Mediterranean jazz-fusion shaped by odd-meter grooves, biting guitar, and layered keyboards. Following Fréquences Basses (2020) and Asymétrie (2022), Contrast tours primarily as a quartet (5 total).",
       "bio_long": "Contrast is the instrumental jazz-fusion project of bassist and composer Slim Abida. Drawing on Mediterranean rhythmic asymmetry, punchy electric bass lines, expressive keys, and modern guitar textures, the music balances tight composition with high-energy live improvisation. Following Fréquences Basses (2020) and Asymétrie (2022, TUNZIK Production), Contrast tours primarily in a compact Quartet lineup (4 on stage, 5 touring total), with Quintet and Sextet options available.",
       "epk_url": "https://debo-dashboard.vercel.app/epk/contrast-quartet-epk.pdf",
@@ -169,14 +172,14 @@
       "apple_music_url": "https://music.apple.com/fr/artist/slim-abida/1498970701",
       "instagram_url": "https://www.instagram.com/slimabidaproject/",
       "facebook_url": "https://www.facebook.com/slimabidaproject/",
+      "mp3_folder_url": "https://www.dropbox.com/scl/fo/jw4hugfd0xl1xmxe5eqrp/ANz-iWur7XCvyc0t14yDE5o?rlkey=e65iq5p5na2prqazf7pot8lf6&dl=0",
       "website_url": "https://www.slimabida.fr",
       "press_photo_url": "https://drive.google.com/file/d/1383cMvRvfVjcm94NZj9wI53nFpF8ujrr/view?usp=drive_web",
       "missing_assets": [
-        "MP3 audio (T.U. Jazz uniquement)",
-        "Date de sortie album Contrast",
-        "Liste concerts 2026 & statut label/éditeur"
+        "3e MP3 (en attente de Slim)",
+        "Date de sortie exacte album Contrast"
       ],
-      "notes": "EPK PDF: https://debo-dashboard.vercel.app/epk/contrast-quartet-epk.pdf | Website: https://www.slimabida.fr — Quartet (4 on stage, 5 touring total); Quintet/Sextet available."
+      "notes": "EPK PDF: https://debo-dashboard.vercel.app/epk/contrast-quartet-epk.pdf | Website: https://www.slimabida.fr — Quartet (4 on stage, 5 touring total); Quintet/Sextet available. | 6 press photos Drive (21/12, Gmail 1a299a6170be3db4): 19CLGHCpRQMzEC6fcsLLPPI4TKYC8xPO2, 1tM5lNpwZxYv14dYtY_wllDkg0K2TTlhW, 14YW2SGc_ftQVv9VXOTc0pHrreOh4emZ5, 19yohDNie67SQi6ijgPkbt4n-lfr0fhRg, 1yAuUGwh4R8SHwVFiZ_zTOjOGAAf-d3YK, 1FDlqCO7FahQ4TUlaX07Zv1GiyOSmOIE_ | 2 MP3 reçus (Gmail 1a299a6170be3db4): The Beginnings.mp3 (13.0 MB), Contrast (Softer).mp3 (12.9 MB) — 3e titre demandé."
     },
     "DENYA": {
       "id": "DEBO-0007",
@@ -189,29 +192,31 @@
       "genre": "Contemporary Sufi / Tunisian Heritage / World Music",
       "languages": "Arabic",
       "set_duration_minutes": 60,
-      "stage_count": null,
-      "touring_count": null,
+      "stage_count": "2 (duo) up to 7–8 (full ensemble) — confirm format per venue",
+      "touring_count": "2–8 (duo or adaptable ensemble — confirm per date)",
       "lineup_summary": "Duo (Mohamed Ali 'Dali' Chebil, vocals; Mohamed Ben Salha, ney & kawala) + adaptable live ensemble.",
       "fee_reference": "Upon request",
       "tech_summary": "Stage plot & exact lineup confirmed per venue.",
-      "bio_short": "Born in 2021 at the Carthage Music Days, DENYA brings together vocalist Mohamed Ali 'Dali' Chebil and ney/kawala player Mohamed Ben Salha. Blending Sufi rhythms, Tunisian poetry, and contemporary arrangements, their 8-track debut DENYA (2023) premiered on stages including Hammamet.",
-      "bio_long": "Born in 2021 during the Carthage Music Days, DENYA unites vocalist Mohamed Ali 'Dali' Chebil and ney/kawala player Mohamed Ben Salha around Tunisian musical heritage, Sufi traditions, and contemporary arrangements. Rather than freezing traditional repertoire in place, they craft intimate, resonant performances where poetic vocals and wind instruments breathe freely. Their 8-track album DENYA (2023) has been presented on stages including the Hammamet International Festival.",
+      "bio_short": "Formed in 2021 at CCIH Hammamet, DENYA unites vocalist Mohamed Ali 'Dali' Chebil (Al Ziara, La Rachidia) and nây/kawala player Mohamed Ben Salha (ISMT). Their debut album won the 2023 Micro d'Or (1st Prize, FCT) for 'Mreya'.",
+      "bio_long": "Formed in 2021 at the Rencontres de la musique tunisienne (CCIH Hammamet), DENYA unites vocalist Mohamed Ali 'Dali' Chebil (ISMT, La Rachidia, soloist with Al Ziara since 2015) and composer-arranger Mohamed Ben Salha (nây/kawala, ISMT professor). Blending Tunisian malouf, Sufi traditions, contemporary poetry (notably Syrine Chekili), and refined arrangements, their 8-track debut album DENYA (2023, recorded at Studio 8 — Radio Nationale Tunisienne, mixed by Sofiene Ayari) won 1st Prize 'Micro d'Or' (Nouveaux genres) at the 21st Festival de la Chanson Tunisienne for 'Mreya'. Highlights include the 57th Festival International de Hammamet (2023), Les Nuits du Musée de Sousse (2023), Théâtre Le 4e Art (2023), the single 'Malla Raha' (2025), and B7L9 Art Centre (Ramadan Nights, March 2026).",
       "epk_url": "https://debo-dashboard.vercel.app/epk/denya-epk.pdf",
       "video_primary": "https://www.youtube.com/watch?v=BR9M0wouxOk",
-      "video_secondary": "",
-      "spotify_url": "https://open.spotify.com/track/4cC3glt9uAoqRy14O8C1qT",
-      "deezer_url": "https://www.deezer.com/us/album/410901917",
+      "video_secondary": "https://www.youtube.com/watch?v=JsBEnQfZ5s0",
+      "spotify_url": "https://open.spotify.com/intl-fr/artist/03BgaCpEKpepM1iykl4C5l",
+      "apple_music_url": "https://music.apple.com/us/artist/dali-chebil/1208493227",
+      "deezer_url": "https://www.deezer.com/en/artist/12240142",
+      "instagram_url": "https://www.instagram.com/dali.chebil/",
       "facebook_url": "https://www.facebook.com/people/Dali-Chebil-%D9%85%D8%AD%D9%85%D8%AF-%D8%B9%D9%84%D9%8A-%D8%B4%D8%A8%D9%8A%D9%84/100089125561063/",
-      "press_url": "https://www.cmam.tn/activite/en/184/DENYA.html",
+      "press_url": "https://kapitalis.com/tunisie/2023/03/12/le-palmares-de-la-21e-edition-du-festival-de-la-chanson-tunisienne/",
       "website_url": "https://debo-dashboard.vercel.app/epk/denya-epk.pdf",
       "press_photo_url": "",
       "missing_assets": [
-        "MP3 audio",
-        "Instagram / TikTok officiels DENYA",
-        "Photos presse HD >1 MB",
-        "Line-up exact en tournée"
+        "MP3 audio (si formulaire l'exige)",
+        "Instagram / Facebook dédiés au projet DENYA (@dali.chebil perso trouvé)",
+        "Line-up exact en tournée (duo vs 7–8 musiciens)",
+        "Vérifier denya-project.com (HTTP 500 le 24/12 — EPK utilisé en website_url)"
       ],
-      "notes": ""
+      "notes": "2023 Micro d'Or (1st Prize, Nouveaux genres) winner at the 21st Festival de la Chanson Tunisienne for 'Mreya'. ~4.4k monthly Spotify listeners. Flexible touring configuration (duo or 7–8 pc ensemble; exact lineup & stage plot confirmed per venue). NOTE: legacy site denya-project.com returned HTTP 500 on 24/12/2026 — using live EPK URL instead."
     },
     "DENDRI": {
       "id": "DEBO-0010",
@@ -226,12 +231,13 @@
       "set_duration_minutes": 60,
       "stage_count": "7",
       "touring_count": "7",
-      "lineup_summary": "Full band: 7 musicians (piano included in full band rider).",
+      "lineup_summary": "Full band (7 musicians): Mohamed Khachnaoui (drums, founder), Belhassen Mihoub & Mohamed Jouini (gombri/gambra, vocals, chkachek), Aymen Ben Attia (guitar), Sahbi Ben Mustapha (bass), Hassen Mchaikhi (rare gougay & chkachek), Wajdi Riahi (piano).",
       "fee_reference": "Upon request",
       "tech_summary": "Full band rider 2025–2026 (reçu par email le 21/12/2026).",
       "bio_short": "Led by Tunisian drummer Mohamed Khachnaoui, Dendri Stambeli Movement fuses ritual North African stambeli trance with rock and contemporary jazz. Centered on the album BORI, the 7-piece live band delivers hypnotic, high-intensity festival sets.",
       "bio_long": "Led by Tunisian drummer Mohamed Khachnaoui, Dendri Stambeli Movement brings North African ritual stambeli rhythms and timbres straight into conversation with raw rock and contemporary jazz. Built around their album BORI, the 7-piece ensemble transforms traditional trance structures into expansive, high-energy live performances suited for outdoor festival crowds and adventurous jazz stages alike.",
-      "epk_url": "",
+      "epk_url": "https://www.dropbox.com/scl/fi/05ikf4ffvufjw94nbg5ll/press-kit-dendri-6.pdf?rlkey=204a8at0q4lmhpr1q0p7d8qii&dl=0",
+      "rider_url": "https://www.dropbox.com/scl/fi/nuuqmenfi8cko23glwmfz/Fiche-Technique-Dendri-Full-band-2025-2026.pdf?rlkey=m4censnapmjidej4bg4kuhhcp&dl=0",
       "video_primary": "https://www.youtube.com/watch?v=Tw5bjEGoj4k",
       "video_secondary": "https://www.youtube.com/watch?v=Yny07LohJvQ",
       "spotify_url": "https://open.spotify.com/artist/6Ohsya5cQUkp3tGYyAfp0W",
@@ -241,8 +247,6 @@
       "website_url": "https://www.instagram.com/dendri_stambeli_movement/",
       "press_photo_url": "https://drive.google.com/drive/folders/1WhMxgM8GCS9mYRarI7Mdz1ucaV0O_d5D?usp=sharing",
       "missing_assets": [
-        "EPK PDF public sur Vercel (PDF reçu par email Gmail 1a2985a021744010 : 'press kit dendri 6.pdf', 12,7 MB — trop volumineux pour base64 direct, à héberger depuis Drive/local)",
-        "Fiche technique Full Band PDF reçue le 21/12 (Gmail 1a2985a021744010 : 'Fiche Technique Dendri ( Full band ) 2025-2026.pdf', 8,2 MB)",
         "Concerts 2025–2026 & jauge moyenne (Musikfest / Great Escape)"
       ],
       "notes": ""
@@ -264,7 +268,7 @@
       "fee_reference": "1,500 EUR net HT (reference, excl. flights, visas, lodging & production; negotiable per festival)",
       "tech_summary": "8m × 8m bare walls (adaptable to atypical spaces), 4m min. height, black dance floor, clothesline between 2 pillars/weighted stands; PA + subs, 2 monitors, mixer, stereo input for laptop; lighting plot in rider PDF.",
       "bio_short": "Tunisian choreographer and dancer Marwen Errouine trained at the Centre Chorégraphique Méditerranéen (CCM) alongside Imed Jemaa from 2009. Creator of Ras Nahj (2015, Best Choreography), El Bayeta (2016), Chawchra (2019), Illusion (Ballet de l'Opéra de Tunis), and the solo ITINERIS (2025).",
-      "bio_long": "Marwen Errouine is a Tunisian choreographer and dancer based in Tunis. He took his first steps in dance at age 11 in local youth centers (1999–2009) before joining the Centre Chorégraphique Méditerranéen (CCM) alongside Imed Jemaa, performing across major Tunisian venues including Mad'Art Carthage, the National Theatre, and El Teatro. Between 2011 and 2016 he created six works: Nafak (2011), Jeux de Silence (2012), Asthme (2013), Hasra (2014), Ras Nahj (2015, Best Choreography Prize at Tunis Capital of Dance Festival), and El Bayeta (2016, produced by Institut Français de Tunis). He collaborated with theatre directors Raja Ben Ammar, Taoufik Jebali (El Tebaa, Le Fou, 30 ans déjà), and Néjib Khalfallah (Fausse couche, TNT 2017). His recent creations include Bruissement (2018), Chawchra (2019, Carthage Danse with Sélim Ben Safia), Le Maestro (2020), Tanfissa (2020, with poet/dramaturg Myriam Soufy), Ala Fiki (2021, L'Art Rue), Coiffeuse and El Botinière (2022, Al Badil), and Illusion for the Ballet de l'Opéra de Tunis, before premiering ITINERIS in February 2025.",
+      "bio_long": "Marwen Errouine is a Tunisian choreographer and dancer based in Tunis. He took his first steps in dance at age 11 in local youth centers (1999–2009) before joining the Centre Chorégraphique Méditerranéen (CCM) alongside Imed Jemaa, performing across major Tunisian venues including Mad'Art Carthage, the National Theatre, and El Teatro. Between 2011 and 2016 he created six works: Nafak (2011), Jeux de Silence (2012), Asthme (2013), Hasra (2014), Ras Nahj (2015, Best Choreography Prize at Tunis Capital of Dance Festival), and El Bayeta (2016, produced by Institut Français de Tunis). He collaborated with theatre directors Raja Ben Ammar, Taoufik Jebali (El Tebaa, Le Fou, 30 ans déjà), and Néjib Khalfallah (Fausse couche, TNT 2017). His recent creations include Bruissement (2018), Chawchra (2019, Carthage Danse with Sélim Ben Safia), Le Maestro (2020), Tanfissa (2020, with poet/dramaturg Myriam Soufy), Ala Kifi (2021, L'Art Rue), Coiffeuse and El Botinière (2022, Al Badil), and Illusion for the Ballet de l'Opéra de Tunis, before premiering ITINERIS in February 2025.",
       "epk_url": "https://drive.google.com/file/d/126oqBF96iMNWewB9zOZrbBkI9RcAuLWo/view",
       "rider_url": "https://drive.google.com/file/d/1FeWb27rS4PWIphBC1YmWoUc7NnqHYbZ9/view",
       "video_primary": "https://www.youtube.com/watch?v=LGD1XX_goZg",
@@ -272,9 +276,133 @@
       "website_url": "https://drive.google.com/file/d/126oqBF96iMNWewB9zOZrbBkI9RcAuLWo/view",
       "press_photo_url": "https://drive.google.com/file/d/1XvM2ZwVP9mKC01poSZlH2v24gaFUQXGf/view",
       "missing_assets": [
-        "Extrait vidéo autonome 8–20 min (requis pour Kuopio Dance Festival Gala 2027, DL 15 janv.)"
+        "Extrait vidéo autonome 8–20 min (requis pour Kuopio Dance Festival Gala 2027, DL 15 janv.)",
+        "Binário 2027 : Marwen a 14+ créations (ne peut pas signer comme DA 1–4 œuvres ; collaborateur OK)"
       ],
       "notes": "Full video (33:11, unlisted): https://www.youtube.com/watch?v=LGD1XX_goZg | Teaser (0:34): https://www.youtube.com/watch?v=Ff-e-AXvwU0 | Dossier PDF: https://drive.google.com/file/d/126oqBF96iMNWewB9zOZrbBkI9RcAuLWo/view | Technical Rider PDF: https://drive.google.com/file/d/1FeWb27rS4PWIphBC1YmWoUc7NnqHYbZ9/view | Manager Tunisia: Myriam Soufy (+216 96 56 58 25, myriam.soufychebaane@yahoo.fr) | Artist: marwen.errouine@gmail.com | Tech: Mohamed Zidane Mehrez (mahrezzidan6@gmail.com)."
+    },
+    "C9H13NO3": {
+      "id": "DEBO-0005",
+      "name": "C9.H13.NO3 — Ali Elhajjej",
+      "role_title": "Manager / Booking Agent",
+      "role_title_fr": "Manager / agent de booking",
+      "city": "Tunis",
+      "country": "Tunisia",
+      "origin": "Tunisia",
+      "genre": "Physical Theatre / Movement / Sound",
+      "languages": "Arabic (with English translation)",
+      "set_duration_minutes": 55,
+      "stage_count": "1",
+      "touring_count": "1–2 (to be confirmed per venue)",
+      "lineup_summary": "Solo performer: Ali Elhajjej (direction, production & performance).",
+      "fee_reference": "Upon request",
+      "tech_summary": "Unconventional / adaptable space; 2h load-in + 3× 1h on-site rehearsals (Technical Dossier PDF in Dropbox DEBO-0005).",
+      "bio_short": "C9.H13.NO3 is a 55-minute solo physical theatre creation by Ali Elhajjej designed for close-proximity, unconventional spaces. Blending movement, sound, and experimental theatre, the piece transforms fear into an embodied presence.",
+      "bio_long": "C9.H13.NO3 is a 55-minute solo physical theatre creation conceived, produced, and performed by Tunisian artist Ali Elhajjej. Built as an intimate experience for unconventional spaces with non-interactive audience seating, the work explores fear as an embodied presence through movement, sound, and theatrical experimentation. Performed in Arabic with English translation; 2-hour load-in.",
+      "epk_url": "",
+      "video_primary": "",
+      "video_secondary": "",
+      "website_url": "",
+      "press_photo_url": "",
+      "missing_assets": [
+        "Date & lieu exacts de la première",
+        "Teaser / captation vidéo",
+        "Photos presse HD avec crédits & droits validés",
+        "Lien Dropbox public/vérifié EPK avant envoi externe"
+      ],
+      "notes": "EPK PDF (Dropbox): /DEBO JumpOff System/02 Projets/DEBO-0005/C9.H13.NO3_EPK_FINAL.pdf — Technical Dossier F-078 available. Confirm exact premiere date/venue and rights before external submission."
+    },
+    "STREETMAN": {
+      "id": "DEBO-0008",
+      "name": "StreetMan",
+      "role_title": "Manager / Booking Agent",
+      "role_title_fr": "Manager / agent de booking",
+      "city": "Tunis",
+      "country": "Tunisia",
+      "origin": "Tunis, Tunisia",
+      "genre": "Urban Visual Art / Street Art / Murals",
+      "languages": "Visual",
+      "set_duration_minutes": null,
+      "stage_count": "1",
+      "touring_count": "1",
+      "lineup_summary": "Solo urban visual artist: StreetMan.",
+      "fee_reference": "Upon request",
+      "tech_summary": "Wall/surface & spray materials scoped per commission or mural festival.",
+      "bio_short": "StreetMan (M'hamed Khanteche) is a Tunis-based urban artist, interior decorator, and streetwear designer active since 2012, known for large-scale murals, graffiti, and wrought-iron-inspired works featured by Al Jazeera (2023).",
+      "bio_long": "Active since 2012, StreetMan (M'hamed Khanteche) is a Tunisian urban visual artist, interior decorator, and mixed-media streetwear designer based in Tunis. Trained in architecture and urban planning (UIK; ENAU 2014–2016) and audiovisual studies (ESAC 2016–2017), his signature visual language moves from traditional Tunisian wrought-iron geometric rhythms (I – Patterns) into fluid organic forms (II – Organic), spanning large-scale murals, football banners, interior wall staging, and hand-painted streetwear. Featured by Al Jazeera (December 2023) and Lost in Tunis (2017).",
+      "epk_url": "https://debo-dashboard.vercel.app/epk/streetman-epk.pdf",
+      "video_primary": "",
+      "video_secondary": "",
+      "instagram_url": "https://www.instagram.com/spiral.found/",
+      "press_url": "https://www.aljazeera.com/gallery/2023/12/27/photos-whos-in-charge-of-tunisias-streets-writings-on-the-wall",
+      "website_url": "",
+      "press_photo_url": "",
+      "missing_assets": [
+        "Confirm if IG post DTL5CC3DPai is a video/reel (for calls requiring video)"
+      ],
+      "notes": "Artist contact: M'hamed Khanteche — mhamed.khanteche@gmail.com | +216 23 719 122 | Instagram: https://www.instagram.com/spiral.found/ (@spiral.found, featured post: https://www.instagram.com/p/DTL5CC3DPai/) | Web EPK (17 p., 3.42 MB): https://debo-dashboard.vercel.app/epk/streetman-epk.pdf | Dropbox archive: /DEBO JumpOff System/02 Projets/DEBO-0008/Khanteche M'hamed.pdf (18.3 MB master) & STREETMAN_EPK_WEB_2026.pdf (3.42 MB). Primary public name: StreetMan (R-067)."
+    },
+    "TRANGIS": {
+      "id": "DEBO-0009",
+      "name": "TRANG STYLE (TRANGIS)",
+      "role_title": "Manager / Booking Agent",
+      "role_title_fr": "Manager / agent de booking",
+      "city": "Tunis",
+      "country": "Tunisia",
+      "origin": "Tunis, Tunisia",
+      "genre": "Mural Art / Arabic Calligraphy / Wildstyle Graffiti",
+      "languages": "Visual",
+      "set_duration_minutes": null,
+      "stage_count": "1",
+      "touring_count": "1",
+      "lineup_summary": "Solo muralist & graphic artist: Ilyes Souihi (TRANG / TRANGIS, Debo MOOV).",
+      "fee_reference": "Upon request",
+      "tech_summary": "Wall/surface dimensions, lift/scaffolding & paint specs scoped per festival or commission.",
+      "bio_short": "Tunis-based muralist and Debo MOOV member Ilyes Souihi (TRANGIS / TRANG) blends portraiture, Arabic calligraphy, wildstyle graffiti, and Tunisian heritage. Featured in Nawaat (2025) and the archive book Heat Hit (2024).",
+      "bio_long": "Member of the Tunisian crew Debo MOOV, Ilyes Souihi (known as TRANG / TRANGIS / TRANG STYLE) began practicing graffiti in 2018 through stylized lettering. His visual work combines large-scale portraiture, Arabic calligraphy, wildstyle graffiti, and Tunisian heritage references — including the 30m × 4m mural 'Two Hands, One Wall / Beyond the TGM Wall' (Marsa–Sidi Bou Saïd–Carthage zone). Featured in a July 2025 Nawaat feature on Tunisian graffiti and archived in the book Heat Hit (2024).",
+      "epk_url": "",
+      "video_primary": "",
+      "video_secondary": "",
+      "press_url": "https://nawaat.org/2025/07/21/graffiti-in-tunisia-walls-no-space-for-resistance/",
+      "website_url": "",
+      "press_photo_url": "",
+      "missing_assets": [
+        "Confirmation du nom public définitif (TRANG / TRANG STYLE / TRANGIS)",
+        "Validation propriétaire texte, visuels HD, crédits & droits",
+        "Offre de booking (fresque / atelier / live painting) & URL Instagram vérifiée"
+      ],
+      "notes": "Portfolio interne (F-422, 13 p.) & section EPK_ART_VISUEL_URBAIN_FR_EN.pdf (non validés pour diffusion externe). Confirmer nom public définitif (TRANG / TRANG STYLE / TRANGIS) et droits avant envoi."
+    },
+    "PHOSPHENES": {
+      "id": "DEBO-0011",
+      "name": "PHOSPHENES — Marwen Abouda (Marwen Blue)",
+      "role_title": "Manager / Booking Agent",
+      "role_title_fr": "Manager / agent de booking",
+      "city": "Tunis",
+      "country": "Tunisia",
+      "origin": "Tunis, Tunisia",
+      "genre": "Immersive AV Live / Maqam Vocals / Electronics / Mapping / Lasers",
+      "languages": "Arabic / Visual / Electronic",
+      "set_duration_minutes": 50,
+      "stage_count": "1 (+ optional guests / 15–20 participatory choir)",
+      "touring_count": "To be confirmed",
+      "lineup_summary": "Solo in-situ live act by Marwen Abouda (aka Marwen Blue / Mrwn Blue); optional guests & 15–20 person participatory choir.",
+      "fee_reference": "Upon request (set by owner only)",
+      "tech_summary": "Demanding rider: 8–10m × 8–10m × 6m H, total blackout, black dance floor, 6h load-in + 2h soundcheck; tri/quadraphonic PA + subs, 3× projectors (incl. ≥10,000 lm ANSI), 2× lasers + Hazer, 8× LED washes, 16× PAR RGBW, Resolume/TouchDesigner/Ableton.",
+      "bio_short": "PHOSPHENES ('What we see when we close our eyes') is a 50-minute multidisciplinary immersive stage work by Tunis-based scenographer, composer, and performer Marwen Abouda (aka Marwen Blue), combining maqam vocals, percussion, electronics, mapping, and lasers.",
+      "bio_long": "Created by Tunis-based scenographer, visual artist, composer, and performer Marwen Abouda (aka Marwen Blue / Mrwn Blue — distinct from Marwen Errouine / ITINERIS), PHOSPHENES is a 50-minute in-situ live act sitting between installation, performance, and concert. Blending maqam vocals and traditional percussion with electronics, video mapping, lasers, and sound-reactive lighting, it traces a sensory arc from perception to trance. Past international credits include Akademie Schloss Solitude (Stuttgart, 2014), Theater der Welt, Ruhrtriennale, Bipod, Shubbak, and Dream City 2019 (Sonic Totem, L'Art Rue).",
+      "epk_url": "",
+      "video_primary": "https://www.youtube.com/channel/UC400CmS5AMFV1_m4znIRfcQ",
+      "video_secondary": "",
+      "website_url": "https://www.youtube.com/channel/UC400CmS5AMFV1_m4znIRfcQ",
+      "press_photo_url": "",
+      "missing_assets": [
+        "Intégration à l'EPK général FR/EN (R-047)",
+        "Photos presse HD séparées (> 1 MB, paysage + portrait)",
+        "Teaser vidéo & extraits audio dédiés à Phosphenes",
+        "Format léger modulable (sans lasers/chœur) ? Logistique tournée & calendrier 2027"
+      ],
+      "notes": "⛔ Hors EPK général (intégration R-047 en cours). Ne jamais confondre Marwen Abouda (Marwen Blue) avec Marwen Errouine (ITINERIS)."
     }
   }
 }

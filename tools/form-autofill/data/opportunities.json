@@ -1,5 +1,5 @@
 {
-  "audit_date": "2026-12-21",
+  "audit_date": "2027-01-01",
   "rules": [
     "Small fee rule (2026-12-21): when a festival pays a small fee (e.g., Departure $100/$150 CAD), submit ONLY Amine Dhouibi in SOLO format (drop bands).",
     "External mandate rule (2026-12-21): asking to submit a group that already sent its dossier confirms the DEBO booking mandate.",
@@ -7,6 +7,189 @@
     "R-060: never submit paid applications (Nelsonville $20 USD excluded)."
   ],
   "opportunities": [
+    {
+      "id": "binario-2027",
+      "status": "todo",
+      "name": "Binário Open Call 2027 (art & tech)",
+      "city_country": "Braga / Faro, Portugal (gnration)",
+      "event_dates": "Résidence 31 mai–8 juin 2027 · 1re 9 oct. 2027 · Faro 17–20 janv. 2028",
+      "deadline": "2026-12-29",
+      "deadline_note": "29 déc. 2026",
+      "priority": "urgent",
+      "fee_status": "verified_free",
+      "fee_note": "PRIORITÉ #1 (5 jours) · 0 € · Financement confirmé · Formulaire 5 étapes (PT ou EN) · Clause 1–2 : artiste ou entité légale (DEBO) avec DA ayant 1–4 œuvres publiques (ITINERIS/Marwen a 14+ œuvres → collaborateur OK uniquement, pas DA). Sans régisseur fourni ; exclusivité de première ; pièces CCP Art. 81 post-sélection.",
+      "form_url": "https://easyticket.pt/f/ba1471",
+      "faq_url": "https://www.gnration.pt/en/event/2026/binario-opencall/",
+      "artists": [
+        "PHOSPHENES",
+        "C9H13NO3",
+        "TRANGIS"
+      ],
+      "already_submitted": []
+    },
+    {
+      "id": "mophradat-buda-next-2027",
+      "status": "todo",
+      "name": "Mophradat × BUDA × NEXT Festival Residency 2027",
+      "city_country": "Kortrijk, Belgique",
+      "event_dates": "3 semaines BUDA + première NEXT Festival 2027",
+      "deadline": "2027-01-04",
+      "deadline_note": "4 janv. 2027",
+      "priority": "urgent",
+      "fee_status": "verified_free",
+      "fee_note": "PRIORITÉ #1 ITINERIS · 0 € · Forfait global 10 000 € · Formulaire en ligne UNIQUEMENT (aucun email accepté, concerts exclus). Dossier Marwen enrichi (docs/DEEP_RESEARCH_DEBO_0003_MARWEN_ERROUINE_2026-12-24.md).",
+      "form_url": "https://mophradat.org/program/art-time-residencies/performance/",
+      "faq_url": "https://mophradat.org/program/art-time-residencies/performance/",
+      "artists": [
+        "ITINERIS"
+      ],
+      "already_submitted": []
+    },
+    {
+      "id": "ligeti-center-2027",
+      "status": "todo",
+      "name": "ligeti center Residence 2027 (Where Sound Shapes Space)",
+      "city_country": "Hambourg, Allemagne",
+      "event_dates": "Printemps–été 2027 (notif. 31 janv. 2027)",
+      "deadline": "2027-01-10",
+      "deadline_note": "10 janv. 2027",
+      "priority": "urgent",
+      "fee_status": "verified_free",
+      "fee_note": "PDF officiel EN vérifié (24/12) · 0 € · Financé · INDIVIDUELS UNIQUEMENT (pas de collectifs/duos) · Choisir 1 seul des 4 axes : Healing Soundscapes (Max/DJster), Snappi (16 enceintes sans fil, PD/RNBO/SC), Sound Sculptures (gyroscope), Live 3D-Audio Effects (30 enceintes, Max/PD/SC + C/C++).",
+      "form_url": "https://ligeti-zentrum.de/wp-content/uploads/2026/11/Call-for-Applications-English.pdf",
+      "faq_url": "https://ligeti-zentrum.de/residency-2027/",
+      "artists": [
+        "PHOSPHENES",
+        "C9H13NO3"
+      ],
+      "already_submitted": []
+    },
+    {
+      "id": "centro-canal-2027",
+      "status": "todo",
+      "name": "Centro Coreográfico Canal — 19th Dance Residencies 2027",
+      "city_country": "Madrid, Espagne",
+      "event_dates": "2 mois max (Création 60–75 min) ou 1 mois (Recherche)",
+      "deadline": "2027-01-11",
+      "deadline_note": "11 janv. 2027 (12h CET)",
+      "priority": "urgent",
+      "fee_status": "verified_free",
+      "fee_note": "Source primaire vérifiée (24/12) · 0 € · Asso DEBO OK · Priorité compagnies Madrid · NON pour Itinéris existant (35 min < 60–75 min + déjà créée), OUI pour NOUVELLE création 60–75 min ou Recherche 2 500 € · Pas de voyage/logement (coupler Wijhat DL 16/01).",
+      "form_url": "https://www.cdcm.madrid/ccc/convocatoria-residencias-2027",
+      "faq_url": "https://www.cdcm.madrid/ccc/convocatoria-residencias-2027",
+      "artists": [
+        "ITINERIS"
+      ],
+      "already_submitted": []
+    },
+    {
+      "id": "auteurs-despaces-2027",
+      "status": "todo",
+      "name": "Auteurs d'espaces 2027 (SACD)",
+      "city_country": "France (Chalon / Aurillac / ReNAR)",
+      "event_dates": "Édition 2027",
+      "deadline": "2027-01-11",
+      "deadline_note": "11 janv. 2027 (18h Paris)",
+      "priority": "urgent",
+      "fee_status": "verified_free",
+      "fee_note": "Portail SACD UNIQUEMENT · 0 € · Œuvres originales créées en 2026+ avec ≤ 5 dates jouées (vérifier éligibilité par projet avant dépôt).",
+      "form_url": "https://sacd-beaumarchais.fr/fr",
+      "faq_url": "https://www.artcena.fr/fil-vie-pro/auteurs-despaces-appel-a-projets-2027",
+      "artists": [
+        "ITINERIS",
+        "STREETMAN",
+        "TRANGIS"
+      ],
+      "already_submitted": []
+    },
+    {
+      "id": "latitude-50-2027",
+      "status": "todo",
+      "name": "Latitude 50 — Résidence cirque & arts de la rue 2027/28",
+      "city_country": "Marchin, Belgique",
+      "event_dates": "Saison 2027/2028",
+      "deadline": "2027-01-12",
+      "deadline_note": "12 janv. 2027 (minuit)",
+      "priority": "urgent",
+      "fee_status": "verified_free",
+      "fee_note": "Formulaire en ligne UNIQUEMENT · 0 € · Studio + logement + repas midi couverts ; voyage/cachet à la charge de l'artiste (coupler avec Wijhat DL 16/01).",
+      "form_url": "https://latitude50.be/residence/venir-en-residence/appels-et-candidatures/",
+      "faq_url": "https://callopen.art/open-calls/medium/performance/residencies",
+      "artists": [
+        "ITINERIS",
+        "STREETMAN",
+        "TRANGIS"
+      ],
+      "already_submitted": []
+    },
+    {
+      "id": "wijhat-2027",
+      "status": "todo",
+      "name": "Wijhat — International Mobility Grants (Culture Resource)",
+      "city_country": "Multi-pays (MENA → International)",
+      "event_dates": "Résultats 28 fév. 2027 · Mobilité 2027",
+      "deadline": "2027-01-16",
+      "deadline_note": "16 janv. 2027 (16h Beyrouth)",
+      "priority": "normal",
+      "fee_status": "verified_free",
+      "fee_note": "TRANSVERSAL — TOUS LES 11 PROJETS · 0 € · Jusqu'à 7 000 € de mobilité pro (parfait pour cofinancer Binário, ligeti, Canal, Latitude 50, Nástupište ou tournées internationales) · Portail Culture Resource.",
+      "form_url": "https://mawred.org/artistic-creativity/wijhat/?lang=en",
+      "faq_url": "https://mawred.org/artistic-creativity/wijhat/?lang=en",
+      "artists": [
+        "ERKEZ",
+        "GULTRAH",
+        "ITINERIS",
+        "AMINE",
+        "C9H13NO3",
+        "CONTRAST",
+        "DENYA",
+        "STREETMAN",
+        "TRANGIS",
+        "DENDRI",
+        "PHOSPHENES"
+      ],
+      "already_submitted": []
+    },
+    {
+      "id": "fontevraud-murmures-2027",
+      "status": "todo",
+      "name": "Fontevraud × Trempo « Murmures » 2027",
+      "city_country": "Abbaye royale de Fontevraud / Nantes, France",
+      "event_dates": "Création sonore de Noël 2027",
+      "deadline": "2027-01-22",
+      "deadline_note": "22 janv. 2027 (minuit)",
+      "priority": "normal",
+      "fee_status": "verified_free",
+      "fee_note": "EMAIL UNIQUEMENT (2 adresses officielles) · 0 € · 3 000 € création + 500 € per diem + 2 000 € tech · Thème obligatoire : œuvre sonore de Noël autour des cloches. Respecter R-001 (brouillon approuvé avant envoi).",
+      "form_url": "https://philharmoniedeparis.fr/fr/petites-annonces/appels-candidatures/9708-appel-projet-murmures-residence-fontevraud-trempo-2027",
+      "faq_url": "https://philharmoniedeparis.fr/fr/petites-annonces/appels-candidatures/9708-appel-projet-murmures-residence-fontevraud-trempo-2027",
+      "artists": [
+        "PHOSPHENES",
+        "C9H13NO3"
+      ],
+      "already_submitted": []
+    },
+    {
+      "id": "nastupiste-2027",
+      "status": "todo",
+      "name": "Nástupište 1-12 Open Call 2027 (KVANTUM Festival)",
+      "city_country": "Topoľčany, Slovaquie",
+      "event_dates": "Festival KVANTUM 18–20 juin 2027",
+      "deadline": "2027-02-15",
+      "deadline_note": "15 fév. 2027",
+      "priority": "normal",
+      "fee_status": "verified_free",
+      "fee_note": "EMAIL (objet : OPEN CALL 2027) · 0 € · PDF : portfolio + CV + description max 300 mots · EN ATTENTE de réponse à notre email du 24/12 (Gmail 1a2a587daa0c18ab : éligibilité Tunisie, lettre soutien, voyage / Wijhat) avant dépôt.",
+      "form_url": "https://www.nastupiste.sk/open-call-2027-vyzva-na-projekty/",
+      "faq_url": "https://www.nastupiste.sk/open-call-2027-vyzva-na-projekty/",
+      "artists": [
+        "STREETMAN",
+        "TRANGIS",
+        "PHOSPHENES",
+        "ITINERIS"
+      ],
+      "already_submitted": []
+    },
     {
       "id": "tu-jazz-2027",
       "status": "todo",
@@ -101,7 +284,8 @@
         "ERKEZ",
         "GULTRAH",
         "AMINE",
-        "CONTRAST"
+        "CONTRAST",
+        "DENYA"
       ],
       "already_submitted": []
     },
@@ -137,7 +321,8 @@
         "ERKEZ",
         "GULTRAH",
         "AMINE",
-        "CONTRAST"
+        "CONTRAST",
+        "DENYA"
       ],
       "already_submitted": []
     },
@@ -151,12 +336,13 @@
       "deadline_note": "28 fév. 2027",
       "priority": "normal",
       "fee_status": "verified_free",
-      "fee_note": "SCAN 21/12 : Google Form direct trouvé ! 0 € · Hébergement + transport local + stipend R12,000 (~€600), PAS DE BILLETS D'AVION (vérifier R-022) · Max 5 sur scène (AMINE=3, CONTRAST=4 OK)",
+      "fee_note": "SCAN 21/12 : Google Form direct trouvé ! 0 € · Hébergement + transport local + stipend R12,000 (~€600), PAS DE BILLETS D'AVION (vérifier R-022) · Max 5 sur scène (AMINE=3, CONTRAST=4, DENYA duo=2 OK)",
       "form_url": "https://www.themusicimbizo.co.za/perform-at-the-music-imbizo-2027/",
       "faq_url": "https://www.themusicimbizo.co.za/the-music-imbizo-2027-opens-calls-for-musicians-speakers-and-films/",
       "artists": [
         "AMINE",
-        "CONTRAST"
+        "CONTRAST",
+        "DENYA"
       ],
       "already_submitted": []
     },
@@ -188,7 +374,7 @@
       "deadline_note": "15 janv. 2027",
       "priority": "urgent",
       "fee_status": "verified_free",
-      "fee_note": "TRÈS BON FIT ITINERIS · 0 € · Voyages + hôtel + per diems couverts (3 shows) · EXIGE un extrait vidéo autonome 8–20 min (demander à Marwen)",
+      "fee_note": "TRÈS BON FIT ITINERIS · 0 € · Voyages + hôtel + per diems couverts (3 shows) · Email avec vidéo 33:11 (LGD1XX_goZg), teaser, dossier, rider & 1 800 € net HT envoyé le 21/12 (Gmail 1a299a3059db3391) — soumettre aussi le Microsoft Form officiel avant le 15 janv.",
       "form_url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=LyFT0qqBOEuOUt5Wuat073ySb5BQIAZEi_4QaRvTsOFUM0ZMN0VNUjRJU0dRSVZJRkpWMUwzMElGTi4u",
       "faq_url": "https://kuopiodancefestival.fi/en/open-call-international-performance-proposals-for-gala-2027-2/",
       "artists": [
@@ -248,6 +434,8 @@
     }
   ],
   "excluded_or_already_done": [
+    "ARMC 2027 (Afrique du Sud) — exclu R-022 (0 cachet / 0 voyage international), passé D_EXCLUE dans Supabase le 24/12/2026",
+    "ELLES 2027 (Belgique, DL 15/01/2027) — réservé aux femmes cis/trans & personnes non binaires (Marwen Errouine / ITINERIS non éligible)",
     "PRISMA 16.2027 (Panama) — vérifié FERMÉ le 21/12/2026 sur festivalprisma.com/open-calls-2027 (quota 400 atteint)",
     "5th Dancing Routes Komotini (Grèce) — ITINERIS déposé par email le 21/12/2026 (1a29956af4714dc4)",
     "Festival d5 2027 (France) — ITINERIS déposé par email le 21/12/2026 (1a29956c8ee25c6a)",
