@@ -15,6 +15,7 @@
 - **Vercel** : production READY, mais sur le commit `fd810b2` (EPK) — **pas de redéploiement depuis le merge**, donc les exports JSON v3 ne sont pas encore servis.
 - **WordPress** : connecteur **403 unauthorized**, inchangé — aucune publication possible via l'API.
 - **Site** : `/booking/` en ligne et cohérent (12 projets, 5 familles, « Depuis 2012 »).
+- **Agenda vide** du 31/12 au 31/01 ; **Drive** : 25 fichiers récents, dont le CRM ERKEZ modifié le 1er janvier à 00:08 et un guide de passation créé par la session parallèle.
 - **Rien n'a été soumis, publié ou supprimé.** Tout ce qui touche aux appels de janvier reste à décider.
 
 ## 2. Dépôt & GitHub
@@ -101,16 +102,26 @@ Assets par projet : 298 sans projet, 0001 = 59, 0006 = 34, 0005 = 30, 0002 = 22,
 - Conséquence : aucune publication de page ni mise à jour de média via l'API ; tout passe par cPanel ou par une reconnexion du connecteur.
 - Le site public, lui, répond : `/booking/` sert bien **12 projets / 5 familles / « Depuis 2012 »**, avec la fiche THE FINAL STAGE et son lien vers l'article.
 
-## 9. Non re-testé dans ce scan
+## 9. Google Agenda et Drive (vérifiés)
 
-Google Agenda, Drive, Sheets, Notion, Linear, OneDrive, Outlook : **non rouverts**. Leur état reste celui du scan du 31/12 (`docs/SYSTEME_SCAN_2026-12-31.md`) : agenda vide sur la fenêtre de janvier, CRM ERKEZ modifié le 31/12 à 23:53, Notion sans résultat « DEBO », Linear = « ERKEZ — Music Operations ». À revérifier avant de s'appuyer dessus.
+- **Agenda** : requête bornée du 31/12/2026 au 31/01/2027 (fuseau Africa/Tunis) → **0 événement**. Aucune échéance DEBO n'y figure : rien ne rappellera les appels de janvier.
+- **Drive** (25 fichiers les plus récents) :
+  - `ERKEZ HIP-HOP — CRM mondial · Festivals, showcases & opportunités` (feuille), modifiée **2027-01-01 00:08** — c'est le document le plus récemment touché du Drive.
+  - `00 — Passation : guide pour une autre IA` (Doc, 31/12 22:23) et `09 — Recherche publique : Pulse et rôle d'assistant manager` (Doc, 31/12 22:22) — produits par la session parallèle.
+  - Candidatures personnelles Meent 782/784 (CV + lettres + envois, PDF, 31/12 10:46).
+  - Divers `JOB-FINDER-*.zip`, `MANIFESTE-*.csv`, `DOSSIER-AVIGNON.md`, `DOSSIER-BUC.md` (29/12).
+
+## 9 bis. Non re-testé dans ce scan
+
+Notion, Linear, OneDrive, Outlook, ainsi que le **contenu** des Docs/Sheets listés ci-dessus : non ouverts. État de référence = scan du 31/12 (`docs/SYSTEME_SCAN_2026-12-31.md`) : Notion sans résultat « DEBO », Linear = un projet « ERKEZ — Music Operations », OneDrive personnel vide, Outlook personnel connecté. À revérifier avant de s'appuyer dessus.
 
 ## 10. Dettes et alertes, par ordre d'impact
 
 1. **Aucune candidature déposée** pour 16 appels qui tombent en 12 jours ; Mophradat (4/01) reste bloqué sur la vidéo d'Ali.
 2. **Vercel non redéployé** : les exports v3 ne sont pas en ligne.
 3. **WordPress 403** : impossible de publier quoi que ce soit depuis l'API.
-4. **59 statuts de candidature distincts** et 76 lignes « à vérifier » : le pipeline n'est pas requêtable simplement.
+4. **Agenda vide** sur toute la fenêtre de janvier : aucune relance automatique, tout repose sur une lecture manuelle.
+5. **59 statuts de candidature distincts** et 76 lignes « à vérifier » : le pipeline n'est pas requêtable simplement.
 5. **201 brouillons Gmail** mêlant vie personnelle et DEBO — risque d'envoi erroné.
 6. **`debo_publications` = 0** : l'outil de publication sociale n'a jamais servi.
 7. `DEBO-0012` : rider/fiche technique via Trappa, vidéo publique absente, EPK à relire par Makrem Radhouani.
